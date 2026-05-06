@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Multi-location chains · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  html, body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: #fff;
+    color: #161518;
+    font-feature-settings: 'ss01','cv11';
+  }
+  ::selection { background: rgba(236,91,37,0.2); }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp .6s cubic-bezier(.22,1,.36,1) both; }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .13s; } .d3 { animation-delay: .21s; } .d4 { animation-delay: .29s; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Store card hover */
+  .store-row:hover { background: #FAFAFB; }
+  .store-row { transition: background .15s; }
+
+  /* Dashed per-store override line */
+  .override {
+    background-image: linear-gradient(to right, #C9CDD4 50%, transparent 50%);
+    background-size: 8px 1px;
+    background-repeat: repeat-x;
+    background-position: 0 center;
+  }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '../';</script>
+<script type="text/babel" src="../NavEmbed.jsx"></script>
+</head>
+<body data-screen-label="Solutions · Multi-location">
+
+<div id="mnav-root"></div>
+
+<!-- HERO -->
+<section class="relative overflow-hidden border-b border-[#EDEFF2]">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(800px 400px at 80% 10%, rgba(59,130,246,0.08), transparent 60%), radial-gradient(600px 300px at 10% 80%, rgba(236,91,37,0.06), transparent 60%);"></div>
+  <div class="relative max-w-[1240px] mx-auto px-6 pt-20 pb-20 grid grid-cols-[1.15fr_1.3fr] gap-14 items-center">
+    <div class="flex flex-col gap-6">
+      <div class="fade-up d1 inline-flex items-center gap-2 text-[12px] font-medium text-[#27272B] bg-white border border-[#E6E8EB] rounded-full pl-2 pr-3.5 py-1 shadow-[0_1px_2px_rgba(17,24,28,0.04)] self-start">
+        <span class="px-1.5 py-0.5 text-[10px] uppercase tracking-wider bg-[#3B82F6] text-white rounded-full">3–10 stores</span>
+        For the regional chain running on group chats and spreadsheets.
+      </div>
+
+      <h1 class="fade-up d2 text-[72px] leading-[0.98] tracking-[-0.035em] font-medium text-[#161518]" style="text-wrap:balance">
+        One list.
+        <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[88px]">Every store</span>
+        in its own voice.
+      </h1>
+
+      <p class="fade-up d3 text-[20px] leading-[1.5] text-[#5F5F61] max-w-[560px]" style="text-wrap:pretty">
+        Share your customer list across all locations. Let each store override creative, pricing, and sends. Consolidate revenue in one dashboard. Stop telling store managers to "just use Mailchimp."
+      </p>
+
+      <div class="fade-up d4 flex items-center gap-3">
+        <a href="../pricing.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium transition-colors gap-1.5 shadow-[0_1px_0_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.2)]">
+          Scale plan, $999/mo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="../book-demo.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-white text-[#161518] border border-[#E6E8EB] hover:bg-[#F8F9FA] font-medium transition-colors gap-1.5">
+          Book a walkthrough
+        </a>
+      </div>
+
+      <div class="fade-up d4 flex items-center gap-6 text-[12px] text-[#656971] pt-2 flex-wrap">
+        <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> Role-based access</div>
+        <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> Per-store overrides</div>
+        <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> Consolidated revenue</div>
+      </div>
+    </div>
+
+    <!-- Multi-store dashboard mock -->
+    <div class="fade-up d3 relative">
+      <div class="rounded-[16px] bg-[#161518] p-1.5 shadow-[0_30px_60px_-20px_rgba(17,24,28,0.4)]">
+        <!-- Window chrome -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F57]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#28C840]"></span>
+          <span class="ml-3 text-[10px] text-white/50 mono">app.stickycannabis.com / locations</span>
+        </div>
+        <div class="bg-white rounded-[10px] overflow-hidden">
+          <!-- Dashboard header -->
+          <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#EDEFF2]">
+            <div class="flex items-center gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-[var(--sticky-orange)] text-white text-[11px] font-bold flex items-center justify-center">G</div>
+              <div>
+                <div class="text-[13px] font-semibold text-[#161518] tracking-tight">Green Leaf Co.</div>
+                <div class="text-[10.5px] text-[#898D94] leading-none mt-0.5">6 stores · California</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <div class="text-[10px] text-[#898D94] mono">Nov 1 – Nov 15</div>
+              <div class="w-7 h-7 rounded-full bg-[#EEF2FF] text-[#3730A3] text-[10px] font-bold flex items-center justify-center">MR</div>
+            </div>
+          </div>
+
+          <!-- KPI row -->
+          <div class="grid grid-cols-4 gap-0 border-b border-[#EDEFF2]">
+            <div class="p-4 border-r border-[#EDEFF2]">
+              <div class="text-[10px] uppercase tracking-[0.08em] text-[#898D94] font-semibold">Attributed rev</div>
+              <div class="text-[20px] font-semibold tabular-nums text-[#161518] leading-none mt-1.5">$184,206</div>
+              <div class="text-[10px] text-[#0E8157] mt-1 flex items-center gap-0.5"><i data-lucide="trending-up" class="w-2.5 h-2.5"></i>+24% vs prior</div>
+            </div>
+            <div class="p-4 border-r border-[#EDEFF2]">
+              <div class="text-[10px] uppercase tracking-[0.08em] text-[#898D94] font-semibold">Active members</div>
+              <div class="text-[20px] font-semibold tabular-nums text-[#161518] leading-none mt-1.5">31,842</div>
+              <div class="text-[10px] text-[#0E8157] mt-1">+1,208 this week</div>
+            </div>
+            <div class="p-4 border-r border-[#EDEFF2]">
+              <div class="text-[10px] uppercase tracking-[0.08em] text-[#898D94] font-semibold">Sends</div>
+              <div class="text-[20px] font-semibold tabular-nums text-[#161518] leading-none mt-1.5">420k</div>
+              <div class="text-[10px] text-[#656971] mt-1">Email · SMS · push</div>
+            </div>
+            <div class="p-4">
+              <div class="text-[10px] uppercase tracking-[0.08em] text-[#898D94] font-semibold">RPM</div>
+              <div class="text-[20px] font-semibold tabular-nums text-[#161518] leading-none mt-1.5">$438</div>
+              <div class="text-[10px] text-[#0E8157] mt-1">Blended across channels</div>
+            </div>
+          </div>
+
+          <!-- Store table -->
+          <div>
+            <div class="grid grid-cols-[1.7fr_1fr_1fr_1fr_0.7fr] px-5 py-2 bg-[#FAFAFB] text-[9.5px] uppercase tracking-[0.1em] font-semibold text-[#898D94] border-b border-[#EDEFF2]">
+              <div>Store</div>
+              <div class="tabular-nums">Members</div>
+              <div class="tabular-nums">Attributed</div>
+              <div class="tabular-nums">RPM</div>
+              <div></div>
+            </div>
+            <div class="store-row grid grid-cols-[1.7fr_1fr_1fr_1fr_0.7fr] px-5 py-2.5 items-center border-b border-[#EDEFF2] text-[11.5px]">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#0E8157]"></span>
+                <span class="font-semibold text-[#161518]">Oakland Grand</span>
+                <span class="text-[10px] text-[#898D94]">· flagship</span>
+              </div>
+              <div class="tabular-nums text-[#27272B]">7,214</div>
+              <div class="tabular-nums text-[#27272B]">$48,920</div>
+              <div class="tabular-nums font-semibold text-[#161518]">$472</div>
+              <div class="text-right"><span class="text-[9.5px] bg-[#ECFDF5] text-[#0E8157] font-semibold px-1.5 py-0.5 rounded">+18%</span></div>
+            </div>
+            <div class="store-row grid grid-cols-[1.7fr_1fr_1fr_1fr_0.7fr] px-5 py-2.5 items-center border-b border-[#EDEFF2] text-[11.5px]">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#0E8157]"></span>
+                <span class="font-semibold text-[#161518]">Berkeley Shattuck</span>
+              </div>
+              <div class="tabular-nums text-[#27272B]">5,806</div>
+              <div class="tabular-nums text-[#27272B]">$36,422</div>
+              <div class="tabular-nums font-semibold text-[#161518]">$443</div>
+              <div class="text-right"><span class="text-[9.5px] bg-[#ECFDF5] text-[#0E8157] font-semibold px-1.5 py-0.5 rounded">+22%</span></div>
+            </div>
+            <div class="store-row grid grid-cols-[1.7fr_1fr_1fr_1fr_0.7fr] px-5 py-2.5 items-center border-b border-[#EDEFF2] text-[11.5px]">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#0E8157]"></span>
+                <span class="font-semibold text-[#161518]">San Jose Almaden</span>
+              </div>
+              <div class="tabular-nums text-[#27272B]">6,112</div>
+              <div class="tabular-nums text-[#27272B]">$32,870</div>
+              <div class="tabular-nums font-semibold text-[#161518]">$412</div>
+              <div class="text-right"><span class="text-[9.5px] bg-[#ECFDF5] text-[#0E8157] font-semibold px-1.5 py-0.5 rounded">+9%</span></div>
+            </div>
+            <div class="store-row grid grid-cols-[1.7fr_1fr_1fr_1fr_0.7fr] px-5 py-2.5 items-center border-b border-[#EDEFF2] text-[11.5px]">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#FBBF24]"></span>
+                <span class="font-semibold text-[#161518]">Fresno Palm</span>
+              </div>
+              <div class="tabular-nums text-[#27272B]">4,920</div>
+              <div class="tabular-nums text-[#27272B]">$28,104</div>
+              <div class="tabular-nums font-semibold text-[#161518]">$398</div>
+              <div class="text-right"><span class="text-[9.5px] bg-[#FEF3C7] text-[#92400E] font-semibold px-1.5 py-0.5 rounded">steady</span></div>
+            </div>
+            <div class="store-row grid grid-cols-[1.7fr_1fr_1fr_1fr_0.7fr] px-5 py-2.5 items-center border-b border-[#EDEFF2] text-[11.5px]">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#0E8157]"></span>
+                <span class="font-semibold text-[#161518]">Sacramento 16th St.</span>
+              </div>
+              <div class="tabular-nums text-[#27272B]">4,318</div>
+              <div class="tabular-nums text-[#27272B]">$22,140</div>
+              <div class="tabular-nums font-semibold text-[#161518]">$408</div>
+              <div class="text-right"><span class="text-[9.5px] bg-[#ECFDF5] text-[#0E8157] font-semibold px-1.5 py-0.5 rounded">+14%</span></div>
+            </div>
+            <div class="store-row grid grid-cols-[1.7fr_1fr_1fr_1fr_0.7fr] px-5 py-2.5 items-center text-[11.5px]">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#EF4444]"></span>
+                <span class="font-semibold text-[#161518]">LA Echo Park</span>
+                <span class="text-[10px] text-[#898D94]">· new</span>
+              </div>
+              <div class="tabular-nums text-[#27272B]">3,472</div>
+              <div class="tabular-nums text-[#27272B]">$15,750</div>
+              <div class="tabular-nums font-semibold text-[#161518]">$364</div>
+              <div class="text-right"><span class="text-[9.5px] bg-[#FEE2E2] text-[#B91C1C] font-semibold px-1.5 py-0.5 rounded">lagging</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Floating annotation -->
+      <div class="absolute -left-6 top-[52%] bg-white rounded-xl border border-[#E6E8EB] shadow-[0_10px_30px_-10px_rgba(17,24,28,0.2)] px-3 py-2 text-[11px] flex items-center gap-2 rotate-[-3deg]">
+        <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-[#DC2626]"></i>
+        <span class="text-[#27272B]"><span class="font-semibold">LA Echo Park</span> needs a winback push</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE THREE PROBLEMS -->
+<section class="py-24 bg-[#FAFAFB] border-b border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex flex-col gap-4 max-w-[760px] mb-14 reveal">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        The 3-to-10 store problem
+      </div>
+      <h2 class="text-[48px] leading-[1.02] tracking-[-0.025em] font-medium text-[#161518]" style="text-wrap:balance">
+        The problems that only start when store #3 opens.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-3 gap-5">
+      <div class="reveal bg-white rounded-[20px] border border-[#E6E8EB] p-7 flex flex-col gap-4">
+        <div class="w-11 h-11 rounded-xl bg-[#FEE2E2] text-[#B91C1C] flex items-center justify-center"><i data-lucide="copy" class="w-5 h-5"></i></div>
+        <div class="text-[20px] font-semibold tracking-tight text-[#161518] leading-[1.2]">Six Mailchimp accounts, six versions of &ldquo;the list.&rdquo;</div>
+        <p class="text-[14px] leading-[1.55] text-[#5F5F61]">A customer who visits two of your stores gets the same email twice, with different coupon codes, from different sender names. Sticky dedupes on phone + email automatically.</p>
+      </div>
+      <div class="reveal bg-white rounded-[20px] border border-[#E6E8EB] p-7 flex flex-col gap-4">
+        <div class="w-11 h-11 rounded-xl bg-[#FEF3C7] text-[#92400E] flex items-center justify-center"><i data-lucide="shield-alert" class="w-5 h-5"></i></div>
+        <div class="text-[20px] font-semibold tracking-tight text-[#161518] leading-[1.2]">Store manager compliance gaps.</div>
+        <p class="text-[14px] leading-[1.55] text-[#5F5F61]">One manager forgets the 9pm quiet-hours rule and you're in a carrier investigation. Sticky's guardrails are set at the org level, stores can't turn them off.</p>
+      </div>
+      <div class="reveal bg-white rounded-[20px] border border-[#E6E8EB] p-7 flex flex-col gap-4">
+        <div class="w-11 h-11 rounded-xl bg-[#EEF2FF] text-[#3730A3] flex items-center justify-center"><i data-lucide="bar-chart-4" class="w-5 h-5"></i></div>
+        <div class="text-[20px] font-semibold tracking-tight text-[#161518] leading-[1.2]">No idea which store is actually winning.</div>
+        <p class="text-[14px] leading-[1.55] text-[#5F5F61]">You can't tell if LA's underperforming because of the campaign, the manager, or the market. Sticky normalizes by RPM and flags outliers weekly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLES / PER-STORE OVERRIDES -->
+<section class="py-24 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6 grid grid-cols-[1fr_1.1fr] gap-14 items-center">
+    <div class="reveal">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        Roles & overrides
+      </div>
+      <h2 class="text-[42px] leading-[1.04] tracking-[-0.025em] font-medium text-[#161518] mt-4" style="text-wrap:balance">
+        HQ owns the brand. Stores own their neighborhood.
+      </h2>
+      <p class="text-[17px] leading-[1.55] text-[#656971] mt-4" style="text-wrap:pretty">
+        Your marketing lead builds the campaign once. Store managers inherit the creative, then override anything that's wrong for their local market, a different subject line, a different promo code, a different send time.
+      </p>
+
+      <div class="flex flex-col gap-3 mt-8">
+        <div class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-md bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="crown" class="w-3.5 h-3.5"></i></div>
+          <div>
+            <div class="text-[14px] font-semibold text-[#161518]">Org admin</div>
+            <div class="text-[13px] text-[#656971]">Full access. Global segments, compliance rails, billing.</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-md bg-[#EEF2FF] text-[#3730A3] flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="megaphone" class="w-3.5 h-3.5"></i></div>
+          <div>
+            <div class="text-[14px] font-semibold text-[#161518]">Marketing manager</div>
+            <div class="text-[13px] text-[#656971]">Builds campaigns, journeys, segments, across all stores.</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-md bg-[#ECFDF5] text-[#0E8157] flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="store" class="w-3.5 h-3.5"></i></div>
+          <div>
+            <div class="text-[14px] font-semibold text-[#161518]">Store manager</div>
+            <div class="text-[13px] text-[#656971]">Overrides creative for their store only. Sees their store's numbers.</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-md bg-[#FEF2F2] text-[#DC2626] flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i></div>
+          <div>
+            <div class="text-[14px] font-semibold text-[#161518]">Viewer</div>
+            <div class="text-[13px] text-[#656971]">Read-only. Dashboards and reports. For franchise partners & investors.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Override diagram -->
+    <div class="reveal">
+      <div class="rounded-[20px] border border-[#E6E8EB] bg-[#FAFAFB] p-8">
+        <!-- HQ row -->
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-[var(--sticky-orange)] text-white flex items-center justify-center"><i data-lucide="crown" class="w-5 h-5"></i></div>
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94]">HQ campaign</div>
+            <div class="text-[15px] font-semibold text-[#161518]">Black Friday · 30% off flower</div>
+          </div>
+        </div>
+
+        <!-- Template -->
+        <div class="rounded-xl border border-[#E6E8EB] bg-white p-4 mb-4">
+          <div class="flex items-center justify-between mb-2">
+            <div class="text-[11px] uppercase tracking-[0.08em] font-semibold text-[#898D94]">Subject line</div>
+            <span class="text-[9.5px] font-semibold text-[#0E8157] bg-[#ECFDF5] px-1.5 py-0.5 rounded">Inherited</span>
+          </div>
+          <div class="text-[13.5px] font-semibold text-[#161518]">🖤 Black Friday, 30% off all flower, all day</div>
+        </div>
+
+        <!-- Visual tree line -->
+        <div class="grid grid-cols-[1fr_1.3fr] gap-2 items-start">
+          <!-- Line -->
+          <div class="flex flex-col gap-0 items-end pt-1">
+            <div class="h-8 w-0 border-l-2 border-dashed border-[#C9CDD4] mr-4"></div>
+            <div class="h-8 w-0 border-l-2 border-dashed border-[#C9CDD4] mr-4"></div>
+            <div class="h-8 w-0 border-l-2 border-dashed border-[#C9CDD4] mr-4"></div>
+          </div>
+          <div class="flex flex-col gap-2">
+            <!-- Store 1 inherits -->
+            <div class="rounded-lg border border-[#E6E8EB] bg-white p-3 flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-md bg-[#ECFDF5] text-[#0E8157] flex items-center justify-center flex-shrink-0"><i data-lucide="store" class="w-3.5 h-3.5"></i></div>
+              <div class="flex-1 min-w-0">
+                <div class="text-[11px] font-semibold text-[#161518]">Oakland Grand</div>
+                <div class="text-[11px] text-[#898D94] truncate">🖤 Black Friday, 30% off all flower, all day</div>
+              </div>
+              <span class="text-[9px] font-semibold text-[#0E8157] bg-[#ECFDF5] px-1.5 py-0.5 rounded whitespace-nowrap">inherits</span>
+            </div>
+            <!-- Store 2 overrides -->
+            <div class="rounded-lg border-2 border-[var(--sticky-orange)] bg-[#FFF8F4] p-3 flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-md bg-[rgba(236,91,37,0.15)] text-[var(--sticky-orange)] flex items-center justify-center flex-shrink-0"><i data-lucide="edit-3" class="w-3.5 h-3.5"></i></div>
+              <div class="flex-1 min-w-0">
+                <div class="text-[11px] font-semibold text-[#161518]">Berkeley Shattuck</div>
+                <div class="text-[11px] text-[var(--sticky-orange)] truncate font-medium">🌳 Local's Black Friday, 35% off, students too</div>
+              </div>
+              <span class="text-[9px] font-semibold text-[var(--sticky-orange)] bg-white px-1.5 py-0.5 rounded whitespace-nowrap">override</span>
+            </div>
+            <!-- Store 3 inherits -->
+            <div class="rounded-lg border border-[#E6E8EB] bg-white p-3 flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-md bg-[#ECFDF5] text-[#0E8157] flex items-center justify-center flex-shrink-0"><i data-lucide="store" class="w-3.5 h-3.5"></i></div>
+              <div class="flex-1 min-w-0">
+                <div class="text-[11px] font-semibold text-[#161518]">San Jose Almaden</div>
+                <div class="text-[11px] text-[#898D94] truncate">🖤 Black Friday, 30% off all flower, all day</div>
+              </div>
+              <span class="text-[9px] font-semibold text-[#0E8157] bg-[#ECFDF5] px-1.5 py-0.5 rounded whitespace-nowrap">inherits</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-[#E6E8EB] flex items-center justify-between text-[11px]">
+          <div class="text-[#898D94]">5 of 6 stores inherit · 1 override approved by HQ</div>
+          <div class="flex items-center gap-1 text-[var(--sticky-orange)] font-semibold"><i data-lucide="shield-check" class="w-3 h-3"></i> Compliance-locked</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHARED LIST DEDUPE -->
+<section class="py-24 bg-[#161518] text-white relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(800px 400px at 80% 30%, rgba(59,130,246,0.12), transparent 60%);"></div>
+  <div class="relative max-w-[1240px] mx-auto px-6 grid grid-cols-[1.1fr_1fr] gap-14 items-center">
+    <div class="reveal">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        Unified customer graph
+      </div>
+      <h2 class="text-[44px] leading-[1.04] tracking-[-0.025em] font-medium mt-4" style="text-wrap:balance">
+        The same customer, one profile, no matter which of your stores they walked into.
+      </h2>
+      <p class="text-[17px] leading-[1.55] text-white/70 mt-4" style="text-wrap:pretty">
+        Sticky matches on phone + email + wallet pass ID across every POS in your org. So when Jennifer buys at Oakland on Tuesday and Berkeley on Friday, she's one person with one lifetime-value number and one send cadence.
+      </p>
+
+      <div class="grid grid-cols-2 gap-3 mt-8">
+        <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+          <div class="text-[34px] font-semibold tabular-nums leading-none">18%</div>
+          <div class="text-[12px] text-white/60 mt-2">Of customers visit 2+ stores in a chain</div>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+          <div class="text-[34px] font-semibold tabular-nums leading-none">0</div>
+          <div class="text-[12px] text-white/60 mt-2">Duplicate sends, guaranteed by the customer graph</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile card mock -->
+    <div class="reveal rounded-[20px] bg-white text-[#161518] p-6 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.4)]">
+      <div class="flex items-start gap-3 mb-5">
+        <div class="w-12 h-12 rounded-full bg-[var(--sticky-orange)] text-white font-semibold text-[16px] flex items-center justify-center">JR</div>
+        <div class="flex-1">
+          <div class="text-[15px] font-semibold text-[#161518]">Jennifer Ramirez</div>
+          <div class="text-[11.5px] text-[#898D94]">+1 (510) 555-0194 · jen.r@gmail.com</div>
+          <div class="mt-2 flex items-center gap-1.5 flex-wrap">
+            <span class="text-[9.5px] font-semibold uppercase tracking-wider bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] px-1.5 py-0.5 rounded">VIP</span>
+            <span class="text-[9.5px] font-semibold uppercase tracking-wider bg-[#EEF2FF] text-[#3730A3] px-1.5 py-0.5 rounded">Weekend</span>
+            <span class="text-[9.5px] font-semibold uppercase tracking-wider bg-[#ECFDF5] text-[#0E8157] px-1.5 py-0.5 rounded">Flower</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 mb-5">
+        <div class="text-center p-2 bg-[#FAFAFB] rounded-lg">
+          <div class="text-[18px] font-semibold tabular-nums">$3,842</div>
+          <div class="text-[10px] text-[#898D94]">Lifetime</div>
+        </div>
+        <div class="text-center p-2 bg-[#FAFAFB] rounded-lg">
+          <div class="text-[18px] font-semibold tabular-nums">47</div>
+          <div class="text-[10px] text-[#898D94]">Visits</div>
+        </div>
+        <div class="text-center p-2 bg-[#FAFAFB] rounded-lg">
+          <div class="text-[18px] font-semibold tabular-nums">3</div>
+          <div class="text-[10px] text-[#898D94]">Stores</div>
+        </div>
+      </div>
+
+      <div class="text-[10px] uppercase tracking-[0.08em] font-semibold text-[#898D94] mb-2">Recent visits · across your chain</div>
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center gap-2 text-[11.5px]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#0E8157]"></span>
+          <span class="text-[#161518] font-medium">Berkeley Shattuck</span>
+          <span class="text-[#898D94]">· $82 · Blue Dream 1/8</span>
+          <span class="ml-auto text-[#898D94] mono">Fri</span>
+        </div>
+        <div class="flex items-center gap-2 text-[11.5px]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#0E8157]"></span>
+          <span class="text-[#161518] font-medium">Oakland Grand</span>
+          <span class="text-[#898D94]">· $104 · Cart + pre-rolls</span>
+          <span class="ml-auto text-[#898D94] mono">Tue</span>
+        </div>
+        <div class="flex items-center gap-2 text-[11.5px]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#0E8157]"></span>
+          <span class="text-[#161518] font-medium">Oakland Grand</span>
+          <span class="text-[#898D94]">· $38 · Gummies 100mg</span>
+          <span class="ml-auto text-[#898D94] mono">Sat</span>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-[#EDEFF2] text-[10.5px] text-[#656971] flex items-center gap-1.5">
+        <i data-lucide="link" class="w-3 h-3 text-[var(--sticky-orange)]"></i>
+        Merged from 3 POS records · last matched Nov 12
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES GRID -->
+<section class="py-24 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex items-end justify-between gap-8 mb-10 reveal">
+      <div>
+        <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)] mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+          What changes on Scale plan
+        </div>
+        <h2 class="text-[44px] leading-[1.02] tracking-[-0.025em] font-medium text-[#161518]" style="text-wrap:balance">
+          Built for the chain-of-chains playbook.
+        </h2>
+      </div>
+      <a href="../pricing.html" class="text-[14px] font-medium text-[var(--sticky-orange)] hover:gap-2.5 transition-all inline-flex items-center gap-1.5 whitespace-nowrap">
+        See Scale plan pricing <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-3 gap-4">
+      <div class="reveal rounded-2xl border border-[#E6E8EB] p-6 flex flex-col gap-3 hover:border-[var(--sticky-orange)] hover:shadow-[0_14px_40px_-20px_rgba(236,91,37,0.25)] transition-all">
+        <div class="w-9 h-9 rounded-lg bg-[#EEF2FF] text-[#3730A3] flex items-center justify-center"><i data-lucide="layers" class="w-4.5 h-4.5"></i></div>
+        <div class="text-[15px] font-semibold text-[#161518]">Org, store, and segment scopes</div>
+        <p class="text-[12.5px] leading-[1.55] text-[#5F5F61]">Every asset, template, segment, journey, is scoped to org or store. Permissions flow down cleanly.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] p-6 flex flex-col gap-3 hover:border-[var(--sticky-orange)] hover:shadow-[0_14px_40px_-20px_rgba(236,91,37,0.25)] transition-all">
+        <div class="w-9 h-9 rounded-lg bg-[#ECFDF5] text-[#0E8157] flex items-center justify-center"><i data-lucide="filter" class="w-4.5 h-4.5"></i></div>
+        <div class="text-[15px] font-semibold text-[#161518]">Per-store audience filters</div>
+        <p class="text-[12.5px] leading-[1.55] text-[#5F5F61]">Send to "VIPs within 10 miles of this store" without exporting a CSV or writing SQL.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] p-6 flex flex-col gap-3 hover:border-[var(--sticky-orange)] hover:shadow-[0_14px_40px_-20px_rgba(236,91,37,0.25)] transition-all">
+        <div class="w-9 h-9 rounded-lg bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center"><i data-lucide="credit-card" class="w-4.5 h-4.5"></i></div>
+        <div class="text-[15px] font-semibold text-[#161518]">Chain-wide wallet passes</div>
+        <p class="text-[12.5px] leading-[1.55] text-[#5F5F61]">One loyalty pass works at every store. Points accrue centrally. Redeem anywhere.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] p-6 flex flex-col gap-3 hover:border-[var(--sticky-orange)] hover:shadow-[0_14px_40px_-20px_rgba(236,91,37,0.25)] transition-all">
+        <div class="w-9 h-9 rounded-lg bg-[#FFF3EB] text-[#D97706] flex items-center justify-center"><i data-lucide="shield-check" class="w-4.5 h-4.5"></i></div>
+        <div class="text-[15px] font-semibold text-[#161518]">Org-locked compliance</div>
+        <p class="text-[12.5px] leading-[1.55] text-[#5F5F61]">Quiet hours, age-gate, banned terms set once by HQ. Store managers can't disable them.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] p-6 flex flex-col gap-3 hover:border-[var(--sticky-orange)] hover:shadow-[0_14px_40px_-20px_rgba(236,91,37,0.25)] transition-all">
+        <div class="w-9 h-9 rounded-lg bg-[#F5F3FF] text-[#7C3AED] flex items-center justify-center"><i data-lucide="bar-chart-3" class="w-4.5 h-4.5"></i></div>
+        <div class="text-[15px] font-semibold text-[#161518]">Consolidated reporting</div>
+        <p class="text-[12.5px] leading-[1.55] text-[#5F5F61]">Board-ready exports. Revenue per member, per channel, per store, blended and broken out.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] p-6 flex flex-col gap-3 hover:border-[var(--sticky-orange)] hover:shadow-[0_14px_40px_-20px_rgba(236,91,37,0.25)] transition-all">
+        <div class="w-9 h-9 rounded-lg bg-[#FEF2F2] text-[#DC2626] flex items-center justify-center"><i data-lucide="life-buoy" class="w-4.5 h-4.5"></i></div>
+        <div class="text-[15px] font-semibold text-[#161518]">Priority support + onboarding</div>
+        <p class="text-[12.5px] leading-[1.55] text-[#5F5F61]">4-hour SLA. A launch specialist builds your first 10 campaigns and trains your team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MIGRATION TIMELINE -->
+<section class="py-24 bg-[#FAFAFB] border-y border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex flex-col gap-4 max-w-[760px] mb-12 reveal">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        The migration
+      </div>
+      <h2 class="text-[44px] leading-[1.04] tracking-[-0.025em] font-medium text-[#161518]" style="text-wrap:balance">
+        Off your old tool in 14 days. You don't touch anything.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-5 gap-0 relative">
+      <!-- Horizontal line -->
+      <div class="absolute top-5 left-[10%] right-[10%] h-[2px] bg-[#E6E8EB]"></div>
+
+      <!-- Step 1 -->
+      <div class="reveal flex flex-col items-center text-center px-3 relative">
+        <div class="w-10 h-10 rounded-full bg-[var(--sticky-orange)] text-white flex items-center justify-center text-[14px] font-bold relative z-10">1</div>
+        <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94] mt-3">Day 1–2</div>
+        <div class="text-[14px] font-semibold text-[#161518] mt-1">Data import kickoff</div>
+        <p class="text-[12px] text-[#5F5F61] leading-[1.5] mt-2">CSV or API pull from SpringBig, Alpine IQ, Mailchimp. Loyalty balances included.</p>
+      </div>
+      <div class="reveal flex flex-col items-center text-center px-3 relative">
+        <div class="w-10 h-10 rounded-full bg-[var(--sticky-orange)] text-white flex items-center justify-center text-[14px] font-bold relative z-10">2</div>
+        <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94] mt-3">Day 3–5</div>
+        <div class="text-[14px] font-semibold text-[#161518] mt-1">POS connect</div>
+        <p class="text-[12px] text-[#5F5F61] leading-[1.5] mt-2">All locations linked. Real-time transaction feed. Customer records merged.</p>
+      </div>
+      <div class="reveal flex flex-col items-center text-center px-3 relative">
+        <div class="w-10 h-10 rounded-full bg-[var(--sticky-orange)] text-white flex items-center justify-center text-[14px] font-bold relative z-10">3</div>
+        <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94] mt-3">Day 6–9</div>
+        <div class="text-[14px] font-semibold text-[#161518] mt-1">Templates + journeys</div>
+        <p class="text-[12px] text-[#5F5F61] leading-[1.5] mt-2">We rebuild your top 10 campaigns in Sticky. Our team, not yours.</p>
+      </div>
+      <div class="reveal flex flex-col items-center text-center px-3 relative">
+        <div class="w-10 h-10 rounded-full bg-[var(--sticky-orange)] text-white flex items-center justify-center text-[14px] font-bold relative z-10">4</div>
+        <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94] mt-3">Day 10–12</div>
+        <div class="text-[14px] font-semibold text-[#161518] mt-1">Team training</div>
+        <p class="text-[12px] text-[#5F5F61] leading-[1.5] mt-2">Marketing team, store managers, budtenders, each gets a 30-min session.</p>
+      </div>
+      <div class="reveal flex flex-col items-center text-center px-3 relative">
+        <div class="w-10 h-10 rounded-full bg-[#0E8157] text-white flex items-center justify-center text-[14px] font-bold relative z-10">5</div>
+        <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[#0E8157] mt-3">Day 13–14</div>
+        <div class="text-[14px] font-semibold text-[#161518] mt-1">Go live</div>
+        <p class="text-[12px] text-[#5F5F61] leading-[1.5] mt-2">First campaign sends. Your CSM stays in Slack with you for 30 days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER STORY -->
+<section class="py-24 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="rounded-[24px] border border-[#E6E8EB] bg-gradient-to-br from-white to-[#FAFAFB] p-12 grid grid-cols-[1.4fr_1fr] gap-10 items-center">
+      <div class="flex flex-col gap-6">
+        <div class="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.1em] uppercase text-[var(--sticky-orange)]">
+          <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
+          Customer story · Green Leaf Co.
+        </div>
+        <blockquote class="text-[30px] leading-[1.2] tracking-[-0.02em] font-medium text-[#161518]" style="text-wrap:balance">
+          &ldquo;We had 6 Mailchimp accounts and a shared Google Sheet. Sticky replaced all of it in two weeks, and now my store managers actually look at the data.&rdquo;
+        </blockquote>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-[#3B82F6] text-white font-semibold text-[15px] flex items-center justify-center">MR</div>
+          <div>
+            <div class="text-[14px] font-semibold text-[#161518]">Maya Reyes</div>
+            <div class="text-[12px] text-[#656971]">VP of Marketing, Green Leaf Co. · 6 stores, CA</div>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-2xl bg-[#161518] text-white p-5">
+          <div class="text-[44px] font-semibold tabular-nums leading-none">+42%</div>
+          <div class="text-[11px] text-white/60 mt-2">Attributed revenue lift</div>
+        </div>
+        <div class="rounded-2xl bg-[var(--sticky-orange)] text-white p-5">
+          <div class="text-[44px] font-semibold tabular-nums leading-none">14d</div>
+          <div class="text-[11px] text-white/80 mt-2">Off their old stack</div>
+        </div>
+        <div class="rounded-2xl bg-[#FAFAFB] border border-[#E6E8EB] text-[#161518] p-5 col-span-2">
+          <div class="text-[30px] font-semibold tabular-nums leading-none">$184k <span class="text-[14px] text-[#898D94] font-normal">/ 15 days</span></div>
+          <div class="text-[11px] text-[#656971] mt-2">Chain-wide attributed, Nov 1–15, 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-28 bg-[#161518] text-white relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(800px 400px at 20% 0%, rgba(59,130,246,0.16), transparent 60%), radial-gradient(700px 350px at 90% 100%, rgba(236,91,37,0.14), transparent 60%)"></div>
+  <div class="relative max-w-[1240px] mx-auto px-6 text-center flex flex-col items-center gap-6">
+    <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-white/70">
+      <span class="w-1.5 h-1.5 rounded-full bg-[var(--sticky-orange)]"></span>
+      3–10 store operators
+    </div>
+    <h2 class="text-[64px] leading-[1.02] tracking-[-0.03em] font-medium" style="text-wrap:balance">
+      Run your chain
+      <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[80px]">like one brand.</span>
+    </h2>
+    <p class="text-[18px] leading-[1.5] text-white/70 max-w-[640px]" style="text-wrap:pretty">
+      A launch specialist runs your migration. Your CSM lives in your Slack. Your managers finally agree on what &ldquo;the list&rdquo; means.
+    </p>
+    <div class="flex items-center gap-3 mt-2">
+      <a href="../book-demo.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium transition-colors gap-1.5">
+        Book a multi-location demo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+      <a href="../pricing.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-white/10 text-white hover:bg-white/15 font-medium transition-colors gap-1.5 border border-white/20">
+        See Scale pricing
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-white border-t border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6 py-12 flex flex-col gap-8">
+    <div class="flex flex-wrap items-start justify-between gap-8">
+      <div class="flex flex-col gap-3 max-w-[280px]">
+        <a href="../index.html" class="flex items-center gap-1.5">
+          <img src="../../assets/sticky-mark.png" class="h-6 w-auto" alt="" />
+          <span style="font-family:'Margot',cursive;font-style:italic" class="text-[26px] text-[var(--sticky-orange)] leading-none pb-0.5">sticky</span>
+        </a>
+        <p class="text-[13px] text-[#656971] leading-[1.5]">The marketing platform dispensaries are switching to. Email, SMS, push, wallet loyalty, all one canvas.</p>
+      </div>
+      <div class="grid grid-cols-3 gap-x-12 gap-y-2 text-[13px]">
+        <a href="../email.html" class="text-[#27272B] hover:text-[#161518]">Email</a>
+        <a href="../sms.html" class="text-[#27272B] hover:text-[#161518]">SMS</a>
+        <a href="../wallet.html" class="text-[#27272B] hover:text-[#161518]">Wallet loyalty</a>
+        <a href="../playbooks.html" class="text-[#27272B] hover:text-[#161518]">Playbooks · AI</a>
+        <a href="single-location.html" class="text-[#27272B] hover:text-[#161518]">Single shop</a>
+        <a href="multi-location.html" class="text-[#27272B] hover:text-[#161518]">Multi-location</a>
+        <a href="enterprise.html" class="text-[#27272B] hover:text-[#161518]">Enterprise</a>
+      </div>
+    </div>
+    <div class="border-t border-[#EDEFF2] pt-6 flex items-center justify-between text-[11.5px] text-[#898D94]">
+      <span>© 2026 Sticky, Inc. · Made for cannabis operators.</span>
+      <div class="flex items-center gap-4">
+        <a href="../privacy.html" class="hover:text-[#161518]">Privacy</a>
+        <a href="../terms.html" class="hover:text-[#161518]">Terms</a>
+        <a href="../security.html" class="hover:text-[#161518]">Security</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  lucide.createIcons();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_shared.css"></head><body>
+<style>
+  .badge { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:6px; font:500 12px var(--font-sans); border:1px solid transparent; }
+  .b-default { background: var(--sticky-orange); color:#fff; }
+  .b-warn { background:#FFF7ED; color:#9A3412; border-color:#FDBA74; }
+  .b-info { background:#EFF6FF; color:#1E40AF; border-color:#93C5FD; }
+  .b-success { background:#ECFDF5; color:#065F46; border-color:#6EE7B7; }
+  .b-danger { background:#FEF2F2; color:#991B1B; border-color:#FCA5A5; }
+  .b-outline { background:#fff; color: var(--fg-1); border-color: var(--border-1); }
+  .dot { width:6px; height:6px; border-radius:50%; background: currentColor; }
+</style>
+<div class="col" style="gap:10px;">
+  <div class="wrap">
+    <span class="badge b-default">Default</span>
+    <span class="badge b-success"><span class="dot"></span>Sent</span>
+    <span class="badge b-warn"><span class="dot"></span>Scheduled</span>
+    <span class="badge b-info"><span class="dot"></span>Draft</span>
+    <span class="badge b-danger"><span class="dot"></span>Failed</span>
+    <span class="badge b-outline">Archived</span>
+  </div>
+  <div class="wrap">
+    <span class="badge" style="background:#EEF2FF; color:#3730A3; border-color:#A5B4FC;"><span class="dot"></span>Draft</span>
+    <span class="badge" style="background:#F5F3FF; color:#5B21B6; border-color:#C4B5FD;"><span class="dot"></span>Queued</span>
+    <span class="badge" style="background:#F1F5F9; color:#334155; border-color:#CBD5E1;"><span class="dot"></span>Archived</span>
+  </div>
+</div>
+</body></html>

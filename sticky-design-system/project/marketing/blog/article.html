@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>How Terpwell replaced three tools and grew retention 2.4× in 90 days · Sticky Blog</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '../';</script>
+<script type="text/babel" src="../NavEmbed.jsx"></script>
+<style>
+  html, body { font-family: 'Inter Tight', -apple-system, sans-serif; background: #fff; color: #161518; font-feature-settings: 'ss01','cv11'; }
+  .serif { font-family: 'Inter Tight', -apple-system, sans-serif; font-feature-settings: 'ss01','cv11'; font-weight: 400; letter-spacing: -0.025em; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  ::selection { background: rgba(236,91,37,0.2); }
+  :root { --sticky-orange: #EC5B25; --sticky-orange-deep: #B84510; --ink: #161518; }
+
+  /* Reading column typography */
+  .prose { color: #27272B; font-size: 18px; line-height: 1.72; }
+  .prose > p { margin: 0 0 1.4em; text-wrap: pretty; }
+  .prose > p:first-of-type::first-line { font-variant: small-caps; letter-spacing: 0.04em; }
+  .prose > h2 { font-family: 'Inter Tight', -apple-system, sans-serif; font-weight: 400; font-size: 34px; line-height: 1.15; letter-spacing: -0.015em; margin: 2em 0 0.6em; color: #161518; }
+  .prose > h3 { font-family: 'Inter Tight', -apple-system, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.2; margin: 1.8em 0 0.4em; color: #161518; }
+  .prose a { color: var(--sticky-orange-deep); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .prose a:hover { color: var(--sticky-orange); }
+  .prose strong { color: #161518; font-weight: 600; }
+  .prose ul, .prose ol { margin: 0 0 1.4em; padding-left: 1.4em; }
+  .prose li { margin-bottom: 0.5em; }
+  .prose code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; background: rgba(22,21,24,0.06); padding: 1px 6px; border-radius: 4px; }
+  .prose blockquote { font-family: 'Inter Tight', -apple-system, sans-serif; font-style: italic; font-weight: 300; font-size: 28px; line-height: 1.3; margin: 1.6em 0; padding-left: 24px; border-left: 3px solid var(--sticky-orange); color: #161518; text-wrap: balance; }
+  .prose blockquote cite { display: block; font-family: 'Inter Tight', sans-serif; font-style: normal; font-size: 13px; color: #656971; margin-top: 16px; letter-spacing: 0.02em; }
+  .prose hr { border: 0; border-top: 1px solid #EDEFF2; margin: 3em 0; }
+  .prose figure { margin: 2em 0; }
+  .prose figcaption { font-size: 13px; color: #898D94; margin-top: 10px; text-align: center; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; }
+
+  /* Pull quote */
+  .pull-quote {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    font-weight: 300; font-style: italic;
+    font-size: 32px; line-height: 1.2; letter-spacing: -0.01em;
+    color: #161518; padding: 18px 0; margin: 2em 0;
+    border-top: 1px solid #161518; border-bottom: 1px solid #161518;
+    text-wrap: balance;
+  }
+
+  /* Stat callout */
+  .stat-callout { background: #FBE6D6; border-radius: 14px; padding: 24px 28px; margin: 2em 0; }
+  .stat-callout .num { font-family: 'Inter Tight', -apple-system, sans-serif; font-size: 56px; line-height: 1; font-weight: 300; color: var(--sticky-orange-deep); letter-spacing: -0.02em; }
+
+  /* Sidebar */
+  .toc-link { display: block; padding: 6px 12px; border-left: 2px solid transparent; font-size: 13px; line-height: 1.4; color: #656971; transition: all .15s; }
+  .toc-link:hover { color: #161518; }
+  .toc-link.active { color: #161518; border-left-color: var(--sticky-orange); font-weight: 500; }
+
+  /* Reading progress */
+  .read-bar { position: fixed; top: 0; left: 0; height: 2px; background: var(--sticky-orange); width: 0%; z-index: 60; transition: width .1s linear; }
+
+  /* Hero */
+  .hero-bg { background-image: radial-gradient(700px 300px at 0% 0%, rgba(236,91,37,0.06), transparent 65%); }
+
+  /* Inline product callout */
+  .product-callout {
+    margin: 2em 0;
+    border-radius: 14px;
+    padding: 24px 28px;
+    background: #161518;
+    color: #fff;
+    background-image: radial-gradient(400px 200px at 100% 0%, rgba(236,91,37,0.4), transparent 70%);
+  }
+
+  /* Embedded chart */
+  .chart-wrap { background: #FAFAFB; border: 1px solid #EDEFF2; border-radius: 14px; padding: 28px; }
+
+  .pill-cat { font-size: 10.5px; font-family: 'JetBrains Mono', monospace; font-weight: 500; padding: 3px 9px; border-radius: 999px; letter-spacing: 0.04em; text-transform: uppercase; display: inline-block; }
+</style>
+</head>
+<body data-screen-label="Blog Article">
+
+<div id="mnav-root"></div>
+
+<!-- Reading progress -->
+<div id="readBar" class="read-bar"></div>
+
+<!-- ───────  ARTICLE HEADER  ─────── -->
+<article>
+<header class="hero-bg border-b border-[#EDEFF2]">
+  <div class="max-w-[1180px] mx-auto px-6 pt-10 pb-12">
+    <!-- Breadcrumb -->
+    <div class="flex items-center gap-2.5 mb-8 flex-wrap text-[13px]">
+      <a href="../index.html" class="text-[#898D94] hover:text-[#161518]">Sticky</a>
+      <i data-lucide="chevron-right" class="w-3 h-3 text-[#C9CDD3]"></i>
+      <a href="index.html" class="text-[#898D94] hover:text-[#161518]">Blog</a>
+      <i data-lucide="chevron-right" class="w-3 h-3 text-[#C9CDD3]"></i>
+      <span class="text-[#161518]">Operator Interviews</span>
+    </div>
+
+    <div class="max-w-[820px]">
+      <div class="flex items-center gap-3 mb-7 flex-wrap">
+        <span class="pill-cat bg-[#161518] text-white">Operator interviews</span>
+        <span class="text-[12.5px] mono uppercase tracking-[0.12em] text-[#898D94]">April 24, 2026 &middot; 14 min read</span>
+      </div>
+      <h1 class="serif text-[44px] md:text-[64px] tracking-[-0.025em] font-light leading-[1.02] mb-6" style="text-wrap:balance">
+        How Terpwell replaced three tools and grew retention <em class="text-[var(--sticky-orange)]">2.4&times;</em> in 90 days.
+      </h1>
+      <p class="text-[20px] md:text-[22px] text-[#27272B] leading-[1.5] font-light max-w-[700px]" style="text-wrap:pretty">
+        We sat down with Ana Reyes, head of marketing at Terpwell, to walk through her exact migration playbook
+       , what she ripped out, what she kept, and the one mistake she'd never make again.
+      </p>
+    </div>
+
+    <div class="flex items-center justify-between mt-10 pt-8 border-t border-[#EDEFF2] flex-wrap gap-5">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-[#FBE6D6] flex items-center justify-center serif text-[22px] font-medium text-[var(--sticky-orange-deep)]">C</div>
+        <div>
+          <div class="text-[14px] font-medium">Casey Lim</div>
+          <div class="text-[12.5px] text-[#898D94]">Editor at Sticky &middot; <a href="#" class="hover:text-[#161518] underline">@caseylim</a></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 text-[13px] text-[#656971]">
+        <button class="inline-flex items-center gap-1.5 hover:text-[#161518]"><i data-lucide="bookmark" class="w-4 h-4"></i> Save</button>
+        <span class="text-[#C9CDD3]">·</span>
+        <button class="inline-flex items-center gap-1.5 hover:text-[#161518]"><i data-lucide="link" class="w-4 h-4"></i> Copy link</button>
+        <span class="text-[#C9CDD3]">·</span>
+        <button class="inline-flex items-center gap-1.5 hover:text-[#161518]"><i data-lucide="send" class="w-4 h-4"></i> Share</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Hero image / visual -->
+<div class="border-b border-[#EDEFF2]">
+  <div class="max-w-[1180px] mx-auto px-6 py-10">
+    <div class="aspect-[16/8] rounded-2xl overflow-hidden bg-[#161518] relative">
+      <div class="absolute inset-0" style="background:radial-gradient(800px 400px at 80% 20%, rgba(236,91,37,0.5), transparent 60%); background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 32px 32px;"></div>
+      <div class="absolute inset-0 flex items-center justify-center">
+        <div class="text-center text-white">
+          <div class="serif text-[120px] md:text-[200px] font-light leading-none">2.4<span class="text-[var(--sticky-orange)]">&times;</span></div>
+          <div class="mono text-[12px] tracking-[0.2em] uppercase mt-3 text-white/60">Retention lift &middot; days 1&ndash;90</div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-3 text-[12.5px] text-[#898D94] mono">Source: Terpwell internal data, Jan&ndash;Mar 2026.</div>
+  </div>
+</div>
+
+<!-- ───────  BODY: 3-column layout  ─────── -->
+<div class="max-w-[1180px] mx-auto px-6 py-16 grid lg:grid-cols-[200px_1fr_220px] gap-10">
+
+  <!-- LEFT: TOC -->
+  <aside class="hidden lg:block">
+    <div class="sticky top-24">
+      <div class="text-[10.5px] mono uppercase tracking-[0.16em] font-semibold text-[#898D94] mb-3 px-3">In this piece</div>
+      <nav id="tocNav" class="flex flex-col gap-0.5">
+        <a href="#stack-before" class="toc-link active">The stack before</a>
+        <a href="#switch" class="toc-link">Why she switched</a>
+        <a href="#first-30" class="toc-link">The first 30 days</a>
+        <a href="#data" class="toc-link">What the data showed</a>
+        <a href="#mistake" class="toc-link">The one mistake</a>
+        <a href="#playbook" class="toc-link">Ana's playbook</a>
+        <a href="#takeaways" class="toc-link">Takeaways</a>
+      </nav>
+      <div class="mt-8 pt-6 border-t border-[#EDEFF2] px-3">
+        <div class="text-[10.5px] mono uppercase tracking-[0.16em] font-semibold text-[#898D94] mb-2">Share</div>
+        <div class="flex gap-2">
+          <button class="w-8 h-8 rounded-full border border-[#E6E8EB] flex items-center justify-center hover:border-[#161518] hover:text-[var(--sticky-orange)]"><i data-lucide="send" class="w-3.5 h-3.5"></i></button>
+          <button class="w-8 h-8 rounded-full border border-[#E6E8EB] flex items-center justify-center hover:border-[#161518] hover:text-[var(--sticky-orange)]"><i data-lucide="at-sign" class="w-3.5 h-3.5"></i></button>
+          <button class="w-8 h-8 rounded-full border border-[#E6E8EB] flex items-center justify-center hover:border-[#161518] hover:text-[var(--sticky-orange)]"><i data-lucide="link" class="w-3.5 h-3.5"></i></button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CENTER: prose -->
+  <div class="prose max-w-[680px] mx-auto w-full">
+    <p>
+      In January, Terpwell, a single-store dispensary in Portland, OR, was running marketing through three separate tools. Klaviyo handled email. Attentive handled SMS. A homemade Airtable held loyalty balances, synced via a Zapier chain that broke, on average, twice a week. By April, all three were gone. Retention was up 2.4&times;, and Ana Reyes was sleeping again.
+    </p>
+    <p>
+      We talked to her about exactly how she did it, not the tidy case-study version, but the real one, with the broken POS sync and the Klaviyo segment that took a weekend to rebuild. She gave us the playbook on the condition we publish it warts and all.
+    </p>
+
+    <h2 id="stack-before">The stack before</h2>
+    <p>
+      Before Sticky, Terpwell's marketing surface was, in Ana's words, "a giant <code>if</code>-statement nobody understood anymore." The architecture was load-bearing duct tape:
+    </p>
+    <ul>
+      <li><strong>Klaviyo</strong> for email, with eight different exclusion segments to avoid sending cannabis-promo content to flagged subscribers.</li>
+      <li><strong>Attentive</strong> for SMS, gated behind a separate signup form and a separate consent flow.</li>
+      <li><strong>Airtable + Zapier</strong> as the loyalty system of record, balances synced to Dutchie POS once an hour, mostly.</li>
+    </ul>
+    <p>
+      The biggest issue wasn't tooling. It was that no two systems agreed on who a customer was. A customer might exist in Klaviyo with one email, in Attentive with a phone number, and in Airtable with a third identifier. Match rates were guesses.
+    </p>
+
+    <blockquote>
+      I once sent a 20%-off email to a customer who had unsubscribed in Attentive 14 months earlier. He drove 30 minutes to redeem it. Then he called me to complain.
+      <cite>- Ana Reyes, Head of Marketing, Terpwell</cite>
+    </blockquote>
+
+    <h2 id="switch">Why she switched</h2>
+    <p>
+      Ana didn't go shopping for new tools. The trigger was the Oregon OLCC's expanded notice requirements in late 2025, new rules about what cannabis SMS could and could not contain, with penalties scaling per-message. Her existing SMS provider didn't have a cannabis-aware compliance layer; every message had to be reviewed manually before send.
+    </p>
+    <p>
+      "I was spending three hours a week on copy review for a single send," she told us. "And I still wasn't confident."
+    </p>
+
+    <div class="pull-quote">
+      I was spending three hours a week on copy review for a single send. And I still wasn't confident.
+    </div>
+
+    <p>
+      She evaluated <a href="#">three vendors</a>: SpringBig, Alpine IQ, and Sticky. SpringBig and AIQ had cannabis-specific features but priced like enterprise software. Sticky, she'd seen us mentioned in a benchmark report, had a free migration program and would handle the SpringBig-style switch in under two weeks.
+    </p>
+
+    <h2 id="first-30">The first 30 days</h2>
+    <p>
+      The migration playbook Ana followed has since become the template our solutions team gives every new switching customer. Here's how the first 30 days actually went:
+    </p>
+    <ol>
+      <li><strong>Week 1.</strong> List + balance migration. Sticky exported from Klaviyo and Airtable, ran phone/email matching, and produced a single unified customer table. Match confidence per record was visible in the dashboard.</li>
+      <li><strong>Week 2.</strong> Wallet pass mint. Every loyalty member got an Apple/Google wallet pass via SMS. <strong>61% installed</strong> within 72 hours.</li>
+      <li><strong>Week 3.</strong> Journey rebuild. Welcome series, lapsed-customer winback, and a birthday flow, all moved from Klaviyo's flow editor into Sticky's Journey Builder.</li>
+      <li><strong>Week 4.</strong> First fully-Sticky send to the entire list. Open rate jumped 3.4 points vs. the prior six-week average in Klaviyo.</li>
+    </ol>
+
+    <h2 id="data">What the data showed</h2>
+    <p>
+      Three months in, the numbers were unambiguous. The headline isn't the open-rate bump, it's what happened to repurchase frequency.
+    </p>
+
+    <figure>
+      <div class="chart-wrap">
+        <div class="flex items-end justify-between gap-3 h-[200px] mb-4">
+          <div class="flex flex-col items-center gap-2 flex-1">
+            <div class="w-full bg-[#C9CDD3] rounded-t" style="height: 38%"></div>
+            <div class="text-[11px] mono text-[#898D94]">Pre</div>
+            <div class="text-[10px] text-[#898D94]">Repurchase 30d</div>
+          </div>
+          <div class="flex flex-col items-center gap-2 flex-1">
+            <div class="w-full bg-[var(--sticky-orange)] rounded-t" style="height: 92%"></div>
+            <div class="text-[11px] mono text-[#161518] font-medium">Post</div>
+            <div class="text-[10px] text-[#898D94]">Repurchase 30d</div>
+          </div>
+          <div class="flex flex-col items-center gap-2 flex-1">
+            <div class="w-full bg-[#C9CDD3] rounded-t" style="height: 28%"></div>
+            <div class="text-[11px] mono text-[#898D94]">Pre</div>
+            <div class="text-[10px] text-[#898D94]">Avg orders / cust</div>
+          </div>
+          <div class="flex flex-col items-center gap-2 flex-1">
+            <div class="w-full bg-[var(--sticky-orange)] rounded-t" style="height: 67%"></div>
+            <div class="text-[11px] mono text-[#161518] font-medium">Post</div>
+            <div class="text-[10px] text-[#898D94]">Avg orders / cust</div>
+          </div>
+        </div>
+        <div class="text-[12px] text-[#656971] leading-relaxed">
+          Repurchase-within-30-days rose from <strong class="text-[#161518]">22%</strong> to <strong class="text-[var(--sticky-orange-deep)]">53%</strong>. Average orders per customer rose from <strong class="text-[#161518]">2.1</strong> to <strong class="text-[var(--sticky-orange-deep)]">5.0</strong> over the 90-day window.
+        </div>
+      </div>
+      <figcaption>Terpwell internal data &middot; Jan 2, Apr 1, 2026 &middot; n = 8,914 customers</figcaption>
+    </figure>
+
+    <div class="stat-callout">
+      <div class="num">2.4&times;</div>
+      <div class="text-[15px] text-[#7A3A14] mt-2 leading-snug">Increase in 30-day repurchase rate <span class="text-[#B84510]">vs.</span> 90-day pre-migration baseline.</div>
+    </div>
+
+    <h2 id="mistake">The one mistake she'd never make again</h2>
+    <p>
+      Ana didn't migrate her email creative library. She rebuilt every template from scratch in Sticky's editor, partly because the Klaviyo HTML was, in her words, "a mess only the agency understood." It cost her an extra week.
+    </p>
+    <p>
+      "If I did this again," she said, "I'd export the templates as MJML and let Sticky's import handle them. It would have saved a weekend of my life. Don't be a hero."
+    </p>
+
+    <h2 id="playbook">Ana's playbook</h2>
+    <p>
+      We asked Ana to write down the rules she follows now, post-migration. Here they are, lightly edited:
+    </p>
+    <ol>
+      <li><strong>Phone is the customer ID.</strong> Email is a channel preference, not an identity.</li>
+      <li><strong>Wallet first, email second.</strong> Open rates on a wallet push are 4&times; email's. Use email for context, wallet for urgency.</li>
+      <li><strong>One journey, two paths.</strong> Every flow has a "consented to SMS" path and an "email-only" path. Never one without the other.</li>
+      <li><strong>Compliance review happens at template level.</strong> Not at send time. If your tool can't enforce that, change tools.</li>
+      <li><strong>Measure repurchase, not opens.</strong> Opens lie. POS-attached revenue doesn't.</li>
+    </ol>
+
+    <!-- Inline product callout (medium lockup) -->
+    <div class="product-callout">
+      <div class="text-[10.5px] mono uppercase tracking-[0.16em] font-semibold text-[var(--sticky-orange)] mb-2">Want to run Ana's playbook?</div>
+      <div class="serif text-[26px] tracking-[-0.01em] font-light leading-tight mb-3" style="text-wrap:balance">We packaged the migration as a free, no-contract program.</div>
+      <p class="text-[14px] text-white/70 leading-[1.5] mb-5 max-w-[520px]">List + balance migration, journey rebuild, and wallet pass mint, all included. Switch costs zero.</p>
+      <a href="../book-demo.html" class="inline-flex items-center gap-2 h-10 px-5 rounded-lg bg-[var(--sticky-orange)] text-white text-[13.5px] font-medium hover:bg-[var(--sticky-orange-deep)] transition-colors">
+        Get a switch quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+
+    <h2 id="takeaways">Takeaways</h2>
+    <p>
+      If there's one through-line in this story, it's that <strong>retention is a tooling problem before it's a strategy problem.</strong> Ana didn't change her offers, her promotions, or her cadence. She just made it possible for one customer to actually be one customer across email, SMS, and loyalty, and the strategy she'd already had started working.
+    </p>
+    <p>
+      Most of the dispensaries we talk to are running some version of Terpwell's pre-migration stack. The numbers in this case study aren't outliers; they're roughly the median lift we see when an operator consolidates onto Sticky. <a href="#">Our 2026 benchmarks report</a> has the full distribution, if you want to see where you'd land.
+    </p>
+
+    <hr />
+
+    <p class="text-[14px] text-[#656971] leading-[1.6]">
+      <em>Casey Lim is the editor at Sticky. She covers cannabis compliance, retention, and operator interviews. Got a story to share? <a href="../contact-support.html">Drop her a line</a>.</em>
+    </p>
+  </div>
+
+  <!-- RIGHT: meta + sidebar CTA -->
+  <aside class="hidden lg:block">
+    <div class="sticky top-24 space-y-5">
+      <div class="rounded-xl border border-[#E6E8EB] p-4">
+        <div class="text-[10.5px] mono uppercase tracking-[0.14em] font-semibold text-[#898D94] mb-3">Tagged</div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-[11.5px] mono px-2 py-1 rounded-full bg-[#F4F5F7] text-[#27272B]">migration</span>
+          <span class="text-[11.5px] mono px-2 py-1 rounded-full bg-[#F4F5F7] text-[#27272B]">SpringBig</span>
+          <span class="text-[11.5px] mono px-2 py-1 rounded-full bg-[#F4F5F7] text-[#27272B]">retention</span>
+          <span class="text-[11.5px] mono px-2 py-1 rounded-full bg-[#F4F5F7] text-[#27272B]">wallet</span>
+          <span class="text-[11.5px] mono px-2 py-1 rounded-full bg-[#F4F5F7] text-[#27272B]">single-store</span>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-[#161518] text-white p-5 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-50 pointer-events-none" style="background:radial-gradient(300px 150px at 100% 0%, rgba(236,91,37,0.5), transparent 60%)"></div>
+        <div class="relative">
+          <div class="text-[10.5px] mono uppercase tracking-[0.14em] font-semibold text-[var(--sticky-orange)] mb-2">Stay in the loop</div>
+          <div class="serif text-[18px] leading-[1.2] mb-3 font-light">One playbook every Friday.</div>
+          <p class="text-[12.5px] text-white/60 leading-snug mb-4">2,400 cannabis operators read the Sticky Note. You should too.</p>
+          <input type="email" placeholder="you@yourstore.com" class="w-full px-3 py-2 rounded-lg bg-white/8 border border-white/15 text-white placeholder:text-white/35 text-[12.5px] mb-2 focus:outline-none focus:border-[var(--sticky-orange)]" />
+          <button class="w-full px-3 py-2 rounded-lg bg-[var(--sticky-orange)] text-white text-[12.5px] font-medium hover:bg-[var(--sticky-orange-deep)]">Subscribe</button>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-[#E6E8EB] p-4">
+        <div class="text-[10.5px] mono uppercase tracking-[0.14em] font-semibold text-[#898D94] mb-2">Cited in this piece</div>
+        <a href="../book-demo.html" class="block text-[13px] py-1.5 hover:text-[var(--sticky-orange)] border-b border-[#EDEFF2]">2026 Dispensary Benchmarks Report &rarr;</a>
+        <a href="../solutions/switching-springbig.html" class="block text-[13px] py-1.5 hover:text-[var(--sticky-orange)] border-b border-[#EDEFF2]">Switching from SpringBig &rarr;</a>
+        <a href="../journey-builder.html" class="block text-[13px] py-1.5 hover:text-[var(--sticky-orange)] border-b border-[#EDEFF2]">Journey Builder &rarr;</a>
+        <a href="../playbooks.html" class="block text-[13px] py-1.5 hover:text-[var(--sticky-orange)]">Playbooks &middot; AI &rarr;</a>
+      </div>
+    </div>
+  </aside>
+</div>
+</article>
+
+<!-- ───────  RELATED POSTS  ─────── -->
+<section class="py-16 border-t border-[#EDEFF2] bg-[#FAFAFB]">
+  <div class="max-w-[1180px] mx-auto px-6">
+    <div class="flex items-end justify-between mb-9 flex-wrap gap-4">
+      <h2 class="serif text-[34px] tracking-[-0.02em] font-light leading-[1.1]">Keep reading</h2>
+      <a href="index.html" class="text-[13.5px] font-medium text-[#161518] hover:text-[var(--sticky-orange)] inline-flex items-center gap-1.5">All posts <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <a href="article.html" class="group block">
+        <div class="aspect-[16/10] rounded-xl overflow-hidden mb-4 relative" style="background:linear-gradient(135deg,#5A1F4A,#2A0F23)">
+          <div class="absolute inset-0 flex items-center justify-center serif text-white text-[120px] font-light leading-none opacity-90">"</div>
+          <span class="absolute top-4 left-4 pill-cat bg-white/95 text-[#161518]">Operator interviews</span>
+        </div>
+        <div class="text-[11.5px] mono uppercase tracking-[0.12em] text-[#898D94] mb-2">Apr 8 &middot; 16 min read</div>
+        <h3 class="serif text-[20px] leading-[1.2] tracking-[-0.01em] font-light group-hover:text-[var(--sticky-orange)] transition-colors" style="text-wrap:balance">"Klaviyo isn't built for us." A conversation with Field &amp; Flower's CMO.</h3>
+      </a>
+      <a href="article.html" class="group block">
+        <div class="aspect-[16/10] rounded-xl overflow-hidden mb-4 relative" style="background:linear-gradient(135deg,#1F3A5F,#0F2237)">
+          <div class="absolute inset-0 flex items-center justify-center serif text-white text-[120px] font-light leading-none opacity-90">↻</div>
+          <span class="absolute top-4 left-4 pill-cat bg-white/95 text-[#161518]">Playbooks</span>
+        </div>
+        <div class="text-[11.5px] mono uppercase tracking-[0.12em] text-[#898D94] mb-2">Apr 14 &middot; 7 min read</div>
+        <h3 class="serif text-[20px] leading-[1.2] tracking-[-0.01em] font-light group-hover:text-[var(--sticky-orange)] transition-colors" style="text-wrap:balance">The 21-day winback: a step-by-step journey for lapsed cannabis buyers.</h3>
+      </a>
+      <a href="article.html" class="group block">
+        <div class="aspect-[16/10] rounded-xl overflow-hidden mb-4 relative" style="background:#FBE6D6">
+          <svg viewBox="0 0 200 120" class="absolute inset-0 m-auto w-3/4 h-3/4"><polyline points="10,100 40,80 70,90 100,55 130,65 160,30 190,40" fill="none" stroke="#EC5B25" stroke-width="3" stroke-linecap="round"/></svg>
+          <span class="absolute top-4 left-4 pill-cat bg-[#161518] text-white">Data &amp; benchmarks</span>
+        </div>
+        <div class="text-[11.5px] mono uppercase tracking-[0.12em] text-[#898D94] mb-2">Apr 17 &middot; 18 min read</div>
+        <h3 class="serif text-[20px] leading-[1.2] tracking-[-0.01em] font-light group-hover:text-[var(--sticky-orange)] transition-colors" style="text-wrap:balance">The 2026 dispensary benchmarks report: 1,400 stores, one big surprise.</h3>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer CTA -->
+<section class="py-20 bg-[#161518] text-white relative overflow-hidden">
+  <div class="absolute inset-0 opacity-40 pointer-events-none" style="background:radial-gradient(800px 400px at 80% 100%, rgba(236,91,37,0.5), transparent 60%)"></div>
+  <div class="max-w-[820px] mx-auto px-6 text-center relative">
+    <div class="text-[11px] mono uppercase tracking-[0.16em] font-semibold text-[var(--sticky-orange)] mb-4">Ready to talk?</div>
+    <h2 class="serif text-[44px] md:text-[56px] tracking-[-0.025em] font-light leading-[1.05] mb-5" style="text-wrap:balance">
+      See if Sticky fits your stack in 20 minutes.
+    </h2>
+    <p class="text-[16px] text-white/70 leading-[1.6] mb-7 max-w-[560px] mx-auto" style="text-wrap:pretty">
+      We'll walk through your current setup, your switching cost, and what a 90-day migration looks like
+      for a store your size. No commitment.
+    </p>
+    <a href="../book-demo.html" class="inline-flex items-center gap-2 h-12 px-7 rounded-lg bg-[var(--sticky-orange)] text-white text-[14.5px] font-medium hover:bg-[var(--sticky-orange-deep)] transition-colors">
+      Book a demo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+    </a>
+  </div>
+</section>
+
+<footer class="bg-white py-10 border-t border-[#EDEFF2]">
+  <div class="max-w-[1180px] mx-auto px-6 flex flex-wrap items-center justify-between gap-4 text-[13px] text-[#656971]">
+    <div class="flex items-center gap-2">
+      <span class="serif text-[20px] font-light text-[#161518]">Sticky</span>
+      <span class="text-[#C9CDD3]">·</span>
+      <a href="index.html" class="hover:text-[#161518]">The Blog</a>
+    </div>
+    <div class="flex items-center gap-5">
+      <a href="../help-center.html" class="hover:text-[#161518]">Help Center</a>
+      <a href="../developers.html" class="hover:text-[#161518]">Developers</a>
+      <a href="../contact-support.html" class="hover:text-[#161518]">Support</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const refresh = () => window.lucide?.createIcons();
+  refresh(); setInterval(refresh, 1000);
+
+  // Reading progress
+  const bar = document.getElementById('readBar');
+  const article = document.querySelector('article');
+  function updateBar() {
+    const rect = article.getBoundingClientRect();
+    const total = article.offsetHeight - window.innerHeight;
+    const scrolled = -rect.top;
+    const pct = Math.max(0, Math.min(1, scrolled / Math.max(total, 1)));
+    bar.style.width = (pct * 100) + '%';
+  }
+  document.addEventListener('scroll', updateBar, { passive: true });
+  updateBar();
+
+  // TOC active section
+  const tocLinks = [...document.querySelectorAll('#tocNav a')];
+  const sections = tocLinks.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) {
+        const id = '#' + e.target.id;
+        tocLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => io.observe(s));
+</script>
+</body>
+</html>

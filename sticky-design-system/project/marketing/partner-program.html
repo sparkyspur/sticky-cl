@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Partner Program · Sticky Certified Coaches</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '';</script>
+<script type="text/babel" src="NavEmbed.jsx"></script>
+<style>
+  html, body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: #fff;
+    color: #161518;
+    font-feature-settings: 'ss01','cv11';
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  ::selection { background: rgba(236,91,37,0.2); }
+  :root { --sticky-orange: #EC5B25; --sticky-orange-deep: #B84510; }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s, transform .55s; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Hero gradient backdrop */
+  .hero-bg {
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(236,91,37,0.13), transparent 60%),
+      radial-gradient(700px 380px at 0% 100%, rgba(236,91,37,0.07), transparent 55%),
+      linear-gradient(#FFFEFB, #FBF7F1);
+  }
+
+  /* Card hover */
+  .lift { transition: transform .25s cubic-bezier(.22,1,.36,1), border-color .25s, box-shadow .25s; }
+  .lift:hover { transform: translateY(-3px); border-color: #161518; box-shadow: 0 18px 30px -16px rgba(17,24,28,0.18); }
+
+  /* Step connector */
+  .step-rail { position: relative; }
+  .step-rail::before {
+    content: '';
+    position: absolute;
+    left: 23px; top: 56px; bottom: 56px;
+    width: 2px; background: repeating-linear-gradient(to bottom, #E6E8EB 0 6px, transparent 6px 12px);
+  }
+
+  /* Tier ladder */
+  .tier-card { transition: all .3s; }
+  .tier-card.featured { border-color: var(--sticky-orange) !important; box-shadow: 0 24px 40px -20px rgba(236,91,37,0.32); }
+
+  /* Badge gloss */
+  .badge-coin {
+    background:
+      radial-gradient(circle at 30% 25%, rgba(255,255,255,0.55), transparent 45%),
+      linear-gradient(135deg, #EC5B25, #B84510);
+  }
+
+  /* FAQ */
+  details summary { list-style: none; cursor: pointer; }
+  details summary::-webkit-details-marker { display: none; }
+  details[open] .faq-chev { transform: rotate(180deg); }
+  .faq-chev { transition: transform .2s; }
+
+  /* Sample directory chip stripe */
+  .verified-pill {
+    background: linear-gradient(135deg, rgba(236,91,37,0.10), rgba(236,91,37,0.04));
+  }
+</style>
+</head>
+<body data-screen-label="Partner Program">
+
+<div id="mnav-root"></div>
+
+<!-- ────────────────────  HERO  ──────────────────── -->
+<section class="hero-bg border-b border-[#EDEFF2]">
+  <div class="max-w-[1200px] mx-auto px-6 pt-20 pb-24 grid grid-cols-12 gap-10 items-center">
+    <div class="col-span-12 lg:col-span-7">
+      <div class="inline-flex items-center gap-2 px-3 h-7 rounded-full bg-white border border-[#E6E8EB] text-[12px] font-medium text-[#27272B] mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-[var(--sticky-orange)]"></span>
+        Partner Program · Now accepting applications
+      </div>
+      <h1 class="text-[64px] leading-[1.02] tracking-[-0.025em] font-medium" style="text-wrap:balance">
+        Become a Sticky<br/>
+        <span class="italic font-light">Certified Coach.</span>
+      </h1>
+      <p class="mt-6 text-[18px] leading-[1.55] text-[#27272B] max-w-[560px]" style="text-wrap:pretty">
+        For cannabis marketing agencies, fractional CMOs, and loyalty consultants who want to launch
+        and manage programs that actually move flower, on behalf of their clients.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="#apply" class="inline-flex items-center gap-2 h-12 px-6 rounded-lg bg-[#161518] text-white text-[14.5px] font-medium hover:bg-[var(--sticky-orange)] transition-colors">
+          Apply to the program <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#directory" class="inline-flex items-center gap-2 h-12 px-5 rounded-lg border border-[#161518] text-[14.5px] font-medium hover:bg-[#161518] hover:text-white transition-colors">
+          See the directory
+        </a>
+      </div>
+      <div class="mt-10 flex items-center gap-7 text-[13px] text-[#656971]">
+        <div class="flex items-center gap-2"><i data-lucide="badge-check" class="w-4 h-4 text-[var(--sticky-orange)]"></i> Free to apply</div>
+        <div class="flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-[var(--sticky-orange)]"></i> Cohort-based onboarding</div>
+        <div class="flex items-center gap-2"><i data-lucide="dollar-sign" class="w-4 h-4 text-[var(--sticky-orange)]"></i> Recurring revenue share</div>
+      </div>
+    </div>
+
+    <!-- Hero badge / coin visual -->
+    <div class="col-span-12 lg:col-span-5 flex justify-center lg:justify-end">
+      <div class="relative">
+        <div class="w-[300px] h-[300px] rounded-full badge-coin flex items-center justify-center shadow-[0_30px_60px_-20px_rgba(236,91,37,0.5)]">
+          <div class="w-[260px] h-[260px] rounded-full border-2 border-white/30 flex flex-col items-center justify-center text-white">
+            <i data-lucide="award" class="w-12 h-12 mb-3"></i>
+            <div class="text-[11px] uppercase tracking-[0.18em] font-medium opacity-80">Sticky</div>
+            <div class="text-[28px] font-semibold tracking-[-0.02em] leading-tight mt-1">Certified</div>
+            <div class="text-[18px] italic font-light tracking-tight">Coach</div>
+            <div class="mt-4 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[10.5px] tracking-[0.12em] uppercase font-medium">
+              Class of '26
+            </div>
+          </div>
+        </div>
+        <!-- Floating chips -->
+        <div class="absolute -top-4 -left-12 bg-white rounded-xl border border-[#E6E8EB] px-3 py-2 shadow-lg flex items-center gap-2">
+          <i data-lucide="dollar-sign" class="w-3.5 h-3.5 text-[#0E8157]"></i>
+          <span class="text-[12px] font-medium">20% rev share</span>
+        </div>
+        <div class="absolute -bottom-2 -right-6 bg-white rounded-xl border border-[#E6E8EB] px-3 py-2 shadow-lg flex items-center gap-2">
+          <i data-lucide="megaphone" class="w-3.5 h-3.5 text-[var(--sticky-orange)]"></i>
+          <span class="text-[12px] font-medium">Co-marketing</span>
+        </div>
+        <div class="absolute top-1/2 -right-16 bg-white rounded-xl border border-[#E6E8EB] px-3 py-2 shadow-lg flex items-center gap-2">
+          <i data-lucide="rocket" class="w-3.5 h-3.5 text-[#27272B]"></i>
+          <span class="text-[12px] font-medium">Early access</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────  WHO'S IT FOR  ──────────────────── -->
+<section class="border-b border-[#EDEFF2]">
+  <div class="max-w-[1200px] mx-auto px-6 py-24">
+    <div class="max-w-[680px] mb-14">
+      <div class="text-[12px] uppercase tracking-[0.16em] font-medium text-[var(--sticky-orange-deep)] mb-3">Who it's for</div>
+      <h2 class="text-[44px] leading-[1.05] tracking-[-0.02em] font-medium" style="text-wrap:balance">
+        Marketers who want to <span class="italic font-light">own</span> a client's loyalty program -
+        not just send the occasional blast.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- Card 1 -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-7 bg-white">
+        <div class="w-11 h-11 rounded-xl bg-[rgba(236,91,37,0.10)] flex items-center justify-center mb-5">
+          <i data-lucide="building-2" class="w-5 h-5 text-[var(--sticky-orange)]"></i>
+        </div>
+        <div class="text-[20px] font-medium mb-2">Cannabis marketing agencies</div>
+        <p class="text-[14.5px] leading-[1.55] text-[#656971]" style="text-wrap:pretty">
+          You already run paid, organic, and email for dispensary clients. Add loyalty + SMS as a
+          retainer line item, with Sticky as the platform behind the scenes.
+        </p>
+      </div>
+      <!-- Card 2 -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-7 bg-white">
+        <div class="w-11 h-11 rounded-xl bg-[rgba(236,91,37,0.10)] flex items-center justify-center mb-5">
+          <i data-lucide="user-cog" class="w-5 h-5 text-[var(--sticky-orange)]"></i>
+        </div>
+        <div class="text-[20px] font-medium mb-2">Fractional CMOs &amp; consultants</div>
+        <p class="text-[14.5px] leading-[1.55] text-[#656971]" style="text-wrap:pretty">
+          You parachute in to fix retention. Get certified once, then bring Sticky to every client
+          rather than learning a new stack each engagement.
+        </p>
+      </div>
+      <!-- Card 3 -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-7 bg-white">
+        <div class="w-11 h-11 rounded-xl bg-[rgba(236,91,37,0.10)] flex items-center justify-center mb-5">
+          <i data-lucide="sparkles" class="w-5 h-5 text-[var(--sticky-orange)]"></i>
+        </div>
+        <div class="text-[20px] font-medium mb-2">Loyalty &amp; lifecycle specialists</div>
+        <p class="text-[14.5px] leading-[1.55] text-[#656971]" style="text-wrap:pretty">
+          You live in segments, journeys, and win-back flows. Sticky's the cleanest cannabis-first
+          stack to do that work in, and we'll send qualified clients your way.
+        </p>
+      </div>
+    </div>
+
+    <!-- Not for you -->
+    <div class="mt-10 rounded-2xl border border-dashed border-[#D7DADF] p-6 flex items-start gap-4 bg-[#FAFAFB]">
+      <i data-lucide="info" class="w-5 h-5 text-[#656971] mt-0.5"></i>
+      <div>
+        <div class="text-[14px] font-medium mb-1">Not the right fit if &hellip;</div>
+        <p class="text-[13.5px] text-[#656971] leading-[1.55]" style="text-wrap:pretty">
+          You're a generalist who hasn't shipped a loyalty or SMS program before, you're a software
+          reseller looking for white-label, or you want to staff aug a single dispensary. We'll point
+          you to better-fit programs at <a href="help-center.html" class="underline">Sticky Academy</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────  CERTIFICATION PATH  ──────────────────── -->
+<section class="bg-[#FAFAFB] border-b border-[#EDEFF2]">
+  <div class="max-w-[1200px] mx-auto px-6 py-24">
+    <div class="max-w-[680px] mb-14">
+      <div class="text-[12px] uppercase tracking-[0.16em] font-medium text-[var(--sticky-orange-deep)] mb-3">The certification path</div>
+      <h2 class="text-[44px] leading-[1.05] tracking-[-0.02em] font-medium" style="text-wrap:balance">
+        Four steps. Roughly six weeks.<br/>
+        <span class="italic font-light">No shortcuts.</span>
+      </h2>
+      <p class="mt-5 text-[16px] text-[#656971] leading-[1.55] max-w-[580px]" style="text-wrap:pretty">
+        Certification proves to dispensary owners that you've actually used Sticky end-to-end -
+        not that you watched a webinar once. Every step is hands-on.
+      </p>
+    </div>
+
+    <div class="step-rail flex flex-col gap-6">
+      <!-- Step 1 -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-7 bg-white grid grid-cols-12 gap-6 items-center">
+        <div class="col-span-12 md:col-span-1 flex md:flex-col items-center md:items-start gap-3">
+          <div class="w-12 h-12 rounded-full bg-[#161518] text-white flex items-center justify-center font-semibold text-[16px]">01</div>
+        </div>
+        <div class="col-span-12 md:col-span-7">
+          <div class="text-[12px] uppercase tracking-[0.14em] font-medium text-[#898D94] mb-1">Week 1&ndash;2 · Self-paced</div>
+          <div class="text-[22px] font-medium mb-2">Complete Sticky Academy</div>
+          <p class="text-[14.5px] text-[#656971] leading-[1.55]" style="text-wrap:pretty">
+            17 short product walkthroughs covering the dashboard, segments, journeys, wallet
+            passes, templates, and reporting. Pass the 10-question practical exam at the end with 80%+.
+          </p>
+          <a href="help-center.html#academy" class="mt-3 inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--sticky-orange)] hover:gap-2.5 transition-all">
+            Open Sticky Academy <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <div class="rounded-xl border border-[#E6E8EB] p-4 bg-[#FAFAFB]">
+            <div class="text-[11px] uppercase tracking-[0.12em] font-medium text-[#898D94] mb-2">Deliverable</div>
+            <div class="flex items-center gap-2 text-[13.5px]">
+              <i data-lucide="circle-check" class="w-4 h-4 text-[#0E8157]"></i>
+              Academy completion cert (auto-issued)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-7 bg-white grid grid-cols-12 gap-6 items-center">
+        <div class="col-span-12 md:col-span-1 flex md:flex-col items-center md:items-start gap-3">
+          <div class="w-12 h-12 rounded-full bg-[#161518] text-white flex items-center justify-center font-semibold text-[16px]">02</div>
+        </div>
+        <div class="col-span-12 md:col-span-7">
+          <div class="text-[12px] uppercase tracking-[0.14em] font-medium text-[#898D94] mb-1">Week 2&ndash;4 · Hands-on</div>
+          <div class="text-[22px] font-medium mb-2">Build a sandbox program</div>
+          <p class="text-[14.5px] text-[#656971] leading-[1.55]" style="text-wrap:pretty">
+            We give you a fully-loaded sandbox workspace with 12k synthetic customers and 90 days of
+            order history. You'll ship: 3 segments, 2 journeys (welcome + win-back), 1 wallet pass
+            with tier-based perks, and 1 SMS campaign with proper compliance language.
+          </p>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <div class="rounded-xl border border-[#E6E8EB] p-4 bg-[#FAFAFB]">
+            <div class="text-[11px] uppercase tracking-[0.12em] font-medium text-[#898D94] mb-2">Deliverable</div>
+            <div class="flex items-center gap-2 text-[13.5px]">
+              <i data-lucide="circle-check" class="w-4 h-4 text-[#0E8157]"></i>
+              Live sandbox URL we can audit
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-7 bg-white grid grid-cols-12 gap-6 items-center">
+        <div class="col-span-12 md:col-span-1 flex md:flex-col items-center md:items-start gap-3">
+          <div class="w-12 h-12 rounded-full bg-[#161518] text-white flex items-center justify-center font-semibold text-[16px]">03</div>
+        </div>
+        <div class="col-span-12 md:col-span-7">
+          <div class="text-[12px] uppercase tracking-[0.14em] font-medium text-[#898D94] mb-1">Week 4 · 60-min live session</div>
+          <div class="text-[22px] font-medium mb-2">Defend your sandbox</div>
+          <p class="text-[14.5px] text-[#656971] leading-[1.55]" style="text-wrap:pretty">
+            One-on-one with a Sticky solutions engineer. You'll walk us through your sandbox build,
+            explain the trade-offs you made, and answer scenario questions like "this dispensary's
+            CAC just doubled, what do you change in the next 30 days?"
+          </p>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <div class="rounded-xl border border-[#E6E8EB] p-4 bg-[#FAFAFB]">
+            <div class="text-[11px] uppercase tracking-[0.12em] font-medium text-[#898D94] mb-2">Deliverable</div>
+            <div class="flex items-center gap-2 text-[13.5px]">
+              <i data-lucide="circle-check" class="w-4 h-4 text-[#0E8157]"></i>
+              Pass / fail with written feedback
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="lift rounded-2xl border-2 border-[var(--sticky-orange)] p-7 bg-white grid grid-cols-12 gap-6 items-center" style="box-shadow: 0 24px 40px -20px rgba(236,91,37,0.32);">
+        <div class="col-span-12 md:col-span-1 flex md:flex-col items-center md:items-start gap-3">
+          <div class="w-12 h-12 rounded-full badge-coin text-white flex items-center justify-center font-semibold text-[16px]">04</div>
+        </div>
+        <div class="col-span-12 md:col-span-7">
+          <div class="text-[12px] uppercase tracking-[0.14em] font-medium text-[var(--sticky-orange-deep)] mb-1">Week 5&ndash;6 · Co-launch</div>
+          <div class="text-[22px] font-medium mb-2">Launch your first paying client</div>
+          <p class="text-[14.5px] text-[#656971] leading-[1.55]" style="text-wrap:pretty">
+            Bring an existing client (or one of our referrals) and ship a real loyalty program with a
+            Sticky CSM shadowing you. Once it's live and the first wallet pass has been installed by
+            a real customer, you're certified.
+          </p>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <div class="rounded-xl border border-[var(--sticky-orange)] p-4 verified-pill">
+            <div class="text-[11px] uppercase tracking-[0.12em] font-medium text-[var(--sticky-orange-deep)] mb-2">You unlock</div>
+            <div class="flex items-center gap-2 text-[13.5px] font-medium">
+              <i data-lucide="award" class="w-4 h-4 text-[var(--sticky-orange)]"></i>
+              Sticky Certified Coach badge
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────  WHAT YOU GET  ──────────────────── -->
+<section class="border-b border-[#EDEFF2]">
+  <div class="max-w-[1200px] mx-auto px-6 py-24">
+    <div class="max-w-[680px] mb-14">
+      <div class="text-[12px] uppercase tracking-[0.16em] font-medium text-[var(--sticky-orange-deep)] mb-3">What you get</div>
+      <h2 class="text-[44px] leading-[1.05] tracking-[-0.02em] font-medium" style="text-wrap:balance">
+        Built to make you the obvious choice when a dispensary asks
+        <span class="italic font-light">"who can run this for us?"</span>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Perk 1 -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-6 bg-white">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.10)] flex items-center justify-center mb-4">
+          <i data-lucide="list-ordered" class="w-5 h-5 text-[var(--sticky-orange)]"></i>
+        </div>
+        <div class="text-[17px] font-medium mb-1.5">Featured directory listing</div>
+        <p class="text-[13.5px] text-[#656971] leading-[1.55]">
+          Surfaced inside the Sticky app for every dispensary searching for help. Filter by state,
+          specialty, and language.
+        </p>
+      </div>
+      <!-- Perk 2 -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-6 bg-white">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.10)] flex items-center justify-center mb-4">
+          <i data-lucide="dollar-sign" class="w-5 h-5 text-[var(--sticky-orange)]"></i>
+        </div>
+        <div class="text-[17px] font-medium mb-1.5">20% recurring revenue share</div>
+        <p class="text-[13.5px] text-[#656971] leading-[1.55]">
+          On every Sticky subscription you bring in, for the lifetime of the account. Paid monthly,
+          no minimum threshold.
+        </p>
+      </div>
+      <!-- Perk 3 -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-6 bg-white">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.10)] flex items-center justify-center mb-4">
+          <i data-lucide="badge-check" class="w-5 h-5 text-[var(--sticky-orange)]"></i>
+        </div>
+        <div class="text-[17px] font-medium mb-1.5">Certified Coach badge</div>
+        <p class="text-[13.5px] text-[#656971] leading-[1.55]">
+          Use it on your site, your pitches, and your LinkedIn. We'll provide a press kit with
+          assets in light, dark, and mono.
+        </p>
+      </div>
+      <!-- Perk 4 -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-6 bg-white">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.10)] flex items-center justify-center mb-4">
+          <i data-lucide="users-round" class="w-5 h-5 text-[var(--sticky-orange)]"></i>
+        </div>
+        <div class="text-[17px] font-medium mb-1.5">Coach-only Slack</div>
+        <p class="text-[13.5px] text-[#656971] leading-[1.55]">
+          Private channel with our PM, design, and CS leads. Ask product questions, share playbooks,
+          flag bugs, no support tickets needed.
+        </p>
+      </div>
+      <!-- Perk 5 -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-6 bg-white">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.10)] flex items-center justify-center mb-4">
+          <i data-lucide="rocket" class="w-5 h-5 text-[var(--sticky-orange)]"></i>
+        </div>
+        <div class="text-[17px] font-medium mb-1.5">Early access &amp; roadmap input</div>
+        <p class="text-[13.5px] text-[#656971] leading-[1.55]">
+          Beta features two weeks before GA. Quarterly roadmap call where coaches vote on what we
+          ship next.
+        </p>
+      </div>
+      <!-- Perk 6 -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-6 bg-white">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.10)] flex items-center justify-center mb-4">
+          <i data-lucide="megaphone" class="w-5 h-5 text-[var(--sticky-orange)]"></i>
+        </div>
+        <div class="text-[17px] font-medium mb-1.5">Co-marketing slots</div>
+        <p class="text-[13.5px] text-[#656971] leading-[1.55]">
+          Joint case studies, webinar features, and conference booths at MJBizCon. We split the
+          spotlight 50/50.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────  TIERS  ──────────────────── -->
+<section class="bg-[#161518] text-white border-b border-[#161518]">
+  <div class="max-w-[1200px] mx-auto px-6 py-24">
+    <div class="max-w-[680px] mb-14">
+      <div class="text-[12px] uppercase tracking-[0.16em] font-medium text-[var(--sticky-orange)] mb-3">Tiers</div>
+      <h2 class="text-[44px] leading-[1.05] tracking-[-0.02em] font-medium text-white" style="text-wrap:balance">
+        Three tiers. Each one earns you<br/>
+        <span class="italic font-light text-white/80">more visibility and revenue.</span>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- Apprentice -->
+      <div class="tier-card rounded-2xl border border-white/10 bg-white/[0.03] p-7">
+        <div class="flex items-center justify-between mb-6">
+          <div class="text-[12px] uppercase tracking-[0.14em] font-medium text-white/55">Tier 01</div>
+          <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center">
+            <i data-lucide="sprout" class="w-4 h-4 text-white/70"></i>
+          </div>
+        </div>
+        <div class="text-[26px] font-medium mb-1">Apprentice</div>
+        <div class="text-[13px] text-white/55 mb-6">In-progress &middot; pre-certification</div>
+        <ul class="space-y-3 text-[13.5px] text-white/80 mb-6">
+          <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-white/55"></i> Access to Sticky Academy + sandbox</li>
+          <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-white/55"></i> Coach-only Slack (read-only)</li>
+          <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-white/55"></i> Apprentice badge for your site</li>
+        </ul>
+        <div class="text-[12px] text-white/55 pt-4 border-t border-white/10">No revenue share at this tier</div>
+      </div>
+
+      <!-- Certified -->
+      <div class="tier-card featured rounded-2xl border-2 bg-white text-[#161518] p-7">
+        <div class="flex items-center justify-between mb-6">
+          <div class="text-[12px] uppercase tracking-[0.14em] font-medium text-[var(--sticky-orange-deep)]">Tier 02 · Most coaches</div>
+          <div class="w-9 h-9 rounded-full badge-coin flex items-center justify-center">
+            <i data-lucide="award" class="w-4 h-4 text-white"></i>
+          </div>
+        </div>
+        <div class="text-[26px] font-medium mb-1">Certified Coach</div>
+        <div class="text-[13px] text-[#656971] mb-6">1+ live client program</div>
+        <ul class="space-y-3 text-[13.5px] text-[#27272B] mb-6">
+          <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-[var(--sticky-orange)]"></i> Featured directory listing</li>
+          <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-[var(--sticky-orange)]"></i> 20% recurring revenue share</li>
+          <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-[var(--sticky-orange)]"></i> Early-access betas</li>
+          <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-[var(--sticky-orange)]"></i> Quarterly roadmap call</li>
+          <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-[var(--sticky-orange)]"></i> Press kit + Certified badge</li>
+        </ul>
+        <div class="text-[12px] text-[var(--sticky-orange-deep)] pt-4 border-t border-[#E6E8EB] font-medium">
+          Most agencies and consultants land here
+        </div>
+      </div>
+
+      <!-- Master -->
+      <div class="tier-card rounded-2xl border border-white/10 bg-white/[0.03] p-7">
+        <div class="flex items-center justify-between mb-6">
+          <div class="text-[12px] uppercase tracking-[0.14em] font-medium text-white/55">Tier 03 · Invitation only</div>
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#F0BE5A] to-[#B58A20] flex items-center justify-center">
+            <i data-lucide="crown" class="w-4 h-4 text-white"></i>
+          </div>
+        </div>
+        <div class="text-[26px] font-medium mb-1">Master Coach</div>
+        <div class="text-[13px] text-white/55 mb-6">5+ active clients &middot; $250k+ ARR managed</div>
+        <ul class="space-y-3 text-[13.5px] text-white/80 mb-6">
+          <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-[#F0BE5A]"></i> Everything in Certified, plus&hellip;</li>
+          <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-[#F0BE5A]"></i> 25% recurring revenue share</li>
+          <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-[#F0BE5A]"></i> Top placement in directory</li>
+          <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-[#F0BE5A]"></i> Annual offsite + dinner</li>
+          <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-[#F0BE5A]"></i> Co-branded landing page</li>
+        </ul>
+        <div class="text-[12px] text-white/55 pt-4 border-t border-white/10">By invitation from the Sticky team</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────  SAMPLE DIRECTORY LISTING  ──────────────────── -->
+<section id="directory" class="border-b border-[#EDEFF2]">
+  <div class="max-w-[1200px] mx-auto px-6 py-24">
+    <div class="grid grid-cols-12 gap-12 items-start">
+      <div class="col-span-12 lg:col-span-5">
+        <div class="text-[12px] uppercase tracking-[0.16em] font-medium text-[var(--sticky-orange-deep)] mb-3">Your listing</div>
+        <h2 class="text-[40px] leading-[1.06] tracking-[-0.02em] font-medium" style="text-wrap:balance">
+          A real listing in the
+          <span class="italic font-light">in-app partner directory.</span>
+        </h2>
+        <p class="mt-5 text-[15.5px] text-[#656971] leading-[1.55]" style="text-wrap:pretty">
+          When a Sticky customer hits "I need help running this," they see your card. Filterable by
+          state, specialty, language, and tier, with one-click "request intro" that lands a
+          warm email in your inbox the same day.
+        </p>
+        <ul class="mt-6 space-y-3 text-[14px]">
+          <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-[var(--sticky-orange)]"></i> You set your own bio, services, and rates</li>
+          <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-[var(--sticky-orange)]"></i> Showcase up to 3 anonymized client wins</li>
+          <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-[var(--sticky-orange)]"></i> Live availability indicator (open / waitlist / full)</li>
+        </ul>
+      </div>
+
+      <!-- Mock listing card -->
+      <div class="col-span-12 lg:col-span-7">
+        <div class="rounded-2xl border border-[#E6E8EB] bg-white p-7 shadow-[0_24px_60px_-30px_rgba(17,24,28,0.18)]">
+          <div class="flex items-start gap-5">
+            <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-[#2E1F12] to-[#5A3919] flex items-center justify-center text-white text-[24px] font-semibold shrink-0">RL</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap mb-1">
+                <div class="text-[18px] font-medium">Resin Lab Studio</div>
+                <span class="inline-flex items-center gap-1 verified-pill border border-[var(--sticky-orange)]/40 text-[var(--sticky-orange-deep)] px-2 py-0.5 rounded-full text-[11px] font-medium">
+                  <i data-lucide="badge-check" class="w-3 h-3"></i> Certified
+                </span>
+                <span class="inline-flex items-center gap-1 bg-[#0E8157]/10 text-[#0E8157] px-2 py-0.5 rounded-full text-[11px] font-medium">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#0E8157]"></span> Open for clients
+                </span>
+              </div>
+              <div class="text-[13px] text-[#656971] mb-3">Boulder, CO &middot; Serving CO, NM, MI &middot; English / EspaÃ±ol</div>
+              <p class="text-[13.5px] text-[#27272B] leading-[1.55]" style="text-wrap:pretty">
+                Boutique loyalty studio for craft-cannabis dispensaries. We design wallet-pass-first
+                programs that lift basket size 18&ndash;25% in the first 90 days. Specialty: vertically
+                integrated brands and multi-location chains.
+              </p>
+            </div>
+          </div>
+
+          <!-- Specialties -->
+          <div class="mt-5 pt-5 border-t border-[#EDEFF2] flex flex-wrap gap-1.5">
+            <span class="text-[12px] px-2.5 py-1 rounded-md bg-[#F4F5F7] text-[#27272B]">Wallet passes</span>
+            <span class="text-[12px] px-2.5 py-1 rounded-md bg-[#F4F5F7] text-[#27272B]">Win-back journeys</span>
+            <span class="text-[12px] px-2.5 py-1 rounded-md bg-[#F4F5F7] text-[#27272B]">SMS compliance</span>
+            <span class="text-[12px] px-2.5 py-1 rounded-md bg-[#F4F5F7] text-[#27272B]">Multi-location rollouts</span>
+            <span class="text-[12px] px-2.5 py-1 rounded-md bg-[#F4F5F7] text-[#27272B]">Tier design</span>
+          </div>
+
+          <!-- Stats + CTA -->
+          <div class="mt-6 grid grid-cols-12 gap-4 items-center">
+            <div class="col-span-7 grid grid-cols-3 gap-4">
+              <div>
+                <div class="text-[20px] font-semibold tracking-[-0.01em]">14</div>
+                <div class="text-[11px] uppercase tracking-[0.1em] text-[#898D94]">Programs launched</div>
+              </div>
+              <div>
+                <div class="text-[20px] font-semibold tracking-[-0.01em]">3.4y</div>
+                <div class="text-[11px] uppercase tracking-[0.1em] text-[#898D94]">Avg. tenure</div>
+              </div>
+              <div>
+                <div class="text-[20px] font-semibold tracking-[-0.01em]">4.9</div>
+                <div class="text-[11px] uppercase tracking-[0.1em] text-[#898D94]">Client rating</div>
+              </div>
+            </div>
+            <div class="col-span-5 flex justify-end gap-2">
+              <button class="h-10 px-4 rounded-lg border border-[#E6E8EB] text-[13.5px] font-medium hover:border-[#161518] transition-colors">View profile</button>
+              <button class="h-10 px-4 rounded-lg bg-[#161518] text-white text-[13.5px] font-medium hover:bg-[var(--sticky-orange)] transition-colors">Request intro</button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-3 text-center text-[12px] text-[#898D94]">
+          Sample listing, this is what dispensaries see when they search for help.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────  APPLICATION  ──────────────────── -->
+<section id="apply" class="bg-[#FAFAFB] border-b border-[#EDEFF2]">
+  <div class="max-w-[1100px] mx-auto px-6 py-24">
+    <div class="grid grid-cols-12 gap-12 items-start">
+      <div class="col-span-12 lg:col-span-5">
+        <div class="text-[12px] uppercase tracking-[0.16em] font-medium text-[var(--sticky-orange-deep)] mb-3">Apply</div>
+        <h2 class="text-[40px] leading-[1.06] tracking-[-0.02em] font-medium" style="text-wrap:balance">
+          Tell us about your practice.
+        </h2>
+        <p class="mt-5 text-[15.5px] text-[#656971] leading-[1.55]" style="text-wrap:pretty">
+          We review every application within 5 business days. If we think you're a fit, you'll get
+          an invite to the next cohort along with sandbox credentials.
+        </p>
+        <div class="mt-8 rounded-xl border border-[#E6E8EB] bg-white p-5">
+          <div class="text-[13px] font-medium mb-3 flex items-center gap-2">
+            <i data-lucide="clipboard-list" class="w-4 h-4 text-[var(--sticky-orange)]"></i>
+            What we'll ask for
+          </div>
+          <ul class="space-y-2 text-[13px] text-[#27272B]">
+            <li class="flex items-start gap-2"><i data-lucide="dot" class="w-4 h-4 mt-0.5 text-[#898D94]"></i> Your agency or consultancy name &amp; site</li>
+            <li class="flex items-start gap-2"><i data-lucide="dot" class="w-4 h-4 mt-0.5 text-[#898D94]"></i> 1&ndash;3 cannabis clients you've worked with</li>
+            <li class="flex items-start gap-2"><i data-lucide="dot" class="w-4 h-4 mt-0.5 text-[#898D94]"></i> Loyalty / lifecycle work you're proudest of</li>
+            <li class="flex items-start gap-2"><i data-lucide="dot" class="w-4 h-4 mt-0.5 text-[#898D94]"></i> Why you want to be Sticky-certified</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Form preview -->
+      <div class="col-span-12 lg:col-span-7">
+        <form class="rounded-2xl border border-[#E6E8EB] bg-white p-8 space-y-5">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[12px] font-medium text-[#27272B] mb-1.5">Your name</label>
+              <input type="text" class="w-full h-11 px-3.5 rounded-lg border border-[#E6E8EB] focus:border-[#161518] focus:ring-2 focus:ring-[#161518]/10 outline-none text-[14px]" placeholder="Alex Rivera" />
+            </div>
+            <div>
+              <label class="block text-[12px] font-medium text-[#27272B] mb-1.5">Email</label>
+              <input type="email" class="w-full h-11 px-3.5 rounded-lg border border-[#E6E8EB] focus:border-[#161518] focus:ring-2 focus:ring-[#161518]/10 outline-none text-[14px]" placeholder="alex@resinlab.studio" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[12px] font-medium text-[#27272B] mb-1.5">Agency / consultancy</label>
+              <input type="text" class="w-full h-11 px-3.5 rounded-lg border border-[#E6E8EB] focus:border-[#161518] focus:ring-2 focus:ring-[#161518]/10 outline-none text-[14px]" placeholder="Resin Lab Studio" />
+            </div>
+            <div>
+              <label class="block text-[12px] font-medium text-[#27272B] mb-1.5">Website</label>
+              <input type="url" class="w-full h-11 px-3.5 rounded-lg border border-[#E6E8EB] focus:border-[#161518] focus:ring-2 focus:ring-[#161518]/10 outline-none text-[14px]" placeholder="resinlab.studio" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[12px] font-medium text-[#27272B] mb-1.5">Practice profile</label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="flex items-center justify-center h-11 px-3 rounded-lg border border-[#E6E8EB] cursor-pointer hover:border-[#161518] text-[13px] font-medium transition-colors has-[:checked]:border-[var(--sticky-orange)] has-[:checked]:bg-[rgba(236,91,37,0.06)] has-[:checked]:text-[var(--sticky-orange-deep)]">
+                <input type="radio" name="role" class="sr-only" checked />Agency
+              </label>
+              <label class="flex items-center justify-center h-11 px-3 rounded-lg border border-[#E6E8EB] cursor-pointer hover:border-[#161518] text-[13px] font-medium transition-colors has-[:checked]:border-[var(--sticky-orange)] has-[:checked]:bg-[rgba(236,91,37,0.06)] has-[:checked]:text-[var(--sticky-orange-deep)]">
+                <input type="radio" name="role" class="sr-only" />Fractional CMO
+              </label>
+              <label class="flex items-center justify-center h-11 px-3 rounded-lg border border-[#E6E8EB] cursor-pointer hover:border-[#161518] text-[13px] font-medium transition-colors has-[:checked]:border-[var(--sticky-orange)] has-[:checked]:bg-[rgba(236,91,37,0.06)] has-[:checked]:text-[var(--sticky-orange-deep)]">
+                <input type="radio" name="role" class="sr-only" />Solo consultant
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[12px] font-medium text-[#27272B] mb-1.5">Cannabis clients you've worked with (1&ndash;3)</label>
+            <textarea rows="3" class="w-full px-3.5 py-3 rounded-lg border border-[#E6E8EB] focus:border-[#161518] focus:ring-2 focus:ring-[#161518]/10 outline-none text-[14px] resize-none" placeholder="Brand names, what you did for them, and (if you can share) results."></textarea>
+          </div>
+
+          <div>
+            <label class="block text-[12px] font-medium text-[#27272B] mb-1.5">Why Sticky?</label>
+            <textarea rows="3" class="w-full px-3.5 py-3 rounded-lg border border-[#E6E8EB] focus:border-[#161518] focus:ring-2 focus:ring-[#161518]/10 outline-none text-[14px] resize-none" placeholder="What about Sticky's product or approach makes you want to be in the program?"></textarea>
+          </div>
+
+          <button type="button" class="w-full h-12 rounded-lg bg-[#161518] text-white text-[14.5px] font-medium hover:bg-[var(--sticky-orange)] transition-colors flex items-center justify-center gap-2">
+            Submit application <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+          <div class="text-[11.5px] text-[#898D94] text-center">
+            We respond within 5 business days. No fee, no exclusivity, no commitment to apply.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────  FAQ  ──────────────────── -->
+<section class="border-b border-[#EDEFF2]">
+  <div class="max-w-[820px] mx-auto px-6 py-24">
+    <div class="text-[12px] uppercase tracking-[0.16em] font-medium text-[var(--sticky-orange-deep)] mb-3">FAQ</div>
+    <h2 class="text-[40px] leading-[1.06] tracking-[-0.02em] font-medium mb-10" style="text-wrap:balance">
+      Common questions, <span class="italic font-light">honestly answered.</span>
+    </h2>
+
+    <div class="divide-y divide-[#EDEFF2] border-y border-[#EDEFF2]">
+      <details class="py-5 group">
+        <summary class="flex items-center justify-between gap-6">
+          <span class="text-[16.5px] font-medium">How much does the program cost?</span>
+          <i data-lucide="chevron-down" class="faq-chev w-4 h-4 text-[#898D94] shrink-0"></i>
+        </summary>
+        <div class="mt-3 text-[14.5px] text-[#656971] leading-[1.6]" style="text-wrap:pretty">
+          Free. We don't charge to apply, get certified, or maintain certification. The only thing
+          we ask is that you actually do the work in the sandbox, this isn't a
+          pay-to-list directory.
+        </div>
+      </details>
+
+      <details class="py-5 group">
+        <summary class="flex items-center justify-between gap-6">
+          <span class="text-[16.5px] font-medium">Do I need an existing cannabis client to apply?</span>
+          <i data-lucide="chevron-down" class="faq-chev w-4 h-4 text-[#898D94] shrink-0"></i>
+        </summary>
+        <div class="mt-3 text-[14.5px] text-[#656971] leading-[1.6]" style="text-wrap:pretty">
+          For Step 4 (the co-launch), yes, you need either an existing client willing to use
+          Sticky, or you can ask us to refer you a dispensary from our pipeline. About a third of our
+          coaches launch with a Sticky-referred client.
+        </div>
+      </details>
+
+      <details class="py-5 group">
+        <summary class="flex items-center justify-between gap-6">
+          <span class="text-[16.5px] font-medium">How does the 20% revenue share actually work?</span>
+          <i data-lucide="chevron-down" class="faq-chev w-4 h-4 text-[#898D94] shrink-0"></i>
+        </summary>
+        <div class="mt-3 text-[14.5px] text-[#656971] leading-[1.6]" style="text-wrap:pretty">
+          When a client signs up via your unique referral link, or names you as their referrer at
+          checkout, we attribute the account to you. You earn 20% of every monthly subscription
+          payment for as long as that account is active. Paid via Stripe Connect on the 1st of each
+          month, no minimum threshold. Master Coaches earn 25%.
+        </div>
+      </details>
+
+      <details class="py-5 group">
+        <summary class="flex items-center justify-between gap-6">
+          <span class="text-[16.5px] font-medium">Can I be certified for multiple platforms?</span>
+          <i data-lucide="chevron-down" class="faq-chev w-4 h-4 text-[#898D94] shrink-0"></i>
+        </summary>
+        <div class="mt-3 text-[14.5px] text-[#656971] leading-[1.6]" style="text-wrap:pretty">
+          Yes, the Sticky program is non-exclusive. We just ask that when you recommend a
+          loyalty / wallet pass / SMS solution to a client, you're recommending it because it's the
+          right fit, not because of a quota. Most of our best coaches are also certified in 1&ndash;2
+          adjacent platforms (POS, e-comm).
+        </div>
+      </details>
+
+      <details class="py-5 group">
+        <summary class="flex items-center justify-between gap-6">
+          <span class="text-[16.5px] font-medium">What happens if I stop being active?</span>
+          <i data-lucide="chevron-down" class="faq-chev w-4 h-4 text-[#898D94] shrink-0"></i>
+        </summary>
+        <div class="mt-3 text-[14.5px] text-[#656971] leading-[1.6]" style="text-wrap:pretty">
+          We require at least one active managed client to stay listed in the directory. If you go
+          dormant for 6+ months we'll move your listing to "alumni" status, you keep your
+          badge, lose the directory placement until you reactivate. You keep earning rev share on
+          accounts you've already brought in.
+        </div>
+      </details>
+
+      <details class="py-5 group">
+        <summary class="flex items-center justify-between gap-6">
+          <span class="text-[16.5px] font-medium">How long does certification take, realistically?</span>
+          <i data-lucide="chevron-down" class="faq-chev w-4 h-4 text-[#898D94] shrink-0"></i>
+        </summary>
+        <div class="mt-3 text-[14.5px] text-[#656971] leading-[1.6]" style="text-wrap:pretty">
+          Six weeks of focused effort if you're going hard, more like 8&ndash;10 weeks if you're
+          fitting it around client work. We don't expire applications, some coaches take three
+          months to ship their first co-launch and that's fine.
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────  CTA BANNER  ──────────────────── -->
+<section class="bg-[#161518] text-white">
+  <div class="max-w-[1100px] mx-auto px-6 py-20 grid grid-cols-12 gap-10 items-center">
+    <div class="col-span-12 md:col-span-8">
+      <h2 class="text-[40px] leading-[1.05] tracking-[-0.02em] font-medium" style="text-wrap:balance">
+        Ready to be the agency every<br/>
+        <span class="italic font-light text-white/75">dispensary asks for by name?</span>
+      </h2>
+      <p class="mt-4 text-[15.5px] text-white/65 max-w-[520px]" style="text-wrap:pretty">
+        Applications take about 10 minutes. We respond within 5 business days.
+      </p>
+    </div>
+    <div class="col-span-12 md:col-span-4 flex md:justify-end gap-3">
+      <a href="#apply" class="inline-flex items-center gap-2 h-12 px-6 rounded-lg bg-[var(--sticky-orange)] text-white text-[14.5px] font-medium hover:bg-white hover:text-[#161518] transition-colors">
+        Apply now <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────  FOOTER  ──────────────────── -->
+<footer class="bg-[#0B0C0E] text-white/70 py-12">
+  <div class="max-w-[1200px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[13px]">
+    <div class="flex items-center gap-2">
+      <img src="../assets/sticky-mark.png" class="h-5 w-auto" alt="Sticky" />
+      <span class="font-medium text-white">Sticky</span>
+      <span class="opacity-50">&middot; Partner Program</span>
+    </div>
+    <div class="flex items-center gap-6">
+      <a href="index.html" class="hover:text-white transition-colors">Home</a>
+      <a href="help-center.html" class="hover:text-white transition-colors">Help Center</a>
+      <a href="pricing.html" class="hover:text-white transition-colors">Pricing</a>
+      <a href="book-demo.html" class="hover:text-white transition-colors">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Lucide icon refresh
+  const refreshIcons = () => window.lucide?.createIcons();
+  refreshIcons();
+  setInterval(refreshIcons, 800);
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

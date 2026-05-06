@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Segments & Audiences · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  html, body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: #fff;
+    color: #161518;
+    font-feature-settings: 'ss01','cv11';
+  }
+  ::selection { background: rgba(236,91,37,0.2); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp .6s cubic-bezier(.22,1,.36,1) both; }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .13s; } .d3 { animation-delay: .21s; } .d4 { animation-delay: .29s; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Live pulse dot for "recomputing" segments */
+  @keyframes livepulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(14, 129, 87, 0.45); }
+    50% { box-shadow: 0 0 0 5px rgba(14, 129, 87, 0); }
+  }
+  .live-dot { animation: livepulse 1.6s ease-in-out infinite; }
+
+  /* Segment row hover */
+  .seg-row { transition: background-color .15s; }
+  .seg-row:hover { background-color: #FAFAFB; }
+
+  /* Builder chip */
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #E6E8EB;
+    font-size: 12px;
+    color: #27272B;
+  }
+  .filter-chip .op { color: #898D94; }
+  .filter-chip .val { color: #161518; font-weight: 500; }
+
+  /* Venn */
+  .venn-circle {
+    position: absolute;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    mix-blend-mode: multiply;
+  }
+
+  /* Tab underline */
+  .tab-active { color: #161518; position: relative; }
+  .tab-active::after {
+    content: '';
+    position: absolute;
+    left: 8px; right: 8px; bottom: -1px;
+    height: 2px; background: #EC5B25;
+    border-radius: 2px;
+  }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '';</script>
+<script type="text/babel" src="NavEmbed.jsx"></script>
+</head>
+<body data-screen-label="Segments & Audiences feature page">
+
+<div id="mnav-root"></div>
+
+<!-- HERO -->
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(1200px 500px at 50% -10%, rgba(236,91,37,0.12), transparent 60%)"></div>
+  <div class="relative container-page section-y-sm pt-12 md:pt-20 pb-10">
+    <div class="flex flex-col items-center text-center gap-6 max-w-[920px] mx-auto">
+      <div class="fade-up d1 inline-flex items-center gap-2 text-[12px] font-medium text-[#27272B] bg-white border border-[#E6E8EB] rounded-full pl-2 pr-3.5 py-1 shadow-[0_1px_2px_rgba(17,24,28,0.04)]">
+        <span class="px-1.5 py-0.5 text-[10px] uppercase tracking-wider bg-[var(--sticky-orange)] text-white rounded-full">Segments</span>
+        Built on live POS data, not a nightly CSV you forgot to upload.
+      </div>
+
+      <h1 class="fade-up d2 t-display-xl leading-[0.98] tracking-[-0.035em] font-medium text-[#161518]" style="text-wrap:balance">
+        Know exactly who
+        <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] t-margot-xl pr-2">walks</span>
+        into your store.
+      </h1>
+
+      <p class="fade-up d3 text-[20px] leading-[1.5] text-[#5F5F61] max-w-[760px]" style="text-wrap:pretty">
+        Segments & Audiences stream straight from your POS. Filter by strain preference, LTV, visit frequency, loyalty tier, geo-fence, then fire any journey at that group with one click.
+      </p>
+
+      <div class="fade-up d4 flex items-center gap-3">
+        <a href="book-demo.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium transition-colors gap-1.5 shadow-[0_1px_0_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.2)]">
+          See it live <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#smart" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-white text-[#161518] border border-[#E6E8EB] hover:bg-[#F8F9FA] font-medium transition-colors gap-1.5">
+          <i data-lucide="sparkles" class="w-4 h-4"></i> 18 smart segments
+        </a>
+      </div>
+
+      <div class="fade-up d4 flex items-center gap-6 text-[12px] text-[#656971] pt-2 flex-wrap justify-center">
+        <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> Recomputed continuously</div>
+        <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> 120+ filter attributes</div>
+        <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> One-click activate to any journey</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEGMENTS TABLE MOCK -->
+<section class="pb-12 md:pb-20">
+  <div class="container-page">
+    <div class="rounded-[16px] border border-[#E6E8EB] bg-white shadow-[0_30px_80px_-20px_rgba(17,24,28,0.18),0_8px_24px_-8px_rgba(17,24,28,0.08)] overflow-hidden overflow-x-auto">
+
+      <!-- Browser chrome -->
+      <div class="h-9 border-b border-[#EDEFF2] bg-[#FAFAFB] flex items-center gap-1.5 px-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F57]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#28C840]"></span>
+        <div class="mx-auto text-[11px] text-[#898D94]">app.sticky.co / customers / segments</div>
+      </div>
+
+      <!-- 2-pane app shell (sidebar + main) -->
+      <div class="grid grid-cols-[200px_1fr] min-h-[700px] min-w-[1100px]">
+        <!-- Sidebar -->
+        <div class="border-r border-[#EDEFF2] bg-white text-[12px] flex flex-col justify-between">
+          <div class="p-2.5 flex flex-col gap-0.5">
+            <div class="flex items-center gap-2 px-2 py-1.5 rounded-md hover:bg-[#F4F4F6]">
+              <img src="../assets/sticky-mark.png" class="h-4 w-auto" alt="" />
+              <span class="font-semibold text-[12.5px] truncate">Canopy Crossroads</span>
+              <i data-lucide="chevrons-up-down" class="w-3 h-3 ml-auto text-[#898D94]"></i>
+            </div>
+            <div class="h-1"></div>
+            <!-- nav -->
+            <div class="flex items-center gap-2 px-2 py-1.5 rounded-md text-[#27272B]"><i data-lucide="home" class="w-3.5 h-3.5"></i>Home</div>
+            <div class="flex items-center gap-2 px-2 py-1.5 rounded-md text-[#161518] font-semibold">
+              <i data-lucide="users" class="w-3.5 h-3.5"></i>Customers
+              <i data-lucide="chevron-down" class="w-3 h-3 ml-auto text-[#898D94]"></i>
+            </div>
+            <div class="flex items-center gap-2 ml-4 pl-2 py-1.5 rounded-md text-[#27272B]">
+              <i data-lucide="user" class="w-3 h-3"></i>All Customers
+            </div>
+            <div class="flex items-center gap-2 ml-4 pl-2 py-1.5 rounded-md bg-[rgba(236,91,37,0.10)] text-[#161518] font-medium">
+              <i data-lucide="users-round" class="w-3 h-3"></i>Segments
+            </div>
+            <div class="flex items-center gap-2 ml-4 pl-2 py-1.5 rounded-md text-[#27272B]">
+              <i data-lucide="history" class="w-3 h-3"></i>Recently Viewed
+            </div>
+            <div class="flex items-center gap-2 px-2 py-1.5 rounded-md text-[#27272B]"><i data-lucide="send" class="w-3.5 h-3.5"></i>Campaigns
+              <i data-lucide="chevron-right" class="w-3 h-3 ml-auto text-[#898D94]"></i>
+            </div>
+            <div class="flex items-center gap-2 px-2 py-1.5 rounded-md text-[#27272B]"><i data-lucide="workflow" class="w-3.5 h-3.5"></i>Journeys</div>
+            <div class="flex items-center gap-2 px-2 py-1.5 rounded-md text-[#27272B]"><i data-lucide="gift" class="w-3.5 h-3.5"></i>Loyalty</div>
+            <div class="flex items-center gap-2 px-2 py-1.5 rounded-md text-[#27272B]"><i data-lucide="settings" class="w-3.5 h-3.5"></i>Settings</div>
+          </div>
+          <div class="p-2.5 border-t border-[#EDEFF2] flex items-center gap-2">
+            <div class="w-6 h-6 rounded-full bg-[var(--sticky-orange)] text-white text-[10px] font-semibold flex items-center justify-center">CC</div>
+            <div class="flex-1 min-w-0">
+              <div class="text-[11px] font-medium truncate">Canopy Support</div>
+              <div class="text-[10px] text-[#898D94] truncate">support@canopy.co</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main -->
+        <div class="flex flex-col bg-white">
+          <!-- Top utility bar -->
+          <div class="h-10 border-b border-[#EDEFF2] flex items-center gap-3 px-4">
+            <i data-lucide="panel-left" class="w-3.5 h-3.5 text-[#898D94]"></i>
+            <div class="relative flex-1 max-w-[320px]">
+              <i data-lucide="search" class="w-3 h-3 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#898D94]"></i>
+              <div class="h-6 pl-7 pr-2 rounded-md bg-[#F4F4F6] flex items-center text-[11px] text-[#898D94] justify-between">
+                Search contacts...
+                <span class="text-[9px] bg-white border border-[#E6E8EB] rounded px-1 py-px">⌘K</span>
+              </div>
+            </div>
+            <div class="ml-auto relative">
+              <i data-lucide="bell" class="w-3.5 h-3.5 text-[#27272B]"></i>
+              <span class="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[#EC5B25]"></span>
+            </div>
+          </div>
+
+          <!-- Page header -->
+          <div class="p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-[22px] font-semibold tracking-tight">Customer Segments</div>
+                <div class="text-[12.5px] text-[#656971] mt-0.5">Select and target specific customer groups based on their behavior, preferences, and engagement patterns.</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <div class="h-7 px-2.5 border border-[#E6E8EB] rounded-md text-[11px] flex items-center gap-1.5 text-[#27272B]"><i data-lucide="download" class="w-3 h-3"></i>Export</div>
+                <div class="h-7 px-2.5 rounded-md text-[11px] font-medium flex items-center gap-1.5 text-white bg-[var(--sticky-orange)]"><i data-lucide="plus" class="w-3 h-3"></i>New segment</div>
+              </div>
+            </div>
+
+            <!-- Search + utility -->
+            <div class="flex items-center gap-2">
+              <div class="h-8 flex-1 bg-white border border-[#E6E8EB] rounded-md flex items-center px-2.5 gap-1.5 text-[12px] text-[#898D94]">
+                <i data-lucide="search" class="w-3.5 h-3.5"></i>Search segments...
+              </div>
+              <div class="h-8 px-2.5 border border-[#E6E8EB] rounded-md text-[11.5px] flex items-center gap-1.5 text-[#27272B]"><i data-lucide="sliders-horizontal" class="w-3 h-3"></i>Columns</div>
+            </div>
+
+            <!-- Tab row (Treez style) -->
+            <div class="border-b border-[#EDEFF2] flex items-center gap-0.5 overflow-x-auto">
+              <button class="h-9 px-3 text-[12.5px] text-[#656971] hover:text-[#161518] flex items-center gap-1.5 whitespace-nowrap"><i data-lucide="folder" class="w-3.5 h-3.5 text-[#3730A3]"></i>My Segments</button>
+              <button class="h-9 px-3 text-[12.5px] text-[#656971] hover:text-[#161518] flex items-center gap-1.5 whitespace-nowrap"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#7C3AED]"></i>Smart Segments<span class="text-[9.5px] font-semibold px-1.5 py-0.5 rounded bg-[#F5F3FF] text-[#7C3AED]">18</span></button>
+              <button class="h-9 px-3 text-[12.5px] text-[#656971] hover:text-[#161518] flex items-center gap-1.5 whitespace-nowrap"><i data-lucide="activity" class="w-3.5 h-3.5 text-[#0E8157]"></i>Customer Activity</button>
+              <button class="tab-active h-9 px-3 text-[12.5px] font-semibold flex items-center gap-1.5 whitespace-nowrap"><i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-[var(--sticky-orange)]"></i>Product Preferences</button>
+              <button class="h-9 px-3 text-[12.5px] text-[#656971] hover:text-[#161518] flex items-center gap-1.5 whitespace-nowrap"><i data-lucide="dollar-sign" class="w-3.5 h-3.5 text-[#0E8157]"></i>Spending &amp; Value</button>
+              <button class="h-9 px-3 text-[12.5px] text-[#656971] hover:text-[#161518] flex items-center gap-1.5 whitespace-nowrap"><i data-lucide="gift" class="w-3.5 h-3.5 text-[#D97706]"></i>Loyalty &amp; Rewards</button>
+              <button class="h-9 px-3 text-[12.5px] text-[#656971] hover:text-[#161518] flex items-center gap-1.5 whitespace-nowrap"><i data-lucide="mail" class="w-3.5 h-3.5 text-[var(--sticky-orange)]"></i>Communication</button>
+              <button class="h-9 px-3 text-[12.5px] text-[#656971] hover:text-[#161518] flex items-center gap-1.5 whitespace-nowrap"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#DC2626]"></i>Store &amp; Location</button>
+            </div>
+
+            <!-- Table -->
+            <div class="border border-[#E6E8EB] rounded-md overflow-hidden">
+              <!-- header -->
+              <div class="grid grid-cols-[2fr_0.9fr_0.7fr_0.7fr_0.7fr_0.7fr_1.1fr_0.2fr] items-center h-9 px-4 bg-[#FAFAFB] border-b border-[#EDEFF2] text-[10.5px] text-[#898D94] font-semibold uppercase tracking-[0.06em]">
+                <div class="flex items-center gap-2"><input type="checkbox" class="w-3 h-3 accent-[#EC5B25]">SEGMENT</div>
+                <div class="flex items-center gap-1"><i data-lucide="users-round" class="w-3 h-3"></i>AUDIENCE</div>
+                <div class="flex items-center gap-1"><i data-lucide="star" class="w-3 h-3"></i>LOYALTY</div>
+                <div class="flex items-center gap-1"><i data-lucide="mail" class="w-3 h-3"></i>EMAIL</div>
+                <div class="flex items-center gap-1"><i data-lucide="smartphone" class="w-3 h-3"></i>SMS</div>
+                <div class="flex items-center gap-1"><i data-lucide="bell" class="w-3 h-3"></i>PUSH</div>
+                <div class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i>LAST UPDATED</div>
+                <div></div>
+              </div>
+
+              <!-- ROWS -->
+              <!-- Flower - the active big one -->
+              <div class="seg-row grid grid-cols-[2fr_0.9fr_0.7fr_0.7fr_0.7fr_0.7fr_1.1fr_0.2fr] items-center h-11 px-4 border-b border-[#EDEFF2] text-[12.5px]">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" class="w-3 h-3 accent-[#EC5B25]">
+                  <div class="w-5 h-5 rounded bg-[#ECFDF5] text-[#0E8157] flex items-center justify-center"><i data-lucide="leaf" class="w-3 h-3"></i></div>
+                  <span class="font-medium text-[#161518]">Flower enthusiasts</span>
+                  <i data-lucide="info" class="w-3 h-3 text-[#B7BBC2]"></i>
+                </div>
+                <div class="tabular-nums font-semibold text-[#161518]">4,812</div>
+                <div class="tabular-nums">3,204</div>
+                <div class="tabular-nums">4,108</div>
+                <div class="tabular-nums">2,956</div>
+                <div class="tabular-nums">1,422</div>
+                <div class="text-[11.5px] text-[#898D94] flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#0E8157] live-dot"></span>2 minutes ago</div>
+                <div class="text-[#898D94]"><i data-lucide="more-vertical" class="w-3.5 h-3.5"></i></div>
+              </div>
+
+              <!-- Pre-rolls -->
+              <div class="seg-row grid grid-cols-[2fr_0.9fr_0.7fr_0.7fr_0.7fr_0.7fr_1.1fr_0.2fr] items-center h-11 px-4 border-b border-[#EDEFF2] text-[12.5px]">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" class="w-3 h-3 accent-[#EC5B25]">
+                  <div class="w-5 h-5 rounded bg-[#FFF3EB] text-[#D97706] flex items-center justify-center"><i data-lucide="cigarette" class="w-3 h-3"></i></div>
+                  <span class="font-medium text-[#161518]">Pre-roll regulars</span>
+                  <i data-lucide="info" class="w-3 h-3 text-[#B7BBC2]"></i>
+                </div>
+                <div class="tabular-nums font-semibold text-[#161518]">2,148</div>
+                <div class="tabular-nums">1,608</div>
+                <div class="tabular-nums">1,792</div>
+                <div class="tabular-nums">1,308</div>
+                <div class="tabular-nums">614</div>
+                <div class="text-[11.5px] text-[#898D94] flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#0E8157] live-dot"></span>6 minutes ago</div>
+                <div class="text-[#898D94]"><i data-lucide="more-vertical" class="w-3.5 h-3.5"></i></div>
+              </div>
+
+              <!-- Edibles -->
+              <div class="seg-row grid grid-cols-[2fr_0.9fr_0.7fr_0.7fr_0.7fr_0.7fr_1.1fr_0.2fr] items-center h-11 px-4 border-b border-[#EDEFF2] text-[12.5px]">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" class="w-3 h-3 accent-[#EC5B25]">
+                  <div class="w-5 h-5 rounded bg-[#FEF0E9] text-[var(--sticky-orange)] flex items-center justify-center"><i data-lucide="cookie" class="w-3 h-3"></i></div>
+                  <span class="font-medium text-[#161518]">Edibles curious</span>
+                  <i data-lucide="info" class="w-3 h-3 text-[#B7BBC2]"></i>
+                </div>
+                <div class="tabular-nums font-semibold text-[#161518]">1,402</div>
+                <div class="tabular-nums">912</div>
+                <div class="tabular-nums">1,188</div>
+                <div class="tabular-nums">740</div>
+                <div class="tabular-nums">288</div>
+                <div class="text-[11.5px] text-[#898D94] flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#0E8157] live-dot"></span>12 minutes ago</div>
+                <div class="text-[#898D94]"><i data-lucide="more-vertical" class="w-3.5 h-3.5"></i></div>
+              </div>
+
+              <!-- Concentrates -->
+              <div class="seg-row grid grid-cols-[2fr_0.9fr_0.7fr_0.7fr_0.7fr_0.7fr_1.1fr_0.2fr] items-center h-11 px-4 border-b border-[#EDEFF2] text-[12.5px]">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" class="w-3 h-3 accent-[#EC5B25]">
+                  <div class="w-5 h-5 rounded bg-[#FEF2F2] text-[#DC2626] flex items-center justify-center"><i data-lucide="droplet" class="w-3 h-3"></i></div>
+                  <span class="font-medium text-[#161518]">Concentrates · high-THC</span>
+                  <i data-lucide="info" class="w-3 h-3 text-[#B7BBC2]"></i>
+                </div>
+                <div class="tabular-nums font-semibold text-[#161518]">984</div>
+                <div class="tabular-nums">812</div>
+                <div class="tabular-nums">864</div>
+                <div class="tabular-nums">602</div>
+                <div class="tabular-nums">318</div>
+                <div class="text-[11.5px] text-[#898D94] flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#0E8157] live-dot"></span>18 minutes ago</div>
+                <div class="text-[#898D94]"><i data-lucide="more-vertical" class="w-3.5 h-3.5"></i></div>
+              </div>
+
+              <!-- Vapes -->
+              <div class="seg-row grid grid-cols-[2fr_0.9fr_0.7fr_0.7fr_0.7fr_0.7fr_1.1fr_0.2fr] items-center h-11 px-4 border-b border-[#EDEFF2] text-[12.5px]">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" class="w-3 h-3 accent-[#EC5B25]">
+                  <div class="w-5 h-5 rounded bg-[#F5F3FF] text-[#7C3AED] flex items-center justify-center"><i data-lucide="wind" class="w-3 h-3"></i></div>
+                  <span class="font-medium text-[#161518]">Vape loyalists</span>
+                  <i data-lucide="info" class="w-3 h-3 text-[#B7BBC2]"></i>
+                </div>
+                <div class="tabular-nums font-semibold text-[#161518]">1,748</div>
+                <div class="tabular-nums">1,184</div>
+                <div class="tabular-nums">1,412</div>
+                <div class="tabular-nums">1,102</div>
+                <div class="tabular-nums">488</div>
+                <div class="text-[11.5px] text-[#898D94] flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#0E8157] live-dot"></span>24 minutes ago</div>
+                <div class="text-[#898D94]"><i data-lucide="more-vertical" class="w-3.5 h-3.5"></i></div>
+              </div>
+
+              <!-- Beverages -->
+              <div class="seg-row grid grid-cols-[2fr_0.9fr_0.7fr_0.7fr_0.7fr_0.7fr_1.1fr_0.2fr] items-center h-11 px-4 border-b border-[#EDEFF2] text-[12.5px]">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" class="w-3 h-3 accent-[#EC5B25]">
+                  <div class="w-5 h-5 rounded bg-[#EEF2FF] text-[#3730A3] flex items-center justify-center"><i data-lucide="coffee" class="w-3 h-3"></i></div>
+                  <span class="font-medium text-[#161518]">Beverage tasters</span>
+                  <i data-lucide="info" class="w-3 h-3 text-[#B7BBC2]"></i>
+                </div>
+                <div class="tabular-nums font-semibold text-[#161518]">418</div>
+                <div class="tabular-nums">282</div>
+                <div class="tabular-nums">364</div>
+                <div class="tabular-nums">210</div>
+                <div class="tabular-nums">88</div>
+                <div class="text-[11.5px] text-[#898D94]">about 1 hour ago</div>
+                <div class="text-[#898D94]"><i data-lucide="more-vertical" class="w-3.5 h-3.5"></i></div>
+              </div>
+
+              <!-- Topicals & wellness -->
+              <div class="seg-row grid grid-cols-[2fr_0.9fr_0.7fr_0.7fr_0.7fr_0.7fr_1.1fr_0.2fr] items-center h-11 px-4 border-b border-[#EDEFF2] text-[12.5px]">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" class="w-3 h-3 accent-[#EC5B25]">
+                  <div class="w-5 h-5 rounded bg-[#ECFDF5] text-[#0E8157] flex items-center justify-center"><i data-lucide="heart" class="w-3 h-3"></i></div>
+                  <span class="font-medium text-[#161518]">Topicals &amp; wellness</span>
+                  <i data-lucide="info" class="w-3 h-3 text-[#B7BBC2]"></i>
+                </div>
+                <div class="tabular-nums font-semibold text-[#161518]">312</div>
+                <div class="tabular-nums">218</div>
+                <div class="tabular-nums">289</div>
+                <div class="tabular-nums">176</div>
+                <div class="tabular-nums">61</div>
+                <div class="text-[11.5px] text-[#898D94]">about 2 hours ago</div>
+                <div class="text-[#898D94]"><i data-lucide="more-vertical" class="w-3.5 h-3.5"></i></div>
+              </div>
+
+              <!-- CBD -->
+              <div class="seg-row grid grid-cols-[2fr_0.9fr_0.7fr_0.7fr_0.7fr_0.7fr_1.1fr_0.2fr] items-center h-11 px-4 border-b border-[#EDEFF2] text-[12.5px]">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" class="w-3 h-3 accent-[#EC5B25]">
+                  <div class="w-5 h-5 rounded bg-[#ECFDF5] text-[#0E8157] flex items-center justify-center"><i data-lucide="sprout" class="w-3 h-3"></i></div>
+                  <span class="font-medium text-[#161518]">CBD / low-THC</span>
+                  <i data-lucide="info" class="w-3 h-3 text-[#B7BBC2]"></i>
+                </div>
+                <div class="tabular-nums font-semibold text-[#161518]">486</div>
+                <div class="tabular-nums">312</div>
+                <div class="tabular-nums">398</div>
+                <div class="tabular-nums">214</div>
+                <div class="tabular-nums">76</div>
+                <div class="text-[11.5px] text-[#898D94]">about 3 hours ago</div>
+                <div class="text-[#898D94]"><i data-lucide="more-vertical" class="w-3.5 h-3.5"></i></div>
+              </div>
+
+              <!-- Infused pre-rolls -->
+              <div class="seg-row grid grid-cols-[2fr_0.9fr_0.7fr_0.7fr_0.7fr_0.7fr_1.1fr_0.2fr] items-center h-11 px-4 border-b border-[#EDEFF2] text-[12.5px]">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" class="w-3 h-3 accent-[#EC5B25]">
+                  <div class="w-5 h-5 rounded bg-[#FFF3EB] text-[#D97706] flex items-center justify-center"><i data-lucide="flame" class="w-3 h-3"></i></div>
+                  <span class="font-medium text-[#161518]">Infused pre-rolls</span>
+                  <i data-lucide="info" class="w-3 h-3 text-[#B7BBC2]"></i>
+                </div>
+                <div class="tabular-nums font-semibold text-[#161518]">642</div>
+                <div class="tabular-nums">486</div>
+                <div class="tabular-nums">524</div>
+                <div class="tabular-nums">402</div>
+                <div class="tabular-nums">180</div>
+                <div class="text-[11.5px] text-[#898D94]">about 5 hours ago</div>
+                <div class="text-[#898D94]"><i data-lucide="more-vertical" class="w-3.5 h-3.5"></i></div>
+              </div>
+
+              <!-- Bulk -->
+              <div class="seg-row grid grid-cols-[2fr_0.9fr_0.7fr_0.7fr_0.7fr_0.7fr_1.1fr_0.2fr] items-center h-11 px-4 text-[12.5px]">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" class="w-3 h-3 accent-[#EC5B25]">
+                  <div class="w-5 h-5 rounded bg-[#F4F4F6] text-[#27272B] flex items-center justify-center"><i data-lucide="package" class="w-3 h-3"></i></div>
+                  <span class="font-medium text-[#161518]">Bulk buyers · $100+ basket</span>
+                  <i data-lucide="info" class="w-3 h-3 text-[#B7BBC2]"></i>
+                </div>
+                <div class="tabular-nums font-semibold text-[#161518]">228</div>
+                <div class="tabular-nums">198</div>
+                <div class="tabular-nums">204</div>
+                <div class="tabular-nums">172</div>
+                <div class="tabular-nums">91</div>
+                <div class="text-[11.5px] text-[#898D94]">about 8 hours ago</div>
+                <div class="text-[#898D94]"><i data-lucide="more-vertical" class="w-3.5 h-3.5"></i></div>
+              </div>
+            </div>
+
+            <!-- Footer strip -->
+            <div class="flex items-center justify-between text-[11.5px] text-[#898D94] pt-1">
+              <div>Showing 10 of 42 segments in Product Preferences</div>
+              <div class="flex items-center gap-3">
+                <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#0E8157] live-dot"></span>Live, streaming from Dutchie POS</span>
+                <span>Total unique audience: <span class="font-semibold tabular-nums text-[#161518]">31,842</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY IT'S DIFFERENT -->
+<section class="section-y bg-[#FAFAFB] border-y border-[#EDEFF2]">
+  <div class="container-page">
+    <div class="reveal flex flex-col gap-4 max-w-[720px]">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        Why our segments are different
+      </div>
+      <h2 class="t-display-md leading-[1.02] tracking-[-0.025em] font-medium text-[#161518]" style="text-wrap:balance">
+        Your POS event stream, turned into a living audience graph.
+      </h2>
+      <p class="text-[18px] leading-[1.5] text-[#656971]" style="text-wrap:pretty">
+        Every sale, rewards redemption, wallet-pass install, email open, geo-fence entry, Sticky ingests them in real time and recomputes every segment continuously. No manual tagging. No stale lists.
+      </p>
+    </div>
+
+    <div class="mt-10 md:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="reveal bg-white rounded-2xl border border-[#EDEFF2] p-6 flex flex-col gap-4">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.1)] text-[var(--sticky-orange)] flex items-center justify-center"><i data-lucide="radio" class="w-5 h-5"></i></div>
+        <div class="text-[17px] font-semibold tracking-tight text-[#161518]">Live, not nightly</div>
+        <p class="text-[13px] leading-[1.5] text-[#5F5F61] flex-1">Every POS event recomputes affected segments in under 60 seconds. No CRON jobs.</p>
+        <div class="text-[11px] text-[#0E8157] flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#0E8157] live-dot"></span>&lt;60s p95 refresh</div>
+      </div>
+      <div class="reveal bg-white rounded-2xl border border-[#EDEFF2] p-6 flex flex-col gap-4">
+        <div class="w-10 h-10 rounded-lg bg-[#EEF2FF] text-[#3730A3] flex items-center justify-center"><i data-lucide="filter" class="w-5 h-5"></i></div>
+        <div class="text-[17px] font-semibold tracking-tight text-[#161518]">120+ attributes</div>
+        <p class="text-[13px] leading-[1.5] text-[#5F5F61] flex-1">Strain, category, staff rep, visit hour, basket size, LTV, days-since, geo-fence, tier, pass installs.</p>
+        <div class="flex flex-wrap gap-1 text-[10px]">
+          <span class="px-1.5 py-0.5 rounded bg-[#F4F4F6] text-[#656971]">strain</span>
+          <span class="px-1.5 py-0.5 rounded bg-[#F4F4F6] text-[#656971]">ltv</span>
+          <span class="px-1.5 py-0.5 rounded bg-[#F4F4F6] text-[#656971]">basket</span>
+          <span class="px-1.5 py-0.5 rounded bg-[#F4F4F6] text-[#656971]">+117</span>
+        </div>
+      </div>
+      <div class="reveal bg-white rounded-2xl border border-[#EDEFF2] p-6 flex flex-col gap-4">
+        <div class="w-10 h-10 rounded-lg bg-[#F5F3FF] text-[#7C3AED] flex items-center justify-center"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
+        <div class="text-[17px] font-semibold tracking-tight text-[#161518]">Smart segments</div>
+        <p class="text-[13px] leading-[1.5] text-[#5F5F61] flex-1">18 AI-maintained segments (VIPs, At-risk, Gifters, Weekend-warriors) that tune themselves weekly.</p>
+        <div class="text-[11px] text-[#7C3AED] font-medium">18 smart · maintained by Sticky</div>
+      </div>
+      <div class="reveal bg-white rounded-2xl border border-[#EDEFF2] p-6 flex flex-col gap-4">
+        <div class="w-10 h-10 rounded-lg bg-[#ECFDF5] text-[#0E8157] flex items-center justify-center"><i data-lucide="send" class="w-5 h-5"></i></div>
+        <div class="text-[17px] font-semibold tracking-tight text-[#161518]">Activate in one click</div>
+        <p class="text-[13px] leading-[1.5] text-[#5F5F61] flex-1">Every segment is also a journey trigger, a list target, and a reporting breakdown. No handoff.</p>
+        <div class="flex items-center gap-1.5 text-[11px]">
+          <span class="px-1.5 py-0.5 rounded bg-[#FEF0E9] text-[var(--sticky-orange)] font-medium">Email</span>
+          <span class="px-1.5 py-0.5 rounded bg-[#FFF3EB] text-[#D97706] font-medium">SMS</span>
+          <span class="px-1.5 py-0.5 rounded bg-[#F5F3FF] text-[#7C3AED] font-medium">Push</span>
+          <span class="px-1.5 py-0.5 rounded bg-[#ECFDF5] text-[#0E8157] font-medium">Wallet</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEGMENT BUILDER MOCK -->
+<section class="section-y bg-white">
+  <div class="container-page grid grid-cols-1 lg:grid-cols-[1fr_1.25fr] gap-10 lg:gap-14 items-center">
+    <div class="flex flex-col gap-4 max-w-[500px]">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        The builder
+      </div>
+      <h2 class="t-display-md leading-[1.04] tracking-[-0.025em] font-medium text-[#161518]" style="text-wrap:balance">
+        Pick your filters like you&rsquo;re querying a spreadsheet. Minus the spreadsheet.
+      </h2>
+      <p class="text-[17px] leading-[1.55] text-[#656971]" style="text-wrap:pretty">
+        AND / OR groups, relative dates (&ldquo;last 30 days&rdquo;), negative filters, geo-fences, all without SQL. The audience count updates live as you add conditions.
+      </p>
+      <div class="mt-2 flex flex-col gap-3">
+        <div class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-md bg-[rgba(236,91,37,0.1)] text-[var(--sticky-orange)] flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="split" class="w-3.5 h-3.5"></i></div>
+          <div>
+            <div class="text-[14px] font-medium text-[#161518]">AND / OR / NOT</div>
+            <div class="text-[13px] text-[#656971]">Nested boolean groups, up to 5 levels deep.</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-md bg-[rgba(236,91,37,0.1)] text-[var(--sticky-orange)] flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="calendar-range" class="w-3.5 h-3.5"></i></div>
+          <div>
+            <div class="text-[14px] font-medium text-[#161518]">Relative dates</div>
+            <div class="text-[13px] text-[#656971]">&ldquo;Purchased in the last 30 days&rdquo; recomputes as time passes.</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-md bg-[rgba(236,91,37,0.1)] text-[var(--sticky-orange)] flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="save" class="w-3.5 h-3.5"></i></div>
+          <div>
+            <div class="text-[14px] font-medium text-[#161518]">Save & share</div>
+            <div class="text-[13px] text-[#656971]">Pin to a team space. Version-history tracks every change.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Builder card -->
+    <div class="rounded-2xl border border-[#E6E8EB] bg-white shadow-[0_20px_50px_-20px_rgba(17,24,28,0.18)] overflow-hidden">
+      <div class="h-11 px-5 border-b border-[#EDEFF2] bg-[#FAFAFB] flex items-center gap-2">
+        <div class="w-6 h-6 rounded-md bg-[#FEF0E9] text-[var(--sticky-orange)] flex items-center justify-center"><i data-lucide="users-round" class="w-3.5 h-3.5"></i></div>
+        <div class="text-[13px] font-semibold">New segment · Weekend flower regulars</div>
+        <span class="ml-auto text-[11px] text-[#898D94]">Draft · autosaved</span>
+      </div>
+      <div class="p-5 flex flex-col gap-4">
+        <!-- Audience count -->
+        <div class="flex items-center justify-between bg-[#FEF0E9] border border-[#FBCFBB] rounded-lg px-4 py-3">
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[var(--sticky-orange)]">Audience (live)</div>
+            <div class="text-[28px] font-semibold tabular-nums text-[#161518] leading-tight">1,842</div>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] text-[#898D94]">of 31,842 total</div>
+            <div class="text-[12px] text-[#656971]">5.8% · refreshed just now</div>
+          </div>
+        </div>
+
+        <!-- Filter group 1 -->
+        <div class="border border-[#EDEFF2] rounded-lg p-3 flex flex-col gap-2 bg-[#FAFAFB]">
+          <div class="flex items-center gap-2">
+            <span class="text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#3730A3]">Group · AND</span>
+            <button class="ml-auto text-[#898D94] hover:text-[#161518]"><i data-lucide="more-horizontal" class="w-3.5 h-3.5"></i></button>
+          </div>
+          <div class="flex flex-wrap gap-2 items-center">
+            <span class="filter-chip"><i data-lucide="leaf" class="w-3 h-3 text-[#0E8157]"></i>Last category <span class="op">equals</span> <span class="val">Flower</span></span>
+            <span class="text-[11px] text-[#898D94] font-semibold">AND</span>
+            <span class="filter-chip"><i data-lucide="calendar" class="w-3 h-3 text-[#3730A3]"></i>Visits <span class="op">&ge;</span> <span class="val">3 in last 30d</span></span>
+            <span class="text-[11px] text-[#898D94] font-semibold">AND</span>
+            <span class="filter-chip"><i data-lucide="clock" class="w-3 h-3 text-[#D97706]"></i>Visit day-of-week <span class="op">in</span> <span class="val">Fri · Sat · Sun</span></span>
+          </div>
+        </div>
+
+        <!-- Filter group 2 -->
+        <div class="border border-[#EDEFF2] rounded-lg p-3 flex flex-col gap-2 bg-[#FAFAFB]">
+          <div class="flex items-center gap-2">
+            <span class="text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#DC2626]">Group · NOT</span>
+          </div>
+          <div class="flex flex-wrap gap-2 items-center">
+            <span class="filter-chip"><i data-lucide="mail-x" class="w-3 h-3 text-[#DC2626]"></i>Unsubscribed <span class="op">from</span> <span class="val">any channel</span></span>
+          </div>
+        </div>
+
+        <button class="inline-flex items-center gap-1.5 h-9 px-3 self-start rounded-md border border-dashed border-[#C6CED6] text-[12.5px] text-[#656971] hover:border-[var(--sticky-orange)] hover:text-[var(--sticky-orange)]">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add filter group
+        </button>
+
+        <!-- Save row -->
+        <div class="flex items-center justify-between pt-3 border-t border-[#EDEFF2]">
+          <div class="flex items-center gap-2 text-[11.5px] text-[#656971]">
+            <i data-lucide="users-round" class="w-3.5 h-3.5 text-[#898D94]"></i>Estimated delivery cost · Email <span class="font-semibold text-[#161518]">$0</span> · SMS <span class="font-semibold text-[#161518]">$22.10</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="h-8 px-3 rounded-md border border-[#E6E8EB] text-[12.5px] font-medium text-[#27272B] hover:bg-[#F8F9FA]">Save as draft</button>
+            <button class="h-8 px-3 rounded-md bg-[#161518] text-white text-[12.5px] font-medium hover:bg-black flex items-center gap-1.5"><i data-lucide="zap" class="w-3.5 h-3.5"></i>Activate</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SMART SEGMENTS GALLERY -->
+<section id="smart" class="section-y bg-[#FAFAFB] border-y border-[#EDEFF2]">
+  <div class="container-page">
+    <div class="reveal flex flex-col gap-4 max-w-[720px]">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[#7C3AED]">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        Smart segments
+      </div>
+      <h2 class="t-display-md leading-[1.02] tracking-[-0.025em] font-medium text-[#161518]" style="text-wrap:balance">
+        18 segments that tune themselves.
+      </h2>
+      <p class="text-[18px] leading-[1.5] text-[#656971]" style="text-wrap:pretty">
+        Shipped with every account. Sticky weights the thresholds for your store, your VIP cutoff is different from the shop down the road.
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- VIPs -->
+      <div class="bg-white rounded-2xl border border-[#EDEFF2] p-5 flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-md bg-[#FEF0E9] text-[var(--sticky-orange)] flex items-center justify-center"><i data-lucide="crown" class="w-4 h-4"></i></div>
+          <div class="text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[var(--sticky-orange)]">Smart · Spending</div>
+        </div>
+        <div>
+          <div class="text-[16px] font-semibold tracking-tight text-[#161518]">Top 5% VIPs</div>
+          <p class="text-[13px] text-[#5F5F61] mt-1">LTV rank, trailing 12 months. Recomputed weekly.</p>
+        </div>
+        <div class="flex items-center gap-3 text-[12px] text-[#656971] pt-2 border-t border-[#EDEFF2]">
+          <span class="tabular-nums font-semibold text-[#161518]">1,580</span>
+          <span>audience</span>
+          <span class="ml-auto text-[#0E8157] flex items-center gap-1"><i data-lucide="trending-up" class="w-3 h-3"></i>+8.2% MoM</span>
+        </div>
+      </div>
+
+      <!-- At-risk -->
+      <div class="bg-white rounded-2xl border border-[#EDEFF2] p-5 flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-md bg-[#FEF2F2] text-[#DC2626] flex items-center justify-center"><i data-lucide="alert-triangle" class="w-4 h-4"></i></div>
+          <div class="text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#DC2626]">Smart · Retention</div>
+        </div>
+        <div>
+          <div class="text-[16px] font-semibold tracking-tight text-[#161518]">At-risk of churn</div>
+          <p class="text-[13px] text-[#5F5F61] mt-1">Previously active, no purchase in 2× their usual cadence.</p>
+        </div>
+        <div class="flex items-center gap-3 text-[12px] text-[#656971] pt-2 border-t border-[#EDEFF2]">
+          <span class="tabular-nums font-semibold text-[#161518]">2,184</span>
+          <span>audience</span>
+          <span class="ml-auto text-[#DC2626] flex items-center gap-1"><i data-lucide="trending-down" class="w-3 h-3"></i>−3.1%</span>
+        </div>
+      </div>
+
+      <!-- Weekend warriors -->
+      <div class="bg-white rounded-2xl border border-[#EDEFF2] p-5 flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-md bg-[#FFF3EB] text-[#D97706] flex items-center justify-center"><i data-lucide="calendar-check" class="w-4 h-4"></i></div>
+          <div class="text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#D97706]">Smart · Behavior</div>
+        </div>
+        <div>
+          <div class="text-[16px] font-semibold tracking-tight text-[#161518]">Weekend warriors</div>
+          <p class="text-[13px] text-[#5F5F61] mt-1">&gt;70% of visits land Fri–Sun. Prime for Thursday-night SMS.</p>
+        </div>
+        <div class="flex items-center gap-3 text-[12px] text-[#656971] pt-2 border-t border-[#EDEFF2]">
+          <span class="tabular-nums font-semibold text-[#161518]">4,240</span>
+          <span>audience</span>
+          <span class="ml-auto text-[#0E8157] flex items-center gap-1"><i data-lucide="trending-up" class="w-3 h-3"></i>+2.6%</span>
+        </div>
+      </div>
+
+      <!-- Gifters -->
+      <div class="bg-white rounded-2xl border border-[#EDEFF2] p-5 flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-md bg-[#F5F3FF] text-[#7C3AED] flex items-center justify-center"><i data-lucide="gift" class="w-4 h-4"></i></div>
+          <div class="text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#7C3AED]">Smart · Lifecycle</div>
+        </div>
+        <div>
+          <div class="text-[16px] font-semibold tracking-tight text-[#161518]">Likely gifters</div>
+          <p class="text-[13px] text-[#5F5F61] mt-1">Baskets with variety &gt; depth during Nov–Dec windows.</p>
+        </div>
+        <div class="flex items-center gap-3 text-[12px] text-[#656971] pt-2 border-t border-[#EDEFF2]">
+          <span class="tabular-nums font-semibold text-[#161518]">812</span>
+          <span>audience</span>
+          <span class="ml-auto text-[#898D94]">seasonal</span>
+        </div>
+      </div>
+
+      <!-- New 30d -->
+      <div class="bg-white rounded-2xl border border-[#EDEFF2] p-5 flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-md bg-[#ECFDF5] text-[#0E8157] flex items-center justify-center"><i data-lucide="user-plus" class="w-4 h-4"></i></div>
+          <div class="text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#0E8157]">Smart · Lifecycle</div>
+        </div>
+        <div>
+          <div class="text-[16px] font-semibold tracking-tight text-[#161518]">New customers · last 30d</div>
+          <p class="text-[13px] text-[#5F5F61] mt-1">First-time buyers still within the welcome-series window.</p>
+        </div>
+        <div class="flex items-center gap-3 text-[12px] text-[#656971] pt-2 border-t border-[#EDEFF2]">
+          <span class="tabular-nums font-semibold text-[#161518]">924</span>
+          <span>audience</span>
+          <span class="ml-auto text-[#0E8157] flex items-center gap-1"><i data-lucide="trending-up" class="w-3 h-3"></i>+14.1%</span>
+        </div>
+      </div>
+
+      <!-- Deal hunters -->
+      <div class="bg-white rounded-2xl border border-[#EDEFF2] p-5 flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-md bg-[#EEF2FF] text-[#3730A3] flex items-center justify-center"><i data-lucide="tag" class="w-4 h-4"></i></div>
+          <div class="text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#3730A3]">Smart · Behavior</div>
+        </div>
+        <div>
+          <div class="text-[16px] font-semibold tracking-tight text-[#161518]">Deal hunters</div>
+          <p class="text-[13px] text-[#5F5F61] mt-1">&gt;60% of purchases used a coupon or sale SKU.</p>
+        </div>
+        <div class="flex items-center gap-3 text-[12px] text-[#656971] pt-2 border-t border-[#EDEFF2]">
+          <span class="tabular-nums font-semibold text-[#161518]">3,102</span>
+          <span>audience</span>
+          <span class="ml-auto text-[#898D94]">stable</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6 text-center">
+      <a href="#" class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--sticky-orange)] hover:underline">
+        See all 18 smart segments <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-y bg-[#161518] text-white relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(800px 400px at 20% 0%, rgba(236,91,37,0.18), transparent 60%), radial-gradient(700px 350px at 90% 100%, rgba(236,91,37,0.1), transparent 60%)"></div>
+  <div class="relative container-page text-center flex flex-col items-center gap-6">
+    <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-white/70">
+      <span class="w-1.5 h-1.5 rounded-full bg-[var(--sticky-orange)]"></span>
+      Segments & Audiences
+    </div>
+    <h2 class="t-display-lg leading-[1.02] tracking-[-0.03em] font-medium" style="text-wrap:balance">
+      Stop guessing who bought what.
+      <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] t-margot-lg">Know.</span>
+    </h2>
+    <p class="text-[18px] leading-[1.5] text-white/70 max-w-[640px]" style="text-wrap:pretty">
+      A 15-minute POS connection. Segments rebuild themselves from there. Use them anywhere: journeys, blasts, dashboards, wallet pushes.
+    </p>
+    <div class="flex items-center gap-3 mt-2">
+      <a href="book-demo.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium transition-colors gap-1.5 shadow-[0_1px_0_rgba(0,0,0,0.3)]">
+        Book a 20-min tour <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+      <a href="#" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-white/10 text-white hover:bg-white/15 font-medium transition-colors gap-1.5 border border-white/20">
+        Start free, no card
+      </a>
+    </div>
+    <div class="text-[11px] text-white/50 pt-3">14-day free trial · Free migration · 1,400+ dispensaries on Sticky</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-white border-t border-[#EDEFF2]">
+  <div class="container-page py-12 flex flex-col gap-8">
+    <div class="flex flex-wrap items-start justify-between gap-8">
+      <div class="flex flex-col gap-3 max-w-[280px]">
+        <a href="index.html" class="flex items-center gap-1.5">
+          <img src="../assets/sticky-mark.png" class="h-6 w-auto" alt="" />
+          <span style="font-family:'Margot',cursive;font-style:italic" class="text-[26px] text-[var(--sticky-orange)] leading-none pb-0.5">sticky</span>
+        </a>
+        <p class="text-[13px] text-[#656971] leading-[1.5]">The marketing platform dispensaries are switching to. Email, SMS, push, wallet loyalty, all one canvas.</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-8 sm:gap-x-12 gap-y-2 text-[13px]">
+        <a href="email.html" class="text-[#27272B] hover:text-[#161518]">Email</a>
+        <a href="sms.html" class="text-[#27272B] hover:text-[#161518]">SMS</a>
+        <a href="wallet.html" class="text-[#27272B] hover:text-[#161518]">Wallet loyalty</a>
+        <a href="playbooks.html" class="text-[#27272B] hover:text-[#161518]">Playbooks · AI</a>
+        <a href="journey-builder.html" class="text-[#27272B] hover:text-[#161518]">Journey Builder</a>
+        <a href="segments.html" class="text-[#27272B] hover:text-[#161518]">Segments</a>
+        <a href="book-demo.html" class="text-[#27272B] hover:text-[#161518]">Book a demo</a>
+      </div>
+    </div>
+    <div class="border-t border-[#EDEFF2] pt-6 flex items-center justify-between text-[11.5px] text-[#898D94]">
+      <span>© 2026 Sticky, Inc. · Made for cannabis operators.</span>
+      <div class="flex items-center gap-4">
+        <a href="privacy.html" class="hover:text-[#161518]">Privacy</a>
+        <a href="terms.html" class="hover:text-[#161518]">Terms</a>
+        <a href="security.html" class="hover:text-[#161518]">Security</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  lucide.createIcons();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Cannabis Compliance Guide · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '';</script>
+<script type="text/babel" src="NavEmbed.jsx"></script>
+<style>
+  html, body { font-family: 'Inter Tight', -apple-system, sans-serif; background: #fff; color: #161518; font-feature-settings: 'ss01','cv11'; overflow-x: hidden; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  ::selection { background: rgba(236,91,37,0.2); }
+  :root { --sticky-orange: #EC5B25; }
+  .hero-bg {
+    background-image:
+      radial-gradient(900px 400px at 20% 0%, rgba(236,91,37,0.06), transparent 70%),
+      linear-gradient(to right, rgba(22,21,24,0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(22,21,24,0.03) 1px, transparent 1px);
+    background-size: auto, 56px 56px, 56px 56px;
+  }
+</style>
+</head>
+<body data-screen-label="Cannabis Compliance Guide">
+
+<div id="mnav-root"></div>
+
+<section class="hero-bg border-b border-[#EDEFF2]">
+  <div class="container-page section-y-sm">
+    <div class="max-w-[760px]">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)] mb-5">
+        <span class="w-1.5 h-1.5 rounded-full bg-[var(--sticky-orange)]"></span>
+        Cannabis Compliance Guide
+      </div>
+      <h1 class="t-display-lg leading-[1.02] tracking-[-0.03em] font-medium text-[#161518]" style="text-wrap:balance">A field guide to marketing without getting flagged.</h1>
+    </div>
+  </div>
+</section>
+
+<section class="bg-white">
+  <div class="container-page section-y-sm">
+    <div class="max-w-[680px]">
+      <p class="text-[17px] leading-[1.65] text-[#27272B]" style="text-wrap:pretty">Each state writes its own playbook for dispensary marketing, Washington (I-502), California (AUMA), Oklahoma (OMMA), and so on. Sticky bakes the rules into the platform: age-gate footers, banned-term checks, send-time enforcement, opt-in capture, and per-state warning copy. This guide breaks down what each state requires and where automation handles it for you.</p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="book-demo.html" class="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-[var(--sticky-orange)] text-white text-[14px] font-medium hover:bg-[#DA5B06] transition-colors">
+          Book a demo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="index.html" class="inline-flex items-center gap-2 h-11 px-5 rounded-full border border-[#E6E8EB] text-[#161518] text-[14px] font-medium hover:bg-[#FAFAFB] transition-colors">
+          Back to Sticky
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-white border-t border-[#EDEFF2]">
+  <div class="container-page py-8 flex flex-wrap items-center justify-between gap-4 text-[12.5px] text-[#898D94]">
+    <div>© 2026 Sticky, Inc. · Made for cannabis operators.</div>
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+      <a href="privacy.html" class="hover:text-[#161518]">Privacy</a>
+      <a href="terms.html" class="hover:text-[#161518]">Terms</a>
+      <a href="security.html" class="hover:text-[#161518]">Security</a>
+      <a href="contact-support.html" class="hover:text-[#161518]">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>setTimeout(() => window.lucide?.createIcons(), 50);</script>
+</body>
+</html>

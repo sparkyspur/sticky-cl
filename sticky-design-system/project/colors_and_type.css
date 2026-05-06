@@ -1,0 +1,396 @@
+/* ==========================================================================
+   Sticky — Colors & Type tokens
+   Source of truth for color + type system. Ported from SparkHubFrontend
+   (src/index.css) and the Sticky logo/brand mark.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+/* Owners — primary UI sans (Lineto). Regular + Medium ship with the brand. */
+@font-face {
+  font-family: 'Owners';
+  src: url('fonts/Owners-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Owners';
+  src: url('fonts/Owners-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Margot — custom display script used for the Sticky wordmark.
+   Italic-only file — design intent is that display copy is always italic. */
+@font-face {
+  font-family: 'Margot';
+  src: url('fonts/Margot-Italic.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* ---------- Brand ------------------------------------------------------ */
+  /* "Sticky orange" — the primary color. Same oklch used in production. */
+  --sticky-orange:        oklch(55.91% 0.1882 25.33);    /* ~#EC5B25 */
+  --sticky-orange-hover:  oklch(51% 0.1882 25.33);
+  --sticky-orange-soft:   #FFF3EB;                       /* light-orange wash */
+  --sticky-orange-deep:   #DA5B06;                       /* dark-orange */
+
+  /* Logo script color reference (matches star spark) */
+  --brand-script:         #FB5E22;
+
+  /* ---------- Semantic color ------------------------------------------- */
+  --color-primary:        var(--sticky-orange);
+  --color-primary-hover:  var(--sticky-orange-hover);
+  --color-secondary:      var(--sticky-orange);           /* intentional: primary == secondary in prod */
+  --color-accent:         #F4F4F6;
+  --color-accent-fg:      #18181B;
+
+  --color-success:        #0E8157;
+  --color-success-soft:   #F1F9F6;
+  --color-warning:        #D97706;
+  --color-warning-soft:   #FFF3EB;
+  --color-danger:         #EE1624;
+  --color-danger-soft:    #FEF6F6;
+  --color-info:           #1068EF;
+  --color-info-soft:      #F5F9FF;
+
+  /* Campaign status (product-specific semantic palette) */
+  --status-sent:          #059669;
+  --status-scheduled:     #D97706;
+  --status-draft:         #4F46E5;
+  --status-archived:      #475569;
+  --status-queued:        #7C3AED;
+  --status-default:       #6B7280;
+
+  /* ---------- Neutrals / grays ----------------------------------------- */
+  --gray-25:   #F8F9FA;
+  --gray-50:   #F4F4F6;   /* page background */
+  --gray-75:   #EFF1F4;
+  --gray-100:  #EDEFF2;
+  --gray-150:  #ECEFF1;
+  --gray-200:  #E6E8EB;
+  --gray-250:  #D4D4D4;
+  --gray-300:  #C6CED6;
+  --gray-375:  #7C7C7C;
+  --gray-400:  #656971;
+  --gray-500:  #898D94;
+  --gray-600:  #5F5F61;
+  --gray-700:  #3D3D3D;
+  --gray-900:  #161518;
+
+  /* Foreground / Background (semantic) */
+  --bg-app:        var(--gray-50);
+  --bg-surface:    #FFFFFF;
+  --bg-muted:      var(--gray-100);
+  --bg-inverse:    #1E1E1E;
+
+  --fg-1:          #18181B;   /* primary text */
+  --fg-2:          #27272B;   /* body text (sidebar link color) */
+  --fg-3:          var(--gray-400);   /* muted text */
+  --fg-4:          var(--gray-500);   /* placeholder / disabled */
+  --fg-inverse:    #FFFFFF;
+
+  --border-1:      var(--gray-200);   /* default border */
+  --border-2:      #ECEDF0;           /* border-light */
+  --border-3:      var(--gray-150);
+
+  /* ---------- Type ------------------------------------------------------ */
+  --font-sans:     'Owners', 'Geist', ui-sans-serif, system-ui, -apple-system,
+                   'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display:  'Margot', 'Geist', cursive;  /* logo-style script; used sparingly; italic by design */
+  --font-mono:     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Scale — lifted from production Tailwind theme (intentionally small-ish;
+     dense internal tool). */
+  --text-xs:       10px;   --text-xs-lh:  14px;
+  --text-sm:       12px;   --text-sm-lh:  18px;
+  --text-md:       14px;   --text-md-lh:  20px;   /* default body */
+  --text-lg:       16px;   --text-lg-lh:  24px;
+  --text-xl:       20px;   --text-xl-lh:  28px;
+  --text-2xl:      24px;   --text-2xl-lh: 32px;
+  --text-3xl:      30px;   --text-3xl-lh: 36px;
+  --text-4xl:      36px;   --text-4xl-lh: 44px;
+  --text-5xl:      48px;   --text-5xl-lh: 56px;
+
+  --fw-regular:    400;
+  --fw-medium:     500;
+  --fw-semibold:   600;
+  --fw-bold:       700;
+
+  /* ---------- Radii / Shadows / Spacing -------------------------------- */
+  --radius-sm:     4px;
+  --radius-md:     6px;
+  --radius-lg:     8px;
+  --radius-xl:     12px;   /* cards, main surface */
+  --radius-2xl:    16px;
+  --radius-full:   9999px;
+
+  --shadow-xs:     0 1px 2px rgba(17, 24, 28, 0.04);
+  --shadow-sm:     0 1px 2px rgba(17, 24, 28, 0.06), 0 1px 3px rgba(17, 24, 28, 0.04);
+  --shadow-md:     0 4px 12px rgba(17, 24, 28, 0.08);
+  --shadow-lg:     0 10px 30px rgba(17, 24, 28, 0.10);
+  --shadow-notes:  0 1px 0 0 rgba(17, 24, 28, 0.08);     /* shadcn-style 1px bottom */
+
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+}
+
+/* ==========================================================================
+   Semantic type classes — use directly, or mirror with your own classes.
+   ========================================================================== */
+
+html, body {
+  font-family: var(--font-sans);
+  font-size:   var(--text-md);
+  line-height: var(--text-md-lh);
+  color:       var(--fg-1);
+  background:  var(--bg-app);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ds-display {
+  font-family: var(--font-display);
+  font-size:   var(--text-5xl);
+  line-height: 1.05;
+  color:       var(--sticky-orange);
+  font-weight: var(--fw-regular);
+}
+
+.ds-h1 {
+  font-family: var(--font-sans);
+  font-size:   var(--text-3xl);
+  line-height: var(--text-3xl-lh);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.01em;
+  color:       var(--fg-1);
+}
+
+.ds-h2 {
+  font-size:   var(--text-2xl);
+  line-height: var(--text-2xl-lh);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.005em;
+  color:       var(--fg-1);
+}
+
+.ds-h3 {
+  font-size:   var(--text-xl);
+  line-height: var(--text-xl-lh);
+  font-weight: var(--fw-semibold);
+  color:       var(--fg-1);
+}
+
+.ds-title {
+  /* Card titles */
+  font-size:   var(--text-lg);
+  line-height: var(--text-lg-lh);
+  font-weight: var(--fw-semibold);
+  color:       var(--fg-1);
+}
+
+.ds-body {
+  font-size:   var(--text-md);
+  line-height: var(--text-md-lh);
+  color:       var(--fg-1);
+}
+
+.ds-body-muted {
+  font-size:   var(--text-md);
+  line-height: var(--text-md-lh);
+  color:       var(--fg-3);
+}
+
+.ds-label {
+  font-size:   var(--text-sm);
+  line-height: var(--text-sm-lh);
+  font-weight: var(--fw-medium);
+  color:       var(--fg-2);
+}
+
+.ds-caption {
+  font-size:   var(--text-xs);
+  line-height: var(--text-xs-lh);
+  color:       var(--fg-3);
+  letter-spacing: 0.02em;
+}
+
+.ds-mono {
+  font-family: var(--font-mono);
+  font-size:   var(--text-sm);
+  color:       var(--fg-2);
+}
+
+/* ==========================================================================
+   Responsive foundation — fluid type, fluid space, container, touch targets.
+   Applied across every marketing page.
+   ========================================================================== */
+
+:root {
+  /* Fluid display + body sizes — clamp(min, preferred, max) */
+  --fs-display-xl: clamp(40px, 4.5vw + 24px, 84px);   /* hero h1 */
+  --fs-display-lg: clamp(34px, 3.5vw + 20px, 64px);
+  --fs-display-md: clamp(28px, 2.4vw + 18px, 48px);   /* section h2 */
+  --fs-display-sm: clamp(24px, 1.6vw + 16px, 40px);
+  --fs-margot-xl:  clamp(48px, 6vw + 32px, 112px);
+  --fs-margot-lg:  clamp(40px, 5vw + 24px, 88px);
+  --fs-lead:       clamp(15px, 0.6vw + 13px, 20px);
+  --fs-body-fluid: clamp(14px, 0.2vw + 13px, 16px);
+
+  /* Fluid spacing */
+  --section-y:     clamp(48px, 7vw, 112px);
+  --section-y-sm:  clamp(40px, 5vw, 80px);
+  --container-x:   clamp(16px, 4vw, 24px);
+}
+
+/* Container — replaces .max-w-[1240px] mx-auto px-6 */
+.container-page {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: var(--container-x);
+}
+.container-narrow {
+  max-width: 920px;
+  margin-inline: auto;
+  padding-inline: var(--container-x);
+}
+
+/* No horizontal scroll, ever */
+html, body { overflow-x: clip; }
+
+/* Honor safe-area on the body so notched phones don't clip content */
+body {
+  padding-left:  env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Touch-target floor on coarse pointers — keeps desktop dense UI dense */
+@media (hover: none) and (pointer: coarse) {
+  a, button, summary,
+  input[type="checkbox"], input[type="radio"],
+  [role="button"], [role="tab"] {
+    min-height: 44px;
+  }
+  /* Compact buttons inside dense product mocks are exempt */
+  .mock a, .mock button { min-height: 0; }
+}
+
+/* Reduced motion — extend the homepage rule globally */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-parallax] { transform: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
+
+/* ── Mobile nav drawer (shared across all pages that include NavEmbed.jsx
+   and the homepage MNav). Uses :has() to lock body scroll when open. ───── */
+body:has(.mnav-drawer[data-open="true"]) { overflow: hidden; }
+
+.mnav-drawer {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  z-index: 60;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  padding-top: max(env(safe-area-inset-top), 16px);
+  padding-bottom: max(env(safe-area-inset-bottom), 16px);
+  overflow-y: auto;
+}
+.mnav-drawer[data-open="true"] { transform: translateX(0); }
+@media (prefers-reduced-motion: reduce) { .mnav-drawer { transition: none; } }
+
+/* Mobile sticky CTA bar — fades in past 60% scroll, thumb-zone */
+.mobile-cta-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 40;
+  display: none;
+  padding: 10px var(--container-x);
+  padding-bottom: max(env(safe-area-inset-bottom), 10px);
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border-1);
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.mobile-cta-bar[data-visible="true"] { opacity: 1; transform: translateY(0); }
+@media (max-width: 767px) { .mobile-cta-bar { display: flex; } }
+.mobile-cta-bar > a {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* When mobile CTA bar is shown, give body bottom-padding so footer isn't covered */
+@media (max-width: 767px) {
+  body:has(.mobile-cta-bar) { padding-bottom: 72px; }
+}
+
+/* Form input touch sizing */
+@media (hover: none) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select, textarea {
+    min-height: 48px;
+    font-size: 16px; /* prevents iOS zoom on focus */
+  }
+}
+
+/* Typography utilities for fluid sizes */
+.t-display-xl { font-size: var(--fs-display-xl); line-height: 0.98; letter-spacing: -0.035em; font-weight: 500; }
+.t-display-lg { font-size: var(--fs-display-lg); line-height: 1.02; letter-spacing: -0.03em; font-weight: 500; }
+.t-display-md { font-size: var(--fs-display-md); line-height: 1.04; letter-spacing: -0.025em; font-weight: 500; }
+.t-display-sm { font-size: var(--fs-display-sm); line-height: 1.08; letter-spacing: -0.02em; font-weight: 500; }
+.t-margot-xl  { font-size: var(--fs-margot-xl);  line-height: 1; }
+.t-margot-lg  { font-size: var(--fs-margot-lg);  line-height: 1; }
+.t-lead       { font-size: var(--fs-lead); line-height: 1.5; }
+
+.section-y    { padding-block: var(--section-y); }
+.section-y-sm { padding-block: var(--section-y-sm); }
+
+/* Data-table → cards helper. Apply .stack-table on a grid table at <768. */
+@media (max-width: 767px) {
+  .stack-table .stack-row {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 4px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-2);
+  }
+  .stack-table .stack-row > [data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--fg-4);
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .stack-table .stack-header { display: none !important; }
+}

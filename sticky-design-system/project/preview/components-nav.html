@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_shared.css"></head><body>
+<style>
+  .nav { background: #fff; border:1px solid var(--border-1); border-radius:12px; padding:8px; width: 260px; font: 400 14px var(--font-sans); }
+  .nav-item { display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:6px; color: var(--fg-2); cursor:pointer; }
+  .nav-item:hover { background: rgba(236,91,37,0.10); }
+  .nav-item.active { background: rgba(236,91,37,0.10); color: var(--fg-1); font-weight: 500; }
+  .nav-item svg { width: 16px; height: 16px; }
+  .label { font:500 11px var(--font-sans); color: var(--fg-3); text-transform: uppercase; letter-spacing:.05em; padding: 6px 10px 2px; }
+</style>
+<div class="nav">
+  <div class="label">Main</div>
+  <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</div>
+  <div class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M16 3.13a4 4 0 0 1 0 7.75M22 21v-2a4 4 0 0 0-3-3.87M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>Customers</div>
+  <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/></svg>Campaigns</div>
+  <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="4" height="12" rx="1"/><path d="M20 12V7a2 2 0 0 0-2-2h-3a2 2 0 0 0-2 2v13"/></svg>Loyalty</div>
+</div>
+</body></html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Sticky, The marketing platform dispensaries are switching to</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<meta name="ext-resource-dependency" content="../assets/sticky-mark.png" data-resource-id="stickyMark" />
+<meta name="ext-resource-dependency" content="../assets/star-shape.png" data-resource-id="starShape" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root {
+    --sticky-orange: #EC5B25;
+    --sticky-orange-hover: #DA5B06;
+  }
+  html, body {
+    font-family: 'Inter Tight', 'Owners', 'Geist', -apple-system, sans-serif;
+    background: #fff;
+    color: #161518;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  ::selection { background: rgba(236,91,37,0.25); }
+
+  /* Logo ticker */
+  @keyframes ticker-scroll {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+  }
+  .ticker-track {
+    animation: ticker-scroll 55s linear infinite;
+    width: max-content;
+  }
+  .ticker-track:hover { animation-play-state: paused; }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.08s; }
+  .reveal-delay-2 { transition-delay: 0.16s; }
+  .reveal-delay-3 { transition-delay: 0.24s; }
+
+  /* Parallax floaters (set via data-parallax speed on element) */
+  .parallax { will-change: transform; transition: transform 0.15s linear; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body data-screen-label="Sticky marketing homepage">
+<template id="__bundler_thumbnail" data-bg-color="#ffffff">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#ffffff"/>
+    <g transform="translate(600 400)">
+      <!-- Orange star spark mark -->
+      <path d="M 0 -140 C 20 -60, 60 -20, 140 0 C 60 20, 20 60, 0 140 C -20 60, -60 20, -140 0 C -60 -20, -20 -60, 0 -140 Z" fill="#EC5B25"/>
+    </g>
+    <text x="600" y="620" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="96" fill="#EC5B25">sticky</text>
+  </svg>
+</template>
+<div id="root"></div>
+
+<script type="text/babel" src="Marketing.jsx"></script>
+<script type="text/babel" src="Hero.standalone.jsx"></script>
+<script type="text/babel" src="Pillars.jsx"></script>
+<script type="text/babel" src="JourneyBuilder.jsx"></script>
+<script type="text/babel" src="Switcher.standalone.jsx"></script>
+<script type="text/babel" src="Outro.standalone.jsx"></script>
+
+<script type="text/babel">
+const App = () => {
+  React.useEffect(() => {
+    const iv = setInterval(() => window.lucide?.createIcons(), 200);
+    return () => clearInterval(iv);
+  });
+
+  // Scroll-reveal observer
+  React.useEffect(() => {
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -80px 0px' });
+    els.forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  // Parallax for [data-parallax]
+  React.useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const y = window.scrollY;
+      document.querySelectorAll('[data-parallax]').forEach(el => {
+        const speed = parseFloat(el.dataset.parallax);
+        const rect = el.getBoundingClientRect();
+        const offset = (y + rect.top - window.innerHeight * 0.5) * speed;
+        el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+      });
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  return (
+    <div className="min-h-svh">
+      <MNav />
+      <Hero />
+      <Pillars />
+      <JourneyBuilder />
+      <WalletLoyalty />
+      <Switcher />
+      <Stats />
+      <Testimonial />
+      <Integrations />
+      <BigCTA />
+      <Footer />
+    </div>
+  );
+};
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

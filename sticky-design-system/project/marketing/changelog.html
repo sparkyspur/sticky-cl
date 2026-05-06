@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Changelog · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '';</script>
+<script type="text/babel" src="NavEmbed.jsx"></script>
+<style>
+  html, body { font-family: 'Inter Tight', -apple-system, sans-serif; background: #fff; color: #161518; font-feature-settings: 'ss01','cv11'; overflow-x: hidden; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  ::selection { background: rgba(236,91,37,0.2); }
+  :root { --sticky-orange: #EC5B25; --sticky-orange-deep: #B84510; }
+
+  .hero-bg {
+    background-image:
+      radial-gradient(900px 400px at 20% 0%, rgba(236,91,37,0.06), transparent 70%),
+      linear-gradient(to right, rgba(22,21,24,0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(22,21,24,0.03) 1px, transparent 1px);
+    background-size: auto, 56px 56px, 56px 56px;
+  }
+
+  /* Tag pills */
+  .tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 500; line-height: 1; letter-spacing: 0.01em;
+    border: 1px solid;
+  }
+  .tag-new        { background: rgba(236,91,37,0.08);  color: var(--sticky-orange-deep); border-color: rgba(236,91,37,0.22); }
+  .tag-improved   { background: rgba(14,129,87,0.08);  color: #0E8157; border-color: rgba(14,129,87,0.22); }
+  .tag-fixed      { background: rgba(15,98,254,0.06);  color: #0F62FE; border-color: rgba(15,98,254,0.20); }
+  .tag-deprecated { background: rgba(143,89,4,0.06);   color: #8F5904; border-color: rgba(143,89,4,0.18); }
+
+  /* Timeline rail */
+  .rail { position: relative; }
+  .rail::before {
+    content: '';
+    position: absolute; left: 11px; top: 8px; bottom: 0;
+    width: 1px; background: linear-gradient(to bottom, #E6E8EB, #E6E8EB 90%, transparent);
+  }
+  @media (min-width: 768px) {
+    .rail::before { left: 119px; }
+  }
+
+  .dot {
+    position: absolute; left: 4px; top: 6px;
+    width: 14px; height: 14px; border-radius: 999px;
+    background: #fff;
+    border: 2px solid var(--sticky-orange);
+    box-shadow: 0 0 0 4px rgba(236,91,37,0.08);
+  }
+  .dot.minor {
+    border-color: #C9CDD3;
+    box-shadow: 0 0 0 4px rgba(0,0,0,0.04);
+  }
+  @media (min-width: 768px) {
+    .dot { left: 112px; }
+  }
+
+  /* Filter chip */
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 999px;
+    font-size: 13px; font-weight: 500;
+    border: 1px solid #E6E8EB;
+    background: #fff; color: #27272B;
+    cursor: pointer; transition: all .15s;
+  }
+  .chip:hover { background: #FAFAFB; border-color: #C9CDD3; }
+  .chip.active { background: #161518; color: #fff; border-color: #161518; }
+
+  /* Release card */
+  .release-card {
+    background: #fff;
+    border: 1px solid #EDEFF2;
+    border-radius: 16px;
+    padding: 28px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .release-card:hover {
+    border-color: #DEE1E6;
+    box-shadow: 0 8px 24px -16px rgba(17,24,28,0.10);
+  }
+
+  .release-card .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--sticky-orange-deep);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .feature-row { padding: 14px 0; border-top: 1px dashed #EDEFF2; }
+  .feature-row:first-of-type { border-top: 0; padding-top: 4px; }
+
+  /* Date column on desktop */
+  .date-col { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #898D94; letter-spacing: 0.02em; }
+
+  /* Hero version pill */
+  .version-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #E6E8EB;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: #27272B;
+    box-shadow: 0 1px 2px rgba(17,24,28,0.04);
+  }
+  .version-pill .live-dot {
+    width: 6px; height: 6px; border-radius: 999px;
+    background: #0E8157;
+    box-shadow: 0 0 0 0 rgba(14,129,87,0.6);
+    animation: ping 2s ease-out infinite;
+  }
+  @keyframes ping {
+    0%,100% { box-shadow: 0 0 0 0 rgba(14,129,87,0.5); }
+    50%     { box-shadow: 0 0 0 5px rgba(14,129,87,0); }
+  }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Anchor link affordance */
+  .anchor-link { color: #898D94; opacity: 0; transition: opacity .15s; }
+  .release-card:hover .anchor-link { opacity: 1; }
+</style>
+</head>
+<body data-screen-label="Changelog">
+
+<div id="mnav-root"></div>
+
+<!-- ─────────  HERO  ───────── -->
+<section class="hero-bg border-b border-[#EDEFF2]">
+  <div class="container-page pt-12 md:pt-20 pb-12 md:pb-16">
+    <div class="max-w-[820px] flex flex-col gap-6">
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--sticky-orange)]"></span>
+          Changelog
+        </div>
+        <span class="version-pill">
+          <span class="live-dot"></span>
+          <span>v 2026.11.2</span>
+          <span class="text-[#C9CDD3]">·</span>
+          <span class="text-[#898D94]">deployed 4 days ago</span>
+        </span>
+      </div>
+
+      <h1 class="t-display-lg leading-[1.02] tracking-[-0.03em] font-medium text-[#161518]" style="text-wrap:balance">
+        Everything we shipped, in the order it shipped.
+      </h1>
+      <p class="text-[17px] md:text-[18px] leading-[1.55] text-[#656971] max-w-[640px]" style="text-wrap:pretty">
+        Sticky ships every Tuesday. Big features land monthly; small wins, weekly. Below: the last twelve months of work, by release.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 mt-1">
+        <a href="#latest" class="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-[#161518] text-white text-[14px] font-medium hover:bg-[#27272B] transition-colors">
+          Latest release <i data-lucide="arrow-down" class="w-4 h-4"></i>
+        </a>
+        <a href="#" id="rssLink" class="inline-flex items-center gap-2 h-11 px-5 rounded-full border border-[#E6E8EB] text-[#161518] text-[14px] font-medium hover:bg-[#FAFAFB] transition-colors">
+          <i data-lucide="rss" class="w-4 h-4"></i> RSS feed
+        </a>
+        <a href="#" class="inline-flex items-center gap-2 h-11 px-5 rounded-full border border-[#E6E8EB] text-[#161518] text-[14px] font-medium hover:bg-[#FAFAFB] transition-colors">
+          <i data-lucide="bell" class="w-4 h-4"></i> Email me releases
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────  FILTERS  ───────── -->
+<section class="border-b border-[#EDEFF2] bg-white sticky top-0 z-30 backdrop-blur" style="background:rgba(255,255,255,0.92)">
+  <div class="container-page py-4 flex flex-wrap items-center gap-2">
+    <span class="text-[12.5px] text-[#898D94] mr-2">Filter:</span>
+    <button class="chip active" data-filter="all">All</button>
+    <button class="chip" data-filter="new"><span class="w-2 h-2 rounded-full bg-[var(--sticky-orange)]"></span>New</button>
+    <button class="chip" data-filter="improved"><span class="w-2 h-2 rounded-full bg-[#0E8157]"></span>Improved</button>
+    <button class="chip" data-filter="fixed"><span class="w-2 h-2 rounded-full bg-[#0F62FE]"></span>Fixed</button>
+    <span class="ml-auto text-[12px] text-[#898D94] mono hidden md:inline" id="releaseCount"></span>
+  </div>
+</section>
+
+<!-- ─────────  TIMELINE  ───────── -->
+<section class="bg-white">
+  <div class="container-page section-y-sm">
+    <div class="rail flex flex-col gap-10" id="timeline">
+      <!-- Releases injected here -->
+    </div>
+  </div>
+</section>
+
+<!-- ─────────  ARCHIVE LINK  ───────── -->
+<section class="bg-[#FAFAFB] border-t border-[#EDEFF2]">
+  <div class="container-page py-12 md:py-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div class="max-w-[520px]">
+      <h2 class="text-[22px] md:text-[24px] leading-[1.2] tracking-[-0.015em] font-medium text-[#161518]">Looking for older releases?</h2>
+      <p class="text-[14.5px] text-[#656971] mt-2">We keep a complete archive going back to v 1.0, released August 2022.</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="#" class="inline-flex items-center gap-2 h-11 px-5 rounded-full border border-[#E6E8EB] bg-white text-[#161518] text-[14px] font-medium hover:bg-[#FAFAFB] transition-colors">
+        <i data-lucide="archive" class="w-4 h-4"></i> Browse the archive
+      </a>
+      <a href="api-docs.html" class="inline-flex items-center gap-2 h-11 px-5 rounded-full border border-[#E6E8EB] bg-white text-[#161518] text-[14px] font-medium hover:bg-[#FAFAFB] transition-colors">
+        <i data-lucide="terminal" class="w-4 h-4"></i> API changelog
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────  CTA  ───────── -->
+<section class="bg-[#161518] text-white relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(700px 400px at 80% 100%, rgba(236,91,37,0.18), transparent 60%)"></div>
+  <div class="relative container-page py-14 md:py-20 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+    <div class="max-w-[560px]">
+      <h2 class="text-[28px] md:text-[36px] leading-[1.05] tracking-[-0.02em] font-medium" style="text-wrap:balance">Want this stuff in your store?</h2>
+      <p class="text-[15px] text-white/65 mt-3" style="text-wrap:pretty">Every feature listed is live in production today. Book a 30-min tour and we'll spin up your account on the call.</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href="book-demo.html" class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-[var(--sticky-orange)] text-white text-[14.5px] font-medium hover:bg-[#DA5B06] transition-colors">
+        Book a demo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+      <a href="pricing.html" class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-white/10 hover:bg-white/15 text-white border border-white/15 text-[14.5px] font-medium transition-colors">
+        See pricing
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────  FOOTER  ───────── -->
+<footer class="bg-white border-t border-[#EDEFF2]">
+  <div class="container-page py-8 flex flex-wrap items-center justify-between gap-4 text-[12.5px] text-[#898D94]">
+    <div>© 2026 Sticky, Inc. · Made for cannabis operators.</div>
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+      <a href="privacy.html" class="hover:text-[#161518]">Privacy</a>
+      <a href="terms.html" class="hover:text-[#161518]">Terms</a>
+      <a href="security.html" class="hover:text-[#161518]">Security</a>
+      <a href="contact-support.html" class="hover:text-[#161518]">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ─────────  DATA + RENDER  ───────── -->
+<script>
+  // tone: 'major' (orange dot, big headline), 'minor' (muted dot)
+  // type tags: new, improved, fixed
+  const RELEASES = [
+    {
+      version: '2026.11.2', date: 'Nov 26, 2026', tone: 'major',
+      title: 'Playbooks v2, segments with faces',
+      subtitle: 'Every auto-generated segment now ships with a real customer portrait, a 90-second behavior summary, and one-click journey activation.',
+      anchor: 'latest',
+      items: [
+        { type: 'new',      area: 'Playbooks',     title: 'Customer portraits in every segment', desc: 'Sticky AI now generates a representative persona for each of your top 18 auto-segments, name, photo, behavior pattern, sample cart. Hover to see the underlying data; click to activate the playbook.' },
+        { type: 'new',      area: 'Playbooks',     title: 'One-click journey activation', desc: 'Approve a segment&apos;s suggested journey and Sticky ships the email, SMS, push, and wallet flow at once. Compliance windows enforced per state.' },
+        { type: 'improved', area: 'Segments',      title: 'Refresh cadence dropped 30→5 minutes', desc: 'Segments now recompute every 5 minutes instead of every 30. Customers move between cohorts faster as their behavior shifts.' },
+      ],
+    },
+    {
+      version: '2026.11.1', date: 'Nov 12, 2026', tone: 'minor',
+      title: 'Wallet pass deep-linking',
+      items: [
+        { type: 'new',      area: 'Wallet',        title: 'Apple Wallet pass deep-links to Dutchie product pages', desc: 'Tap a product strip on a wallet pass and land on the right Dutchie or Jane menu item, with the operator&apos;s ID pre-tagged for attribution.' },
+        { type: 'fixed',    area: 'Wallet',        title: 'Pass live-update no longer requires re-install', desc: 'Edits to a pass template now propagate to existing passes without forcing customers to remove and re-add the card.' },
+      ],
+    },
+    {
+      version: '2026.10.4', date: 'Oct 29, 2026', tone: 'major',
+      title: 'Journey Builder, multi-channel canvas',
+      subtitle: 'A single canvas for email + SMS + push + wallet flows, with conditional branching, hold-out groups, and revenue attribution baked in.',
+      items: [
+        { type: 'new',      area: 'Journey Builder', title: 'Multi-channel canvas (GA)', desc: 'Drag email, SMS, push, and wallet steps onto the same flow. Branch on cart value, store visited, last-purchased category, or any segment. Preview the full path before publishing.' },
+        { type: 'new',      area: 'Journey Builder', title: 'Hold-out groups', desc: 'Reserve up to 20% of a journey&apos;s audience as a control. Sticky reports lift vs. control over time, no spreadsheet math.' },
+        { type: 'new',      area: 'Journey Builder', title: 'Revenue attribution by step', desc: 'Each step in a journey now reports attributed revenue + redemption rate against your POS, not just opens or clicks.' },
+        { type: 'improved', area: 'Email',         title: 'Drag-drop builder is 2× faster', desc: 'Reworked editor canvas; large templates load and render in under a second.' },
+      ],
+    },
+    {
+      version: '2026.10.2', date: 'Oct 14, 2026', tone: 'minor',
+      title: 'Push notifications go live',
+      items: [
+        { type: 'new',      area: 'Push',          title: 'Browser push (web)', desc: 'Send native push from the same canvas as email and SMS. Supports VAPID, segmenting by visit history, and quiet hours.' },
+        { type: 'new',      area: 'Push',          title: 'Wallet push (Apple + Google)', desc: 'Trigger a pass back-side update + push from any journey step. Compliant with Apple&apos;s pass push limits.' },
+        { type: 'fixed',    area: 'SMS',           title: 'A2P short-code re-registration flow', desc: 'Operators on legacy 10DLC codes can now migrate to a new short code without losing opt-in history.' },
+      ],
+    },
+    {
+      version: '2026.09.3', date: 'Sep 24, 2026', tone: 'minor',
+      title: 'Dutchie deep-link product blocks',
+      items: [
+        { type: 'new',      area: 'Email',         title: 'Strain-aware product blocks for Dutchie', desc: 'Drop a product block in any email; Sticky pulls live inventory, prices, THC/CBD, and image from your connected Dutchie menu, no manual re-keying.' },
+        { type: 'improved', area: 'Compliance',    title: 'I-502 send-time enforcement', desc: 'Washington-licensed operators now have automatic enforcement of state-mandated send windows and required age-gate footers.' },
+        { type: 'fixed',    area: 'Reporting',     title: 'CSV export caps lifted to 1M rows', desc: 'Exports of campaign performance and customer lists now scale up to 1,000,000 rows; previous cap was 100k.' },
+      ],
+    },
+    {
+      version: '2026.09.1', date: 'Sep 03, 2026', tone: 'minor',
+      title: 'Segments, smart cohort builder',
+      items: [
+        { type: 'new',      area: 'Segments',      title: '18 starter smart-segments', desc: 'New operators get 18 pre-built segments out of the box: Wake & Bake, Weekend Warrior, Lapsed VIP, First-time, and 14 more. Each tunes itself as your data grows.' },
+        { type: 'improved', area: 'Segments',      title: 'Predicate editor, query without SQL', desc: 'Build any cohort with stacked filters: visit recency, basket size, brand affinity, store, channel preference. Live count updates as you type.' },
+      ],
+    },
+    {
+      version: '2026.08.2', date: 'Aug 19, 2026', tone: 'minor',
+      title: 'Compliance and privacy upgrades',
+      items: [
+        { type: 'new',      area: 'Compliance',    title: 'Per-state banned-term checks', desc: 'Sticky now flags banned marketing terms before send, by state. Configurable for I-502 (WA), AUMA (CA), OMMA (OK), and 22 others.' },
+        { type: 'improved', area: 'Privacy',       title: 'Data residency: US-East default, EU optional', desc: 'EU-region customers can now elect to host customer data in Frankfurt (eu-central-1).' },
+        { type: 'fixed',    area: 'Auth',          title: 'SSO via Okta + Google Workspace', desc: 'Standardized SAML 2.0 + SCIM provisioning; admin team management is now a one-click handoff to your IdP.' },
+      ],
+    },
+    {
+      version: '2026.07.1', date: 'Jul 09, 2026', tone: 'minor',
+      title: 'POS connectors and reporting',
+      items: [
+        { type: 'new',      area: 'Integrations',  title: 'Treez + Flowhub connectors', desc: 'Two more POS systems join Dutchie, Jane, Greenline, BLAZE, and Cova in the directly-supported list. Real-time event streaming, day-one.' },
+        { type: 'improved', area: 'Reporting',     title: 'Cohort retention dashboard', desc: 'Track 30/60/90/180-day return rates by acquisition source, segment, or store. Spot lapses before they become churn.' },
+      ],
+    },
+    {
+      version: '2026.06.0', date: 'Jun 18, 2026', tone: 'major',
+      title: 'Wallet 3, true Apple & Google passes',
+      subtitle: 'Sticky&apos;s flagship loyalty product, rebuilt: real Apple Wallet + Google Wallet passes with live tier updates, push back-side, and per-store templating.',
+      items: [
+        { type: 'new',      area: 'Wallet',        title: 'Native Apple Wallet + Google Wallet passes', desc: 'Not a link to a web page. Real passes that live on the customer&apos;s lock screen, update silently, and survive phone migration.' },
+        { type: 'new',      area: 'Wallet',        title: 'Loyalty tiers + reward catalog', desc: 'Define tiers, point earn rules, and reward redemption catalog from the same console. POS-aware: redemptions deduct in real time.' },
+        { type: 'new',      area: 'Wallet',        title: 'Per-store template overrides', desc: 'Multi-location operators can override pass design (logo, accent color, store address) per location while sharing a global tier system.' },
+      ],
+    },
+    {
+      version: '2026.05.1', date: 'May 14, 2026', tone: 'minor',
+      title: 'Switching tools',
+      items: [
+        { type: 'new',      area: 'Migration',     title: 'One-click import from Alpine IQ + Springbig', desc: 'Bring over customer lists, opt-in history, segments, and template libraries in a guided 5-step flow.' },
+        { type: 'improved', area: 'Email',         title: '60+ cannabis-tuned templates', desc: 'New template gallery: 4/20, weekend drops, loyalty tier-ups, abandoned cart, winback, review request, all compliance-aware.' },
+      ],
+    },
+    {
+      version: '2026.04.0', date: 'Apr 02, 2026', tone: 'minor',
+      title: 'Public API + developer portal',
+      items: [
+        { type: 'new',      area: 'API',           title: 'REST + Webhooks API (v1) GA', desc: 'Read campaigns, segments, customers, journey runs; trigger sends; subscribe to events. Token auth, 600 req/min default rate-limit.' },
+        { type: 'new',      area: 'Developers',    title: 'Developer portal launches', desc: 'Reference docs, code samples (Node + Python + Go), Postman collection, and a sandbox environment.' },
+      ],
+    },
+    {
+      version: '2026.02.3', date: 'Feb 27, 2026', tone: 'minor',
+      title: 'SMS + MMS GA',
+      items: [
+        { type: 'new',      area: 'SMS',           title: 'Two-way SMS conversations', desc: 'Reply-to-send, carrier-graded short codes, automatic STOP / HELP / 21+ keyword handling, and merge tags.' },
+        { type: 'new',      area: 'SMS',           title: 'MMS support', desc: 'Send images and short videos. Per-state rules around cannabis imagery automatically enforced.' },
+      ],
+    },
+    {
+      version: '2026.01.0', date: 'Jan 14, 2026', tone: 'major',
+      title: 'Sticky 2026, fully unified canvas',
+      subtitle: 'Email, SMS, push, and wallet all run on one customer graph, one segment engine, one reporting layer. The retention OS for cannabis retail.',
+      items: [
+        { type: 'new',      area: 'Platform',      title: 'Unified customer graph', desc: 'A single source of truth across all channels, POS events stream in, identity is stitched, and every send sees the full history.' },
+        { type: 'new',      area: 'Platform',      title: 'Cross-channel attribution', desc: 'See revenue per send, per channel, per journey, measured against POS, not opens or clicks.' },
+        { type: 'improved', area: 'Onboarding',    title: 'Day-one POS sync', desc: 'New operators are sending real campaigns within 4 hours of signup; the average cohort import takes under 11 minutes.' },
+      ],
+    },
+  ];
+
+  /* Render */
+  function render(filter = 'all') {
+    const tl = document.getElementById('timeline');
+    tl.innerHTML = '';
+    let count = 0;
+
+    RELEASES.forEach((r, idx) => {
+      const visibleItems = filter === 'all' ? r.items : r.items.filter(it => it.type === filter);
+      if (!visibleItems.length) return;
+      count += visibleItems.length;
+
+      const card = document.createElement('article');
+      card.className = 'reveal pl-0 md:pl-[160px] relative';
+      if (r.anchor) card.id = r.anchor;
+
+      // Date column (desktop only)
+      const dateCol = document.createElement('div');
+      dateCol.className = 'date-col absolute left-[36px] top-2 hidden md:block w-[64px] text-right';
+      dateCol.innerHTML = `${r.date.split(',')[0]}<div class='text-[#C9CDD3]'>${r.date.split(',')[1].trim()}</div>`;
+      card.appendChild(dateCol);
+
+      // Dot
+      const dot = document.createElement('span');
+      dot.className = 'dot' + (r.tone === 'minor' ? ' minor' : '');
+      card.appendChild(dot);
+
+      // Card body
+      const body = document.createElement('div');
+      body.className = 'release-card ml-9 md:ml-0';
+
+      const head = document.createElement('div');
+      head.className = 'flex items-start justify-between gap-4 mb-4 md:hidden';
+      head.innerHTML = `
+        <div class="flex flex-col gap-1">
+          <span class="kicker">${r.version}</span>
+          <span class="text-[12px] text-[#898D94] mono">${r.date}</span>
+        </div>
+        <a href="#${r.version.replace(/\./g, '-')}" class="anchor-link" title="Permalink">
+          <i data-lucide="link-2" class="w-4 h-4"></i>
+        </a>`;
+      body.appendChild(head);
+
+      const desktopHead = document.createElement('div');
+      desktopHead.className = 'hidden md:flex items-center justify-between gap-4 mb-3';
+      desktopHead.innerHTML = `
+        <span class="kicker">${r.version}</span>
+        <a href="#${r.version.replace(/\./g, '-')}" class="anchor-link" title="Permalink">
+          <i data-lucide="link-2" class="w-4 h-4"></i>
+        </a>`;
+      body.appendChild(desktopHead);
+
+      const title = document.createElement('h2');
+      title.className = (r.tone === 'major'
+        ? 'text-[26px] md:text-[30px] leading-[1.1] tracking-[-0.02em] font-medium text-[#161518]'
+        : 'text-[20px] md:text-[22px] leading-[1.2] tracking-[-0.015em] font-medium text-[#161518]');
+      title.style.textWrap = 'balance';
+      title.textContent = r.title;
+      body.appendChild(title);
+
+      if (r.subtitle) {
+        const sub = document.createElement('p');
+        sub.className = 'text-[14.5px] md:text-[15px] leading-[1.55] text-[#656971] mt-3';
+        sub.style.textWrap = 'pretty';
+        sub.innerHTML = r.subtitle;
+        body.appendChild(sub);
+      }
+
+      const itemsWrap = document.createElement('div');
+      itemsWrap.className = 'mt-5';
+      visibleItems.forEach(it => {
+        const row = document.createElement('div');
+        row.className = 'feature-row';
+        row.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="tag tag-${it.type}">
+              <i data-lucide="${it.type === 'new' ? 'sparkles' : it.type === 'improved' ? 'zap' : it.type === 'fixed' ? 'wrench' : 'archive'}" class="w-3 h-3"></i>
+              ${it.type[0].toUpperCase() + it.type.slice(1)}
+            </span>
+            <span class="text-[11.5px] text-[#898D94] mono uppercase tracking-wider">${it.area}</span>
+          </div>
+          <div class="text-[15px] font-medium text-[#161518] leading-[1.35]">${it.title}</div>
+          <p class="text-[13.5px] leading-[1.55] text-[#656971] mt-1.5" style="text-wrap:pretty">${it.desc}</p>`;
+        itemsWrap.appendChild(row);
+      });
+      body.appendChild(itemsWrap);
+
+      card.appendChild(body);
+      tl.appendChild(card);
+    });
+
+    document.getElementById('releaseCount').textContent =
+      `Showing ${count} ${count === 1 ? 'change' : 'changes'}` + (filter !== 'all' ? ` · filter: ${filter}` : '');
+
+    // re-render lucide + reveal
+    setTimeout(() => {
+      window.lucide?.createIcons();
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    }, 30);
+  }
+
+  /* Filter chips */
+  document.querySelectorAll('[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render(btn.dataset.filter);
+    });
+  });
+
+  render('all');
+  setTimeout(() => window.lucide?.createIcons(), 50);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Switching from Klaviyo, Mailchimp, or Attentive · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  html, body { font-family: 'Inter Tight', sans-serif; background: #fff; color: #161518; font-feature-settings: 'ss01','cv11'; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  ::selection { background: rgba(236,91,37,0.2); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .fade-up { animation: fadeUp .6s cubic-bezier(.22,1,.36,1) both; }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .13s; } .d3 { animation-delay: .21s; } .d4 { animation-delay: .29s; }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .suspended-banner {
+    background: repeating-linear-gradient(45deg, #FEE2E2, #FEE2E2 10px, #FEF2F2 10px, #FEF2F2 20px);
+  }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '../';</script>
+<script type="text/babel" src="../NavEmbed.jsx"></script>
+</head>
+<body data-screen-label="Solutions · Switching · Generic ESP">
+
+<div id="mnav-root"></div>
+
+<!-- Sub-nav -->
+<div class="bg-[#FAFAFB] border-b border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6 h-12 flex items-center gap-1 text-[13px]">
+    <span class="text-[#898D94] mr-2">Switching from</span>
+    <a href="switching-springbig.html" class="px-3 h-8 rounded-md text-[#656971] hover:bg-white hover:text-[#161518] flex items-center transition-colors">SpringBig</a>
+    <a href="switching-alpine-iq.html" class="px-3 h-8 rounded-md text-[#656971] hover:bg-white hover:text-[#161518] flex items-center transition-colors">Alpine IQ</a>
+    <a href="switching-generic-esp.html" class="px-3 h-8 rounded-md bg-white text-[#161518] border border-[#E6E8EB] flex items-center font-medium">Klaviyo · Mailchimp · Attentive</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(900px 400px at 70% 0%, rgba(236,91,37,0.07), transparent 60%)"></div>
+  <div class="relative max-w-[1240px] mx-auto px-6 pt-20 pb-16 grid grid-cols-[1.05fr_1fr] gap-14 items-center">
+    <div class="flex flex-col gap-6">
+      <div class="fade-up d1 inline-flex items-center self-start gap-2 px-3 py-1.5 rounded-full bg-[#FEE2E2] text-[12px] font-semibold text-[#B91C1C]">
+        <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+        Built for ecom. Not for cannabis.
+      </div>
+
+      <h1 class="fade-up d2 text-[64px] leading-[0.98] tracking-[-0.035em] font-medium text-[#161518]" style="text-wrap:balance">
+        Klaviyo, Mailchimp, Attentive, they don't know
+        <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[76px]">your store closes at 9.</span>
+      </h1>
+
+      <p class="fade-up d3 text-[19px] leading-[1.55] text-[#5F5F61] max-w-[600px]" style="text-wrap:pretty">
+        Generic ESPs were built for Shopify shops, not licensed dispensaries. They don't read your POS, can't run wallet loyalty, can't do age-gated SMS, and they'll suspend your account the first time the word &ldquo;cannabis&rdquo; shows up in a campaign.
+      </p>
+
+      <div class="fade-up d4 flex items-center gap-3">
+        <a href="../book-demo.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium transition-colors gap-1.5 shadow-[0_1px_0_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.2)]">
+          Talk to a cannabis-native CSM <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#what-breaks" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-white text-[#161518] border border-[#E6E8EB] hover:bg-[#F8F9FA] font-medium transition-colors">
+          See what breaks
+        </a>
+      </div>
+    </div>
+
+    <!-- Suspended account screenshot mock -->
+    <div class="fade-up d3 rounded-[20px] border border-[#E6E8EB] bg-white shadow-[0_30px_60px_-30px_rgba(17,24,28,0.3)] overflow-hidden">
+      <div class="h-9 bg-[#FAFAFB] border-b border-[#EDEFF2] flex items-center gap-2 px-3">
+        <div class="flex gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#FF5F57]"></span><span class="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]"></span><span class="w-2.5 h-2.5 rounded-full bg-[#28C840]"></span></div>
+        <div class="ml-3 text-[11px] text-[#656971] font-medium">app.klaviyo.com</div>
+      </div>
+      <div class="p-5">
+        <div class="suspended-banner rounded-lg p-4 border border-[#FCA5A5] mb-4">
+          <div class="flex items-start gap-2">
+            <i data-lucide="ban" class="w-5 h-5 text-[#B91C1C] mt-0.5"></i>
+            <div>
+              <div class="text-[13px] font-bold text-[#7F1D1D]">Account suspended</div>
+              <p class="text-[11.5px] text-[#7F1D1D] mt-1 leading-[1.5]">Your account has been flagged for sending content related to a Prohibited Industry. Per our Terms of Service §6.2, cannabis-related products are not supported. Please contact support to appeal.</p>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-[10px] uppercase tracking-wider font-semibold text-[#898D94] mono">Last campaign</div>
+          <div class="rounded-lg border border-[#EDEFF2] p-3 bg-[#FAFAFB] opacity-50">
+            <div class="text-[11px] text-[#161518] font-medium">🔥 Friday Flower Drop, 30% off</div>
+            <div class="text-[10px] text-[#898D94] mt-1">Status: <span class="text-[#B91C1C] font-semibold">FROZEN, under review</span></div>
+            <div class="text-[10px] text-[#898D94] mt-0.5">Recipients: 0 of 12,840</div>
+          </div>
+        </div>
+        <div class="mt-3 text-[10.5px] text-[#898D94] italic">Real screenshot from a Sticky customer who switched in September 2025.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT BREAKS -->
+<section id="what-breaks" class="py-24 bg-[#FAFAFB] border-y border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex flex-col gap-4 max-w-[760px] mb-12 reveal">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        Why generic ESPs fail dispensaries
+      </div>
+      <h2 class="text-[44px] leading-[1.04] tracking-[-0.025em] font-medium text-[#161518]" style="text-wrap:balance">
+        Six things they can't do, and you need.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-3 gap-5">
+      <div class="reveal rounded-2xl border border-[#E6E8EB] bg-white p-7 flex flex-col gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#FEE2E2] text-[#B91C1C] flex items-center justify-center"><i data-lucide="ban" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold tracking-tight text-[#161518]">No cannabis-friendly TOS</div>
+        <p class="text-[13px] text-[#5F5F61] leading-[1.55]">Mention &ldquo;flower,&rdquo; &ldquo;edibles,&rdquo; or &ldquo;THC&rdquo; and you're a chargeback waiting to happen. Most accounts get frozen within 6 months.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] bg-white p-7 flex flex-col gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#FEF3C7] text-[#92400E] flex items-center justify-center"><i data-lucide="phone-off" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold tracking-tight text-[#161518]">No age-gated SMS</div>
+        <p class="text-[13px] text-[#5F5F61] leading-[1.55]">Cannabis SMS requires special carrier registrations (10DLC + cannabis vertical). Generic ESPs don't have them. Your texts don't deliver.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] bg-white p-7 flex flex-col gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#EEF2FF] text-[#3730A3] flex items-center justify-center"><i data-lucide="database-zap" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold tracking-tight text-[#161518]">No POS integration</div>
+        <p class="text-[13px] text-[#5F5F61] leading-[1.55]">Your customer data lives in Dutchie or Treez. Klaviyo expects Shopify. Manual CSV uploads, daily, forever.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] bg-white p-7 flex flex-col gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#DCFCE7] text-[#166534] flex items-center justify-center"><i data-lucide="wallet" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold tracking-tight text-[#161518]">No wallet loyalty</div>
+        <p class="text-[13px] text-[#5F5F61] leading-[1.55]">Generic ESPs do email and maybe SMS. They can't issue Apple Wallet or Google Wallet passes. The #1 retention play in cannabis is unavailable.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] bg-white p-7 flex flex-col gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#FCE7F3] text-[#9F1239] flex items-center justify-center"><i data-lucide="receipt-text" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold tracking-tight text-[#161518]">No compliance posture</div>
+        <p class="text-[13px] text-[#5F5F61] leading-[1.55]">Per-state SMS rules, age-verification, compliance opt-ins. Sticky bakes them in. Generic ESPs make you build them.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] bg-white p-7 flex flex-col gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center"><i data-lucide="users-round" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold tracking-tight text-[#161518]">No cannabis CSM</div>
+        <p class="text-[13px] text-[#5F5F61] leading-[1.55]">Klaviyo's success team will gladly help you set up a Shopify abandoned cart. They've never seen a dispensary. Sticky's CSMs only work in cannabis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="py-24 bg-white">
+  <div class="max-w-[1100px] mx-auto px-6">
+    <div class="flex flex-col gap-4 max-w-[720px] mb-12 reveal">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        Three ESPs, three failure modes
+      </div>
+      <h2 class="text-[44px] leading-[1.04] tracking-[-0.025em] font-medium text-[#161518]" style="text-wrap:balance">
+        Why each one specifically doesn't work.
+      </h2>
+    </div>
+
+    <div class="reveal grid grid-cols-3 gap-5">
+      <div class="rounded-2xl border border-[#E6E8EB] bg-white p-7 flex flex-col gap-4">
+        <div class="text-[15px] font-semibold text-[#161518]">Klaviyo</div>
+        <div class="text-[12px] text-[#898D94] uppercase tracking-wider mono">Built for Shopify</div>
+        <ul class="flex flex-col gap-2 text-[13px] text-[#5F5F61] leading-[1.55]">
+          <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-[#DC2626] mt-0.5 flex-shrink-0"></i><span>Cannabis listed in restricted industries</span></li>
+          <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-[#DC2626] mt-0.5 flex-shrink-0"></i><span>SMS only via Twilio passthrough, no cannabis 10DLC</span></li>
+          <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-[#DC2626] mt-0.5 flex-shrink-0"></i><span>No POS connector, only Shopify-style stores</span></li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-[#E6E8EB] bg-white p-7 flex flex-col gap-4">
+        <div class="text-[15px] font-semibold text-[#161518]">Mailchimp</div>
+        <div class="text-[12px] text-[#898D94] uppercase tracking-wider mono">Built for SMBs</div>
+        <ul class="flex flex-col gap-2 text-[13px] text-[#5F5F61] leading-[1.55]">
+          <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-[#DC2626] mt-0.5 flex-shrink-0"></i><span>Explicitly bans cannabis in TOS §13</span></li>
+          <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-[#DC2626] mt-0.5 flex-shrink-0"></i><span>Account terminations average 4 months in</span></li>
+          <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-[#DC2626] mt-0.5 flex-shrink-0"></i><span>You lose your subscriber list when banned</span></li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-[#E6E8EB] bg-white p-7 flex flex-col gap-4">
+        <div class="text-[15px] font-semibold text-[#161518]">Attentive</div>
+        <div class="text-[12px] text-[#898D94] uppercase tracking-wider mono">Built for ecom SMS</div>
+        <ul class="flex flex-col gap-2 text-[13px] text-[#5F5F61] leading-[1.55]">
+          <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-[#DC2626] mt-0.5 flex-shrink-0"></i><span>SMS-only, no email or wallet loyalty</span></li>
+          <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-[#DC2626] mt-0.5 flex-shrink-0"></i><span>Cannabis vertical not approved with carriers</span></li>
+          <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-[#DC2626] mt-0.5 flex-shrink-0"></i><span>Pricing scales with sends, punishes you for growing</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="py-24 bg-[#FAFAFB] border-y border-[#EDEFF2]">
+  <div class="max-w-[920px] mx-auto px-6 text-center reveal flex flex-col gap-6 items-center">
+    <div class="text-[#EC5B25] text-[40px] leading-none">"</div>
+    <p class="text-[28px] leading-[1.32] tracking-[-0.015em] text-[#161518] font-medium" style="text-wrap:balance">
+      We had Mailchimp banned us twice in 14 months. Each time we lost the list. The third time we just moved everything to Sticky in two weeks. Haven't looked back.
+    </p>
+    <div class="flex items-center gap-3 mt-2">
+      <div class="w-10 h-10 rounded-full bg-[var(--sticky-orange)] text-white flex items-center justify-center text-[13px] font-semibold">RP</div>
+      <div class="text-left">
+        <div class="text-[14px] font-medium text-[#161518]">Rachel Petros</div>
+        <div class="text-[12px] text-[#898D94]">Marketing Director, Field &amp; Flower · 4 stores in MA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-28 bg-[#161518] text-white relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(800px 400px at 20% 0%, rgba(236,91,37,0.2), transparent 60%)"></div>
+  <div class="relative max-w-[1240px] mx-auto px-6 text-center flex flex-col items-center gap-6">
+    <h2 class="text-[60px] leading-[1.02] tracking-[-0.03em] font-medium" style="text-wrap:balance">
+      Stop renting an account.
+      <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[76px]">Own a platform.</span>
+    </h2>
+    <p class="text-[17px] text-white/70 max-w-[640px]" style="text-wrap:pretty">
+      Free migration off any generic ESP. List import, deliverability warmup, and a CSM who's only ever worked in cannabis.
+    </p>
+    <div class="flex items-center gap-3 mt-2">
+      <a href="../book-demo.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium transition-colors gap-1.5">
+        Book a demo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+      <a href="../pricing.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-white/10 text-white hover:bg-white/15 font-medium transition-colors gap-1.5 border border-white/20">
+        See pricing
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-white border-t border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6 py-8 flex items-center justify-between text-[11.5px] text-[#898D94]">
+    <span>© 2026 Sticky, Inc. · Made for cannabis operators.</span>
+    <div class="flex items-center gap-4">
+      <a href="../index.html" class="hover:text-[#161518]">Home</a>
+      <a href="../pricing.html" class="hover:text-[#161518]">Pricing</a>
+      <a href="../book-demo.html" class="hover:text-[#161518]">Book a demo</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  lucide.createIcons();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

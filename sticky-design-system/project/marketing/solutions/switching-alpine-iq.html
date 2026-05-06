@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Switching from Alpine IQ · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  html, body { font-family: 'Inter Tight', -apple-system, sans-serif; background: #fff; color: #161518; font-feature-settings: 'ss01','cv11'; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  ::selection { background: rgba(236,91,37,0.2); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .fade-up { animation: fadeUp .6s cubic-bezier(.22,1,.36,1) both; }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .13s; } .d3 { animation-delay: .21s; } .d4 { animation-delay: .29s; }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Side-by-side feature toggle */
+  .tab-btn.active { background: white; color: #161518; box-shadow: 0 1px 2px rgba(17,24,28,0.08); }
+  .tab-btn { color: #656971; }
+
+  .complexity-box {
+    background-image:
+      linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '../';</script>
+<script type="text/babel" src="../NavEmbed.jsx"></script>
+</head>
+<body data-screen-label="Solutions · Switching · Alpine IQ">
+
+<div id="mnav-root"></div>
+
+<!-- Sub-nav -->
+<div class="bg-[#FAFAFB] border-b border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6 h-12 flex items-center gap-1 text-[13px]">
+    <span class="text-[#898D94] mr-2">Switching from</span>
+    <a href="switching-springbig.html" class="px-3 h-8 rounded-md text-[#656971] hover:bg-white hover:text-[#161518] flex items-center transition-colors">SpringBig</a>
+    <a href="switching-alpine-iq.html" class="px-3 h-8 rounded-md bg-white text-[#161518] border border-[#E6E8EB] flex items-center font-medium">Alpine IQ</a>
+    <a href="switching-generic-esp.html" class="px-3 h-8 rounded-md text-[#656971] hover:bg-white hover:text-[#161518] flex items-center transition-colors">Klaviyo · Mailchimp · Attentive</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(900px 400px at 80% 0%, rgba(236,91,37,0.08), transparent 60%)"></div>
+  <div class="relative max-w-[1240px] mx-auto px-6 pt-20 pb-16 grid grid-cols-[1.1fr_1fr] gap-14 items-center">
+    <div class="flex flex-col gap-6">
+      <div class="fade-up d1 flex items-center gap-3 self-start">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F4F4F6] text-[12px] font-semibold text-[#475569]">
+          <span class="w-4 h-4 rounded-sm bg-gradient-to-br from-[#3B82F6] to-[#1D4ED8] flex items-center justify-center text-white text-[8px] font-bold">A</span>
+          Alpine IQ
+        </div>
+        <i data-lucide="arrow-right" class="w-4 h-4 text-[#898D94]"></i>
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E6E8EB] text-[12px] font-semibold text-[#161518] shadow-[0_1px_2px_rgba(17,24,28,0.04)]">
+          <img src="../../assets/sticky-mark.png" class="h-3.5 w-auto" alt="" />
+          <span style="font-family:'Margot',cursive;font-style:italic" class="text-[16px] text-[var(--sticky-orange)] leading-none">sticky</span>
+        </div>
+      </div>
+
+      <h1 class="fade-up d2 text-[68px] leading-[0.98] tracking-[-0.035em] font-medium text-[#161518]" style="text-wrap:balance">
+        All of Alpine IQ's power.
+        <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[84px]">None of the ticket queue.</span>
+      </h1>
+
+      <p class="fade-up d3 text-[19px] leading-[1.55] text-[#5F5F61] max-w-[560px]" style="text-wrap:pretty">
+        AIQ gives you a great platform and a full-time admin job. Sticky matches the feature set, runs on a UI you can actually use, and undercuts the contract by up to 60%.
+      </p>
+
+      <div class="fade-up d4 flex items-center gap-3">
+        <a href="../book-demo.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium transition-colors gap-1.5 shadow-[0_1px_0_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.2)]">
+          Send us your AIQ bill <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#feature-parity" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-white text-[#161518] border border-[#E6E8EB] hover:bg-[#F8F9FA] font-medium transition-colors">
+          See feature parity
+        </a>
+      </div>
+
+      <div class="fade-up d4 flex items-center gap-6 text-[12px] text-[#656971] pt-1 flex-wrap">
+        <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> 1:1 contract match</div>
+        <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> Dedicated CSM from day 1</div>
+        <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> Zero feature regression</div>
+      </div>
+    </div>
+
+    <!-- Complexity comparison -->
+    <div class="fade-up d3 rounded-[20px] border border-[#E6E8EB] bg-[#FAFAFB] p-6 shadow-[0_30px_60px_-30px_rgba(17,24,28,0.3)]">
+      <div class="text-[11px] uppercase tracking-[0.12em] font-semibold text-[#898D94] mono mb-4">To send a birthday text</div>
+
+      <!-- AIQ side: tangled steps -->
+      <div class="rounded-xl bg-white border border-[#E6E8EB] p-4 mb-3">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="w-4 h-4 rounded-sm bg-gradient-to-br from-[#3B82F6] to-[#1D4ED8]"></span>
+          <span class="text-[12px] font-semibold text-[#475569]">Alpine IQ</span>
+          <span class="ml-auto text-[10px] text-[#DC2626] font-semibold uppercase tracking-wider">11 steps</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-2 text-[10.5px] text-[#656971]">
+            <span class="w-4 h-4 rounded bg-[#F4F4F6] text-[#898D94] flex items-center justify-center text-[9px] font-semibold">1</span>
+            <span class="truncate">Create audience in Audiences</span>
+          </div>
+          <div class="flex items-center gap-2 text-[10.5px] text-[#656971]">
+            <span class="w-4 h-4 rounded bg-[#F4F4F6] text-[#898D94] flex items-center justify-center text-[9px] font-semibold">2</span>
+            <span class="truncate">Build segment with 4 rules</span>
+          </div>
+          <div class="flex items-center gap-2 text-[10.5px] text-[#656971]">
+            <span class="w-4 h-4 rounded bg-[#F4F4F6] text-[#898D94] flex items-center justify-center text-[9px] font-semibold">3</span>
+            <span class="truncate">Link to Experience</span>
+          </div>
+          <div class="flex items-center gap-2 text-[10.5px] text-[#656971]">
+            <span class="w-4 h-4 rounded bg-[#F4F4F6] text-[#898D94] flex items-center justify-center text-[9px] font-semibold">4</span>
+            <span class="truncate">Configure SMS sender</span>
+          </div>
+          <div class="flex items-center gap-2 text-[10.5px] text-[#656971]">
+            <span class="w-4 h-4 rounded bg-[#F4F4F6] text-[#898D94] flex items-center justify-center text-[9px] font-semibold">…</span>
+            <span class="truncate text-[#898D94] italic">7 more steps</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center my-2">
+        <div class="flex items-center gap-1.5 text-[11px] text-[var(--sticky-orange)] font-semibold">
+          <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i> switch
+        </div>
+      </div>
+
+      <!-- Sticky side: 3 steps -->
+      <div class="rounded-xl bg-[#FFF8F4] border-2 border-[var(--sticky-orange)] p-4">
+        <div class="flex items-center gap-2 mb-3">
+          <img src="../../assets/sticky-mark.png" class="h-3.5 w-auto" alt="" />
+          <span class="text-[12px] font-semibold text-[#161518]">Sticky</span>
+          <span class="ml-auto text-[10px] text-[#0E8157] font-semibold uppercase tracking-wider">3 steps</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center gap-2 text-[11px] text-[#27272B]">
+            <span class="w-4 h-4 rounded bg-[var(--sticky-orange)] text-white flex items-center justify-center text-[9px] font-semibold">1</span>
+            <span class="truncate font-medium">Enable "Birthday" journey template</span>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] text-[#27272B]">
+            <span class="w-4 h-4 rounded bg-[var(--sticky-orange)] text-white flex items-center justify-center text-[9px] font-semibold">2</span>
+            <span class="truncate font-medium">Edit the copy</span>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] text-[#27272B]">
+            <span class="w-4 h-4 rounded bg-[var(--sticky-orange)] text-white flex items-center justify-center text-[9px] font-semibold">3</span>
+            <span class="truncate font-medium">Publish</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 rounded-lg bg-[#0E8157] text-white px-4 py-2.5 flex items-center justify-between">
+        <span class="text-[11px] font-semibold uppercase tracking-wider">Time to ship</span>
+        <span class="text-[13px] font-bold">2 hrs → 4 min</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIG NUMBERS -->
+<section class="py-16 border-y border-[#EDEFF2] bg-[#FAFAFB]">
+  <div class="max-w-[1240px] mx-auto px-6 grid grid-cols-4 gap-8">
+    <div class="reveal">
+      <div class="text-[44px] font-semibold tabular-nums tracking-tight leading-none text-[var(--sticky-orange)]">up to 60%</div>
+      <div class="text-[13px] text-[#5F5F61] mt-2">Average contract reduction vs. AIQ</div>
+    </div>
+    <div class="reveal">
+      <div class="text-[44px] font-semibold tabular-nums tracking-tight leading-none text-[#161518]">1:1</div>
+      <div class="text-[13px] text-[#5F5F61] mt-2">Every AIQ feature, with parity or better</div>
+    </div>
+    <div class="reveal">
+      <div class="text-[44px] font-semibold tabular-nums tracking-tight leading-none text-[#161518]">8<span class="text-[#898D94]">min</span></div>
+      <div class="text-[13px] text-[#5F5F61] mt-2">Support avg. first response (AIQ: 24 hr+)</div>
+    </div>
+    <div class="reveal">
+      <div class="text-[44px] font-semibold tabular-nums tracking-tight leading-none text-[#161518]">19</div>
+      <div class="text-[13px] text-[#5F5F61] mt-2">Operators moved off AIQ in 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE PARITY -->
+<section id="feature-parity" class="py-24 bg-white">
+  <div class="max-w-[1100px] mx-auto px-6">
+    <div class="flex flex-col gap-4 max-w-[720px] mb-12 reveal">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        Feature parity
+      </div>
+      <h2 class="text-[44px] leading-[1.04] tracking-[-0.025em] font-medium text-[#161518]" style="text-wrap:balance">
+        Every Alpine IQ feature, reimagined cleaner.
+      </h2>
+    </div>
+
+    <div class="reveal rounded-2xl border border-[#E6E8EB] bg-white overflow-hidden">
+      <div class="grid grid-cols-[1.2fr_1fr_1.3fr] border-b border-[#EDEFF2]">
+        <div class="p-4 text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94]">Capability</div>
+        <div class="p-4 text-center border-l border-[#EDEFF2]">
+          <div class="flex items-center justify-center gap-1.5">
+            <span class="w-4 h-4 rounded-sm bg-gradient-to-br from-[#3B82F6] to-[#1D4ED8] flex items-center justify-center text-white text-[8px] font-bold">A</span>
+            <span class="text-[13px] font-semibold text-[#475569]">Alpine IQ</span>
+          </div>
+        </div>
+        <div class="p-4 text-center border-l border-[#EDEFF2] bg-[#FFF8F4]">
+          <div class="flex items-center justify-center gap-1">
+            <img src="../../assets/sticky-mark.png" class="h-3.5 w-auto" alt="" />
+            <span style="font-family:'Margot',cursive;font-style:italic" class="text-[14px] text-[var(--sticky-orange)]">sticky</span>
+          </div>
+        </div>
+      </div>
+      <div class="text-[13px]">
+        <div class="grid grid-cols-[1.2fr_1fr_1.3fr] border-b border-[#EDEFF2]">
+          <div class="p-4 text-[#161518] font-medium">Customer Data Platform</div>
+          <div class="p-4 text-center border-l border-[#EDEFF2] text-[#656971]">✓ Yes</div>
+          <div class="p-4 text-center border-l border-[#EDEFF2] bg-[#FAFAFB] text-[#0E8157] font-semibold">Unified customer graph + real-time POS</div>
+        </div>
+        <div class="grid grid-cols-[1.2fr_1fr_1.3fr] border-b border-[#EDEFF2]">
+          <div class="p-4 text-[#161518] font-medium">Loyalty engine</div>
+          <div class="p-4 text-center border-l border-[#EDEFF2] text-[#656971]">✓ Yes</div>
+          <div class="p-4 text-center border-l border-[#EDEFF2] bg-[#FAFAFB] text-[#0E8157] font-semibold">Native Apple/Google Wallet passes</div>
+        </div>
+        <div class="grid grid-cols-[1.2fr_1fr_1.3fr] border-b border-[#EDEFF2]">
+          <div class="p-4 text-[#161518] font-medium">Audience builder</div>
+          <div class="p-4 text-center border-l border-[#EDEFF2] text-[#656971]">"Audiences" module</div>
+          <div class="p-4 text-center border-l border-[#EDEFF2] bg-[#FAFAFB] text-[#0E8157] font-semibold">18 smart segments + AI suggestions</div>
+        </div>
+        <div class="grid grid-cols-[1.2fr_1fr_1.3fr] border-b border-[#EDEFF2]">
+          <div class="p-4 text-[#161518] font-medium">Multi-step automations</div>
+          <div class="p-4 text-center border-l border-[#EDEFF2] text-[#656971]">"Experiences"</div>
+          <div class="p-4 text-center border-l border-[#EDEFF2] bg-[#FAFAFB] text-[#0E8157] font-semibold">Visual Journey Builder</div>
+        </div>
+        <div class="grid grid-cols-[1.2fr_1fr_1.3fr] border-b border-[#EDEFF2]">
+          <div class="p-4 text-[#161518] font-medium">Review management</div>
+          <div class="p-4 text-center border-l border-[#EDEFF2] text-[#656971]">✓ Yes</div>
+          <div class="p-4 text-center border-l border-[#EDEFF2] bg-[#FAFAFB] text-[#0E8157] font-semibold">Google, Leafly, Weedmaps</div>
+        </div>
+        <div class="grid grid-cols-[1.2fr_1fr_1.3fr] border-b border-[#EDEFF2]">
+          <div class="p-4 text-[#161518] font-medium">Time to ship a campaign</div>
+          <div class="p-4 text-center border-l border-[#EDEFF2] text-[#DC2626] font-semibold tabular-nums">~ 2 hrs</div>
+          <div class="p-4 text-center border-l border-[#EDEFF2] bg-[#FAFAFB] text-[#0E8157] font-semibold tabular-nums">~ 4 min</div>
+        </div>
+        <div class="grid grid-cols-[1.2fr_1fr_1.3fr] border-b border-[#EDEFF2]">
+          <div class="p-4 text-[#161518] font-medium">Onboarding time</div>
+          <div class="p-4 text-center border-l border-[#EDEFF2] text-[#DC2626] font-semibold tabular-nums">45–90 days</div>
+          <div class="p-4 text-center border-l border-[#EDEFF2] bg-[#FAFAFB] text-[#0E8157] font-semibold tabular-nums">14 days</div>
+        </div>
+        <div class="grid grid-cols-[1.2fr_1fr_1.3fr]">
+          <div class="p-4 text-[#161518] font-medium">Annual contract starts at</div>
+          <div class="p-4 text-center border-l border-[#EDEFF2] text-[#DC2626] font-semibold tabular-nums">$1,200/mo</div>
+          <div class="p-4 text-center border-l border-[#EDEFF2] bg-[#FAFAFB] text-[#0E8157] font-semibold tabular-nums">$599/mo · monthly</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY OPERATORS LEAVE AIQ -->
+<section class="py-24 bg-[#FAFAFB] border-y border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex flex-col gap-4 max-w-[720px] mb-12 reveal">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        What operators tell us
+      </div>
+      <h2 class="text-[44px] leading-[1.04] tracking-[-0.025em] font-medium text-[#161518]" style="text-wrap:balance">
+        The three reasons operators leave Alpine IQ.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-3 gap-5">
+      <div class="reveal rounded-2xl border border-[#E6E8EB] bg-white p-7 flex flex-col gap-4">
+        <div class="w-11 h-11 rounded-xl bg-[#FEE2E2] text-[#B91C1C] flex items-center justify-center"><i data-lucide="puzzle" class="w-5 h-5"></i></div>
+        <div class="text-[19px] font-semibold tracking-tight text-[#161518] leading-[1.2]">&ldquo;I need a full-time person just to run it.&rdquo;</div>
+        <p class="text-[13.5px] text-[#5F5F61] leading-[1.55]">The UI is deep but the learning curve is brutal. Marketing managers need months of AIQ-specific training. On Sticky, your team ships day 3.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] bg-white p-7 flex flex-col gap-4">
+        <div class="w-11 h-11 rounded-xl bg-[#FEF3C7] text-[#92400E] flex items-center justify-center"><i data-lucide="dollar-sign" class="w-5 h-5"></i></div>
+        <div class="text-[19px] font-semibold tracking-tight text-[#161518] leading-[1.2]">&ldquo;The bill just keeps growing.&rdquo;</div>
+        <p class="text-[13.5px] text-[#5F5F61] leading-[1.55]">AIQ's &ldquo;modules&rdquo; are priced à la carte, audiences, loyalty, experiences, review management. Add it up and most operators hit $2,500+ per month.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] bg-white p-7 flex flex-col gap-4">
+        <div class="w-11 h-11 rounded-xl bg-[#EEF2FF] text-[#3730A3] flex items-center justify-center"><i data-lucide="life-buoy" class="w-5 h-5"></i></div>
+        <div class="text-[19px] font-semibold tracking-tight text-[#161518] leading-[1.2]">&ldquo;I wait days for a support answer.&rdquo;</div>
+        <p class="text-[13.5px] text-[#5F5F61] leading-[1.55]">Ticket queues and 24-hour SLAs. Sticky's CSMs live in your Slack from day 1. 8-minute average first response, not a promise, a median.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MIGRATION DETAIL -->
+<section class="py-24 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6 grid grid-cols-[1fr_1.2fr] gap-14 items-start">
+    <div class="reveal sticky top-24">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        The AIQ-specific playbook
+      </div>
+      <h2 class="text-[42px] leading-[1.04] tracking-[-0.025em] font-medium text-[#161518] mt-4" style="text-wrap:balance">
+        We know where the bodies are buried.
+      </h2>
+      <p class="text-[16px] leading-[1.55] text-[#656971] mt-4" style="text-wrap:pretty">
+        AIQ migrations have their own gotchas. Our migration team has moved 19 operators off, we know what breaks, what to preserve, and what to throw out.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <div class="reveal rounded-2xl border border-[#E6E8EB] p-6 bg-white">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center flex-shrink-0"><i data-lucide="database" class="w-4.5 h-4.5"></i></div>
+          <div>
+            <div class="text-[15px] font-semibold text-[#161518]">CDP export &amp; dedup</div>
+            <p class="text-[13px] text-[#5F5F61] leading-[1.55] mt-1">We pull every member record from AIQ's CDP, including the hidden &ldquo;unified profile&rdquo; merges, and reconcile them against our customer graph.</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] p-6 bg-white">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center flex-shrink-0"><i data-lucide="coins" class="w-4.5 h-4.5"></i></div>
+          <div>
+            <div class="text-[15px] font-semibold text-[#161518]">Loyalty ledger rebuild</div>
+            <p class="text-[13px] text-[#5F5F61] leading-[1.55] mt-1">AIQ's loyalty runs off two ledgers (primary + extended). We unify them, preserve tier status, and map redemption rules to Sticky's loyalty engine.</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] p-6 bg-white">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center flex-shrink-0"><i data-lucide="workflow" class="w-4.5 h-4.5"></i></div>
+          <div>
+            <div class="text-[15px] font-semibold text-[#161518]">&ldquo;Experiences&rdquo; → Journeys</div>
+            <p class="text-[13px] text-[#5F5F61] leading-[1.55] mt-1">Every AIQ Experience becomes a Sticky Journey. We keep triggers, timing, and suppression lists intact. No in-flight customers dropped.</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] p-6 bg-white">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center flex-shrink-0"><i data-lucide="shield-check" class="w-4.5 h-4.5"></i></div>
+          <div>
+            <div class="text-[15px] font-semibold text-[#161518]">Opt-in audit</div>
+            <p class="text-[13px] text-[#5F5F61] leading-[1.55] mt-1">We verify every member's consent trail and preserve the original opt-in source. Your compliance posture at or above AIQ on day one.</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] p-6 bg-white">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center flex-shrink-0"><i data-lucide="star" class="w-4.5 h-4.5"></i></div>
+          <div>
+            <div class="text-[15px] font-semibold text-[#161518]">Review-management handoff</div>
+            <p class="text-[13px] text-[#5F5F61] leading-[1.55] mt-1">Sticky ingests your review-request rules, Google Business profiles, and Leafly/Weedmaps hooks. Zero lapse in review volume.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-28 bg-[#161518] text-white relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(800px 400px at 20% 0%, rgba(236,91,37,0.2), transparent 60%)"></div>
+  <div class="relative max-w-[1240px] mx-auto px-6 text-center flex flex-col items-center gap-6">
+    <h2 class="text-[60px] leading-[1.02] tracking-[-0.03em] font-medium" style="text-wrap:balance">
+      Send us your AIQ contract.
+      <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[76px]">We'll match it. Cleaner.</span>
+    </h2>
+    <p class="text-[17px] text-white/70 max-w-[640px]" style="text-wrap:pretty">
+      Your CSM will take a look, map every module to Sticky, and come back with a contract that's at least 40% lighter. If we can't, we'll tell you.
+    </p>
+    <div class="flex items-center gap-3 mt-2">
+      <a href="../book-demo.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium transition-colors gap-1.5">
+        Get a switch quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+      <a href="../pricing.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-white/10 text-white hover:bg-white/15 font-medium transition-colors gap-1.5 border border-white/20">
+        See plans
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-white border-t border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6 py-8 flex items-center justify-between text-[11.5px] text-[#898D94]">
+    <span>© 2026 Sticky, Inc. · Made for cannabis operators.</span>
+    <div class="flex items-center gap-4">
+      <a href="../index.html" class="hover:text-[#161518]">Home</a>
+      <a href="../pricing.html" class="hover:text-[#161518]">Pricing</a>
+      <a href="../book-demo.html" class="hover:text-[#161518]">Book a demo</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  lucide.createIcons();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>2026 Dispensary Benchmarks Report · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '';</script>
+<script type="text/babel" src="NavEmbed.jsx"></script>
+<style>
+  html, body { font-family: 'Inter Tight', -apple-system, sans-serif; background: #FAFAFB; color: #161518; font-feature-settings: 'ss01','cv11'; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  ::selection { background: rgba(236,91,37,0.2); }
+  :root { --o: #EC5B25; --od: #B84510; }
+
+  /* Report "cover" */
+  .cover-bg {
+    background: linear-gradient(160deg, #0B0C0E 0%, #1A1D24 100%);
+    background-image:
+      radial-gradient(600px 400px at 80% 20%, rgba(236,91,37,0.28), transparent 60%),
+      radial-gradient(400px 300px at 10% 90%, rgba(91,91,214,0.15), transparent 60%),
+      linear-gradient(160deg, #0B0C0E 0%, #1A1D24 100%);
+  }
+  .cover-grid {
+    background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Sparkline paths */
+  .draw-path { stroke-dasharray: 300; stroke-dashoffset: 300; animation: draw .9s cubic-bezier(.22,1,.36,1) .3s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  /* Stat lock */
+  .stat-blurred .stat-val { filter: blur(6px); user-select: none; }
+  .stat-blurred .stat-bar { filter: blur(4px); }
+
+  /* Field */
+  .field input, .field select {
+    width: 100%; padding: 11px 14px; font-size: 14px;
+    border: 1px solid #E6E8EB; border-radius: 9px; background: #fff;
+    transition: border-color .15s, box-shadow .15s; font-family: inherit;
+  }
+  .field input:focus, .field select:focus {
+    outline: none; border-color: var(--o);
+    box-shadow: 0 0 0 3px rgba(236,91,37,0.14);
+  }
+  .field label { display: block; font-size: 12.5px; font-weight: 500; color: #27272B; margin-bottom: 5px; }
+
+  /* TOC chapters */
+  .chapter { transition: background .15s, border-color .15s; }
+  .chapter:hover { background: #fff; border-color: #161518; }
+
+  /* Stat cards */
+  .stat-card { transition: transform .2s, box-shadow .2s; }
+  .stat-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -16px rgba(17,24,28,0.18); }
+
+  /* Blurred overlay */
+  .gate-overlay {
+    position: absolute; inset: 0; z-index: 10;
+    background: linear-gradient(180deg, transparent 0%, rgba(250,250,251,0.5) 25%, rgba(250,250,251,0.97) 55%, #FAFAFB 100%);
+    display: flex; align-items: flex-end; padding-bottom: 40px; justify-content: center;
+  }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s, transform .55s; }
+  .reveal.in { opacity: 1; transform: none; }
+</style>
+</head>
+<body data-screen-label="Benchmarks Report">
+
+<div id="mnav-root"></div>
+
+<!-- ─── HERO ─── -->
+<section class="cover-bg cover-grid text-white border-b border-black/30">
+  <div class="max-w-[1240px] mx-auto px-6 pt-16 pb-20 grid md:grid-cols-[1fr_360px] gap-10 items-center">
+    <div>
+      <div class="flex items-center gap-3 mb-7 flex-wrap">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--o)]/15 border border-[var(--o)]/40 text-[var(--o)] text-[11px] mono uppercase tracking-[0.14em] font-semibold">
+          <i data-lucide="bar-chart-3" class="w-3 h-3"></i> Research
+        </span>
+        <span class="text-[12px] text-white/50 mono">April 2026 · 87 pages</span>
+      </div>
+      <h1 class="text-[48px] md:text-[64px] leading-[1.0] tracking-[-0.03em] font-medium mb-5" style="text-wrap:balance">
+        2026 Dispensary<br/>Marketing Benchmarks
+      </h1>
+      <p class="text-[19px] text-white/70 leading-[1.55] max-w-[580px] mb-8" style="text-wrap:pretty">
+        We analyzed 1,400 dispensaries, 14M campaigns, and $210M in attributable revenue.
+        This is what the best operators are doing differently.
+      </p>
+      <div class="flex flex-wrap items-center gap-6 text-[13px] text-white/55">
+        <div class="flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-[var(--o)]"></i> 1,400 dispensaries</div>
+        <div class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-[var(--o)]"></i> 14M+ campaigns analyzed</div>
+        <div class="flex items-center gap-2"><i data-lucide="calendar" class="w-4 h-4 text-[var(--o)]"></i> Q3 2025, Q1 2026</div>
+      </div>
+    </div>
+
+    <!-- Report "cover" mockup -->
+    <div class="relative hidden md:block">
+      <div class="cover-bg rounded-2xl border border-white/10 p-7 shadow-[0_40px_60px_-20px_rgba(0,0,0,0.7)] relative overflow-hidden" style="min-height:380px;">
+        <div class="absolute inset-0 cover-grid opacity-70"></div>
+        <div class="relative">
+          <div class="text-[10px] mono uppercase tracking-[0.2em] text-white/40 mb-3">Sticky Research · 2026</div>
+          <div class="text-[24px] font-medium leading-[1.15] mb-1">Dispensary<br/>Benchmarks</div>
+          <div class="text-[12px] text-[var(--o)] mb-6">Volume III</div>
+
+          <!-- Mini sparkline preview -->
+          <svg viewBox="0 0 280 100" class="w-full mb-5">
+            <line x1="0" y1="85" x2="280" y2="85" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <polyline points="0,80 40,68 80,70 120,45 160,50 200,28 240,32 280,18"
+              fill="none" stroke="rgba(236,91,37,0.6)" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <polyline class="draw-path" points="0,80 40,68 80,70 120,45 160,50 200,28 240,32 280,18"
+              fill="none" stroke="#EC5B25" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="280" cy="18" r="3.5" fill="#EC5B25"/>
+          </svg>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white/5 rounded-lg p-3">
+              <div class="text-[11px] text-white/40 mono uppercase tracking-wide mb-1">Median open rate</div>
+              <div class="text-[22px] font-semibold text-[var(--o)]">38.4%</div>
+            </div>
+            <div class="bg-white/5 rounded-lg p-3">
+              <div class="text-[11px] text-white/40 mono uppercase tracking-wide mb-1">Top quartile ROAS</div>
+              <div class="text-[22px] font-semibold text-[var(--o)]">4.8×</div>
+            </div>
+          </div>
+        </div>
+        <div class="absolute bottom-4 right-4 flex items-center gap-1.5 text-[11px] text-white/30 mono">
+          <i data-lucide="lock" class="w-3 h-3"></i> Full data gated
+        </div>
+      </div>
+      <!-- Shadow pages -->
+      <div class="absolute -right-2 -bottom-2 w-full h-full rounded-2xl bg-white/5 border border-white/8 -z-10" style="transform: rotate(2deg)"></div>
+      <div class="absolute -right-4 -bottom-4 w-full h-full rounded-2xl bg-white/3 border border-white/5 -z-20" style="transform: rotate(4deg)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SOCIAL PROOF STRIP ─── -->
+<section class="bg-white border-b border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6 py-5 flex flex-wrap items-center gap-6 text-[13px] text-[#656971]">
+    <div class="flex items-center gap-2 font-medium text-[#161518]"><i data-lucide="download" class="w-4 h-4 text-[var(--o)]"></i> 4,200+ downloads so far</div>
+    <span class="text-[#E6E8EB]">·</span>
+    <div>Used by dispensary teams at <strong class="text-[#161518]">Canopy Crossroads</strong>, <strong class="text-[#161518]">Terpwell</strong>, <strong class="text-[#161518]">High Tide NJ</strong>, and 300+ more</div>
+    <span class="text-[#E6E8EB]">·</span>
+    <div class="flex items-center gap-1.5"><i data-lucide="star" class="w-3.5 h-3.5 text-[#F0BE5A] fill-[#F0BE5A]"></i><i data-lucide="star" class="w-3.5 h-3.5 text-[#F0BE5A] fill-[#F0BE5A]"></i><i data-lucide="star" class="w-3.5 h-3.5 text-[#F0BE5A] fill-[#F0BE5A]"></i><i data-lucide="star" class="w-3.5 h-3.5 text-[#F0BE5A] fill-[#F0BE5A]"></i><i data-lucide="star" class="w-3.5 h-3.5 text-[#F0BE5A] fill-[#F0BE5A]"></i> <span>"Best free resource in cannabis marketing"</span></div>
+  </div>
+</section>
+
+<!-- ─── WHAT'S INSIDE + GATED STATS ─── -->
+<section class="py-16 border-b border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6 grid md:grid-cols-[1fr_380px] gap-10 items-start">
+
+    <!-- LEFT: chapters & teaser stats -->
+    <div>
+      <div class="text-[12px] mono uppercase tracking-[0.14em] font-semibold text-[var(--o)] mb-4">What's inside</div>
+      <h2 class="text-[36px] md:text-[44px] tracking-[-0.025em] font-medium leading-[1.05] mb-8" style="text-wrap:balance">
+        87 pages. 14 chapters. Every number your competitors don't want you to know.
+      </h2>
+
+      <!-- Chapter list -->
+      <div class="space-y-2 mb-10">
+        <div class="chapter rounded-xl border border-[#E6E8EB] bg-white p-4 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-lg bg-[#161518] text-white mono text-[12px] font-semibold flex items-center justify-center shrink-0">01</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-[14px] font-medium">Email benchmarks: open rate, CTR, revenue per send</div>
+            <div class="text-[12px] text-[#898D94]">Broken out by state, store size, and POS system</div>
+          </div>
+          <i data-lucide="lock" class="w-4 h-4 text-[#C9CDD3] shrink-0"></i>
+        </div>
+        <div class="chapter rounded-xl border border-[#E6E8EB] bg-white p-4 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-lg bg-[#161518] text-white mono text-[12px] font-semibold flex items-center justify-center shrink-0">02</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-[14px] font-medium">SMS: CTR, unsubscribe rates, and quiet-hour violations</div>
+            <div class="text-[12px] text-[#898D94]">The compliance breakdown most vendors hide</div>
+          </div>
+          <i data-lucide="lock" class="w-4 h-4 text-[#C9CDD3] shrink-0"></i>
+        </div>
+        <div class="chapter rounded-xl border border-[#E6E8EB] bg-white p-4 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-lg bg-[#161518] text-white mono text-[12px] font-semibold flex items-center justify-center shrink-0">03</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-[14px] font-medium">Wallet pass adoption curves &amp; LTV lift</div>
+            <div class="text-[12px] text-[#898D94]">Day 1 → 90 install rates by acquisition method</div>
+          </div>
+          <i data-lucide="lock" class="w-4 h-4 text-[#C9CDD3] shrink-0"></i>
+        </div>
+        <div class="chapter rounded-xl border border-[#E6E8EB] bg-white p-4 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-lg bg-[#161518] text-white mono text-[12px] font-semibold flex items-center justify-center shrink-0">04</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-[14px] font-medium">Loyalty tier design: what thresholds actually change behavior</div>
+            <div class="text-[12px] text-[#898D94]">Distribution of spend from 200 store loyalty programs</div>
+          </div>
+          <i data-lucide="lock" class="w-4 h-4 text-[#C9CDD3] shrink-0"></i>
+        </div>
+        <div class="chapter rounded-xl border border-[#E6E8EB] bg-white p-4 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-lg bg-[var(--o)]/10 text-[var(--o)] mono text-[12px] font-semibold flex items-center justify-center shrink-0">05</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-[14px] font-medium text-[var(--od)]">Repurchase windows by product category, free preview</div>
+            <div class="text-[12px] text-[#898D94]">How long before a flower buyer comes back vs edibles</div>
+          </div>
+          <i data-lucide="unlock" class="w-4 h-4 text-[#0E8157] shrink-0"></i>
+        </div>
+        <div class="chapter rounded-xl border border-[#E6E8EB] bg-white p-4 flex items-center gap-3 opacity-60">
+          <span class="w-8 h-8 rounded-lg bg-[#F4F5F7] text-[#898D94] mono text-[12px] font-semibold flex items-center justify-center shrink-0">…</span>
+          <div class="text-[13px] text-[#898D94]">9 more chapters including State-by-state compliance scorecard, Journey ROI by flow type, and MSO vs single-store performance gaps</div>
+          <i data-lucide="lock" class="w-4 h-4 text-[#C9CDD3] shrink-0"></i>
+        </div>
+      </div>
+
+      <!-- Preview stat: unlocked -->
+      <div class="bg-white rounded-2xl border border-[#0E8157]/30 p-6">
+        <div class="flex items-center gap-2 mb-4">
+          <i data-lucide="unlock" class="w-4 h-4 text-[#0E8157]"></i>
+          <span class="text-[11px] mono uppercase tracking-[0.14em] font-semibold text-[#0E8157]">Free preview · Chapter 05</span>
+        </div>
+        <div class="text-[15px] font-medium mb-4">Repurchase windows by product category</div>
+        <div class="space-y-3">
+          <div>
+            <div class="flex justify-between text-[12.5px] mb-1.5"><span class="text-[#27272B]">Flower</span><span class="mono font-semibold text-[#161518]">11.4 days</span></div>
+            <div class="h-2 rounded-full bg-[#E6E8EB] overflow-hidden"><div class="h-full bg-[var(--o)] rounded-full" style="width:55%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[12.5px] mb-1.5"><span class="text-[#27272B]">Pre-rolls</span><span class="mono font-semibold text-[#161518]">9.8 days</span></div>
+            <div class="h-2 rounded-full bg-[#E6E8EB] overflow-hidden"><div class="h-full bg-[var(--o)] rounded-full" style="width:64%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[12.5px] mb-1.5"><span class="text-[#27272B]">Edibles</span><span class="mono font-semibold text-[#161518]">22.1 days</span></div>
+            <div class="h-2 rounded-full bg-[#E6E8EB] overflow-hidden"><div class="h-full bg-[var(--o)] rounded-full" style="width:32%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[12.5px] mb-1.5"><span class="text-[#27272B]">Concentrates</span><span class="mono font-semibold text-[#161518]">14.6 days</span></div>
+            <div class="h-2 rounded-full bg-[#E6E8EB] overflow-hidden"><div class="h-full bg-[var(--o)] rounded-full" style="width:47%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[12.5px] mb-1.5 relative"><span class="text-[#27272B]">Tinctures / topicals</span><span class="mono font-semibold text-[#161518] blur-sm select-none">██.█ days</span></div>
+            <div class="h-2 rounded-full bg-[#E6E8EB] overflow-hidden"><div class="h-full bg-[#C9CDD3] rounded-full blur-sm" style="width:24%"></div></div>
+          </div>
+        </div>
+        <div class="mt-4 text-[12px] text-[#898D94]">Last row unlocks with the full report. <a href="#form" class="text-[var(--o)] hover:underline font-medium">Get it free →</a></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: gated stat teasers + form anchor -->
+    <div>
+      <div class="text-[12px] mono uppercase tracking-[0.14em] font-semibold text-[var(--o)] mb-4">Numbers from the report</div>
+
+      <div class="space-y-3 mb-6 relative">
+        <div class="stat-card bg-white rounded-xl border border-[#E6E8EB] p-5">
+          <div class="text-[11px] mono uppercase tracking-wide text-[#898D94] mb-1">Median email open rate</div>
+          <div class="text-[36px] font-semibold leading-none text-[#161518] mb-0.5">38.4%</div>
+          <div class="text-[12px] text-[#898D94]">vs 18.1% non-cannabis ESP average</div>
+        </div>
+        <div class="stat-card bg-white rounded-xl border border-[#E6E8EB] p-5">
+          <div class="text-[11px] mono uppercase tracking-wide text-[#898D94] mb-1">Top-quartile ROAS</div>
+          <div class="text-[36px] font-semibold leading-none text-[#161518] mb-0.5">4.8×</div>
+          <div class="text-[12px] text-[#898D94]">Operators running 3+ active journeys</div>
+        </div>
+        <div class="stat-card bg-white rounded-xl border border-[#E6E8EB] p-5">
+          <div class="text-[11px] mono uppercase tracking-wide text-[#898D94] mb-1">SMS CTR · cannabis-specific shortcode</div>
+          <div class="text-[36px] font-semibold leading-none text-[#161518] mb-0.5">19.6%</div>
+          <div class="text-[12px] text-[#898D94]">vs 5.2% generic Twilio number</div>
+        </div>
+
+        <!-- Blurred stats -->
+        <div class="stat-card bg-white rounded-xl border border-[#E6E8EB] p-5 relative overflow-hidden">
+          <div class="text-[11px] mono uppercase tracking-wide text-[#898D94] mb-1">Avg LTV lift · wallet pass installed</div>
+          <div class="text-[36px] font-semibold leading-none blur-md select-none mb-0.5">█.█×</div>
+          <div class="text-[12px] text-[#898D94] blur-sm select-none">████████████████████</div>
+          <div class="absolute inset-0 flex items-center justify-center bg-white/80 backdrop-blur-[2px]">
+            <a href="#form" class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--od)] hover:gap-2.5 transition-all">
+              <i data-lucide="lock" class="w-3.5 h-3.5"></i> Unlock with free download
+            </a>
+          </div>
+        </div>
+        <div class="stat-card bg-white rounded-xl border border-[#E6E8EB] p-5 relative overflow-hidden">
+          <div class="text-[11px] mono uppercase tracking-wide text-[#898D94] mb-1">Best send day · highest revenue per send</div>
+          <div class="text-[36px] font-semibold leading-none blur-md select-none mb-0.5">████████</div>
+          <div class="text-[12px] text-[#898D94] blur-sm select-none">████████████████████</div>
+          <div class="absolute inset-0 flex items-center justify-center bg-white/80 backdrop-blur-[2px]">
+            <a href="#form" class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--od)] hover:gap-2.5 transition-all">
+              <i data-lucide="lock" class="w-3.5 h-3.5"></i> Unlock with free download
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="#form" class="w-full inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-[#161518] text-white text-[14.5px] font-medium hover:bg-[var(--o)] transition-colors">
+        Get the full report, it's free <i data-lucide="arrow-down" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIAL ─── -->
+<section class="py-12 border-b border-[#EDEFF2] bg-white">
+  <div class="max-w-[900px] mx-auto px-6 text-center">
+    <p class="text-[22px] md:text-[28px] tracking-[-0.015em] font-medium leading-[1.3] mb-5" style="text-wrap:balance">
+      &ldquo;The repurchase window data alone changed how we time every single campaign. We stopped guessing and started doing it the way the data said.&rdquo;
+    </p>
+    <div class="flex items-center justify-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-[#FBE6D6] flex items-center justify-center font-semibold text-[var(--od)]">D</div>
+      <div class="text-left">
+        <div class="text-[14px] font-medium">Daria Reeves</div>
+        <div class="text-[12px] text-[#656971]">Director of Marketing, Canopy Crossroads · Detroit, MI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GATED FORM ─── -->
+<section id="form" class="py-20 bg-[#FAFAFB] border-b border-[#EDEFF2]">
+  <div class="max-w-[1100px] mx-auto px-6 grid md:grid-cols-[1fr_1.1fr] gap-12 items-start">
+
+    <!-- Left: value -->
+    <div>
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--o)]/10 text-[var(--od)] text-[11px] mono uppercase tracking-[0.14em] font-semibold mb-5">
+        <i data-lucide="download" class="w-3 h-3"></i> Free download
+      </div>
+      <h2 class="text-[36px] md:text-[44px] tracking-[-0.025em] font-medium leading-[1.05] mb-5" style="text-wrap:balance">
+        Get instant access to the full report.
+      </h2>
+      <p class="text-[16px] text-[#656971] leading-[1.6] mb-7" style="text-wrap:pretty">
+        Enter your details below. We'll email you the PDF instantly and, if you're curious
+        how your store compares, we can walk through your numbers on a 20-minute call.
+      </p>
+
+      <div class="space-y-3.5">
+        <div class="flex items-start gap-3 text-[14px]">
+          <div class="w-6 h-6 rounded-full bg-[var(--o)] text-white flex items-center justify-center text-[11px] font-semibold shrink-0 mt-0.5">1</div>
+          <div><span class="font-medium">Fill the form.</span> <span class="text-[#656971]">30 seconds, 4 fields.</span></div>
+        </div>
+        <div class="flex items-start gap-3 text-[14px]">
+          <div class="w-6 h-6 rounded-full bg-[var(--o)] text-white flex items-center justify-center text-[11px] font-semibold shrink-0 mt-0.5">2</div>
+          <div><span class="font-medium">PDF downloads immediately.</span> <span class="text-[#656971]">Also emailed to you, no link expiry.</span></div>
+        </div>
+        <div class="flex items-start gap-3 text-[14px]">
+          <div class="w-6 h-6 rounded-full bg-[#E6E8EB] text-[#656971] flex items-center justify-center text-[11px] font-semibold shrink-0 mt-0.5">3</div>
+          <div><span class="font-medium text-[#656971]">Optional:</span> <span class="text-[#656971]">book a 20-min call to benchmark your store specifically.</span></div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-[#E6E8EB] text-[12.5px] text-[#898D94] leading-relaxed">
+        <i data-lucide="shield" class="w-3.5 h-3.5 inline mr-1.5 text-[#0E8157]"></i>
+        We don't sell your data. You'll receive the report and, occasionally, new research from the Sticky team. Unsubscribe any time.
+      </div>
+    </div>
+
+    <!-- Right: form card -->
+    <div class="bg-white rounded-2xl border border-[#EDEFF2] shadow-[0_24px_50px_-24px_rgba(17,24,28,0.15)] overflow-hidden">
+      <!-- Form state -->
+      <div id="formPanel" class="p-7 md:p-9">
+        <div class="text-[13px] font-semibold text-[#27272B] mb-5">Access the 2026 Benchmarks Report</div>
+        <form id="reportForm" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="field"><label>First name</label><input required type="text" id="rf-fname" placeholder="Sam" /></div>
+            <div class="field"><label>Last name</label><input required type="text" id="rf-lname" placeholder="Garcia" /></div>
+          </div>
+          <div class="field"><label>Work email</label><input required type="email" id="rf-email" placeholder="sam@yourdispensary.com" /></div>
+          <div class="field"><label>Dispensary / company name</label><input required type="text" id="rf-company" placeholder="Canopy Crossroads" /></div>
+          <div class="field">
+            <label>Your role</label>
+            <select id="rf-role">
+              <option value="">Select a role…</option>
+              <option>Owner / Operator</option>
+              <option>Director of Marketing</option>
+              <option>Marketing Manager</option>
+              <option>General Manager / Ops</option>
+              <option>Agency / Consultant</option>
+              <option>Budtender / Floor staff</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Number of locations</label>
+            <select id="rf-stores">
+              <option value="">Select…</option>
+              <option>1 store</option>
+              <option>2–5 stores</option>
+              <option>6–15 stores</option>
+              <option>16+ stores</option>
+            </select>
+          </div>
+
+          <label class="flex items-start gap-2.5 text-[12.5px] text-[#656971] leading-[1.5] cursor-pointer">
+            <input type="checkbox" id="rf-demo" class="mt-0.5 accent-[var(--o)]" />
+            <span>Yes, I'd like a 20-min call to benchmark my store against these numbers.</span>
+          </label>
+
+          <button type="submit" class="w-full h-12 rounded-lg bg-[#161518] text-white text-[14.5px] font-medium hover:bg-[var(--o)] transition-colors flex items-center justify-center gap-2">
+            <i data-lucide="download" class="w-4 h-4"></i> Download the report
+          </button>
+          <div class="text-center text-[11.5px] text-[#898D94]">Free. No credit card. No spam.</div>
+        </form>
+      </div>
+
+      <!-- Success state -->
+      <div id="successPanel" class="hidden p-7 md:p-9">
+        <div class="text-center py-4">
+          <div class="w-14 h-14 rounded-full bg-[#E6F5EE] flex items-center justify-center mx-auto mb-5">
+            <i data-lucide="check" class="w-6 h-6 text-[#0E8157]"></i>
+          </div>
+          <div class="text-[24px] font-medium tracking-[-0.015em] mb-2">You're all set.</div>
+          <p class="text-[14.5px] text-[#656971] leading-[1.55] mb-6 max-w-[360px] mx-auto" style="text-wrap:pretty">
+            The PDF is downloading. We also sent it to your inbox, check <span id="successEmail" class="font-medium text-[#161518]"></span> in a moment.
+          </p>
+
+          <!-- Fake PDF download trigger -->
+          <a id="dlBtn" href="#" class="inline-flex items-center gap-2 h-12 px-6 rounded-lg bg-[var(--o)] text-white text-[14px] font-medium hover:bg-[var(--od)] transition-colors mb-4"
+            download="Sticky-2026-Dispensary-Benchmarks.pdf">
+            <i data-lucide="file-down" class="w-4 h-4"></i> Download PDF now
+          </a>
+
+          <!-- Demo CTA -->
+          <div id="demoCTA" class="hidden mt-6 pt-6 border-t border-[#EDEFF2]">
+            <div class="text-[13.5px] font-medium text-[#161518] mb-1">You asked to benchmark your store, let's do that.</div>
+            <p class="text-[12.5px] text-[#656971] mb-4">Pick a 20-minute slot and we'll pull your numbers from the POS before the call.</p>
+            <a href="book-demo.html" class="inline-flex items-center gap-2 h-10 px-5 rounded-lg bg-[#161518] text-white text-[13.5px] font-medium hover:bg-[var(--o)] transition-colors">
+              Book the call <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-[#EDEFF2]">
+            <div class="text-[12px] text-[#898D94] mb-3">Want to see what the top-quartile operators do differently?</div>
+            <a href="roi-calculator.html" class="inline-flex items-center gap-2 text-[13px] font-medium text-[var(--o)] hover:gap-2.5 transition-all">
+              Try the ROI Calculator <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RELATED RESOURCES ─── -->
+<section class="py-16">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="text-[11px] mono uppercase tracking-[0.14em] font-semibold text-[#898D94] mb-6">Related resources</div>
+    <div class="grid md:grid-cols-3 gap-4">
+      <a href="roi-calculator.html" class="bg-white rounded-xl border border-[#E6E8EB] p-5 hover:border-[#161518] transition-colors group">
+        <div class="w-9 h-9 rounded-lg bg-[#161518] flex items-center justify-center mb-4"><i data-lucide="calculator" class="w-4 h-4 text-white"></i></div>
+        <div class="text-[15px] font-medium mb-1 group-hover:text-[var(--o)] transition-colors">ROI Calculator</div>
+        <p class="text-[13px] text-[#656971]">See how your numbers compare to the benchmarks, and what Sticky would change.</p>
+      </a>
+      <a href="customers/canopy-crossroads.html" class="bg-white rounded-xl border border-[#E6E8EB] p-5 hover:border-[#161518] transition-colors group">
+        <div class="w-9 h-9 rounded-lg bg-[#161518] flex items-center justify-center mb-4"><i data-lucide="trophy" class="w-4 h-4 text-white"></i></div>
+        <div class="text-[15px] font-medium mb-1 group-hover:text-[var(--o)] transition-colors">Canopy Crossroads case study</div>
+        <p class="text-[13px] text-[#656971]">How 11 stores moved off four tools and onto Sticky in six weeks, 4.2× ROAS.</p>
+      </a>
+      <a href="blog/article.html" class="bg-white rounded-xl border border-[#E6E8EB] p-5 hover:border-[#161518] transition-colors group">
+        <div class="w-9 h-9 rounded-lg bg-[#161518] flex items-center justify-center mb-4"><i data-lucide="mic" class="w-4 h-4 text-white"></i></div>
+        <div class="text-[15px] font-medium mb-1 group-hover:text-[var(--o)] transition-colors">Operator interview: Terpwell</div>
+        <p class="text-[13px] text-[#656971]">How Ana replaced three tools and grew retention 2.4× in 90 days.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-white py-8 border-t border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6 flex flex-wrap items-center justify-between gap-4 text-[13px] text-[#656971]">
+    <div>
+      <span class="text-[#161518] font-medium">Sticky</span> · 2026 Dispensary Benchmarks Report
+    </div>
+    <div class="flex items-center gap-5">
+      <a href="blog/index.html" class="hover:text-[#161518]">Blog</a>
+      <a href="help-center.html" class="hover:text-[#161518]">Help Center</a>
+      <a href="book-demo.html" class="hover:text-[#161518]">Book a demo</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const refresh = () => window.lucide?.createIcons();
+  refresh(); setInterval(refresh, 800);
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}  }), {threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const form = document.getElementById('reportForm');
+  const formPanel = document.getElementById('formPanel');
+  const successPanel = document.getElementById('successPanel');
+  const demoCTA = document.getElementById('demoCTA');
+  const successEmail = document.getElementById('successEmail');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const email = document.getElementById('rf-email').value;
+    const wantsDemo = document.getElementById('rf-demo').checked;
+
+    successEmail.textContent = email;
+    if (wantsDemo) demoCTA.classList.remove('hidden');
+
+    formPanel.classList.add('hidden');
+    successPanel.classList.remove('hidden');
+    refresh();
+
+    // Scroll into view
+    successPanel.closest('section').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+</script>
+</body>
+</html>

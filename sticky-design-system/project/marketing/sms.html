@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>SMS & MMS · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  html, body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: #fff;
+    color: #161518;
+    font-feature-settings: 'ss01','cv11';
+  }
+  ::selection { background: rgba(236,91,37,0.2); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp .6s cubic-bezier(.22,1,.36,1) both; }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .13s; } .d3 { animation-delay: .21s; } .d4 { animation-delay: .29s; }
+
+  /* iOS-style phone frame */
+  .iphone {
+    width: 300px;
+    background: #161518;
+    border-radius: 44px;
+    padding: 10px;
+    box-shadow:
+      0 30px 60px -20px rgba(17,24,28,0.35),
+      0 10px 24px -10px rgba(17,24,28,0.2),
+      inset 0 0 0 1px rgba(255,255,255,0.05);
+  }
+  .iphone-inner {
+    background: #fff;
+    border-radius: 36px;
+    overflow: hidden;
+    position: relative;
+  }
+  .iphone-notch {
+    position: absolute;
+    top: 8px; left: 50%; transform: translateX(-50%);
+    width: 96px; height: 26px;
+    background: #161518;
+    border-radius: 999px;
+    z-index: 3;
+  }
+
+  /* SMS bubble animations */
+  @keyframes bubbleIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .bubble { animation: bubbleIn .5s cubic-bezier(.22,1,.36,1) both; }
+
+  /* Compliance fence grid */
+  .fence-bg {
+    background-image:
+      repeating-linear-gradient(45deg, rgba(236,91,37,0.04) 0 2px, transparent 2px 14px);
+  }
+
+  /* Lift numbers */
+  .lift-grid {
+    background-image: linear-gradient(180deg, transparent 0%, transparent calc(100% - 1px), #EDEFF2 100%);
+  }
+
+  /* Channel bars */
+  .bar-track {
+    height: 12px;
+    background: #F4F4F6;
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    position: relative;
+    transition: width 1.2s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes growBar {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+  .bar-fill { transform-origin: left; animation: growBar 1.2s cubic-bezier(.22,1,.36,1) both; }
+
+  /* Ticker for compliance events */
+  @keyframes slide-up {
+    0% { transform: translateY(20px); opacity: 0; }
+    10%, 90% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-20px); opacity: 0; }
+  }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '';</script>
+<script type="text/babel" src="NavEmbed.jsx"></script>
+</head>
+<body data-screen-label="SMS & MMS feature page">
+
+<div id="mnav-root"></div>
+
+<!-- ============================================ -->
+<!-- HERO                                         -->
+<!-- ============================================ -->
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(1200px 500px at 50% -10%, rgba(236,91,37,0.1), transparent 60%)"></div>
+  <div class="relative container-page pt-12 md:pt-20 pb-10 md:pb-14">
+    <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center">
+      <div class="flex flex-col gap-6">
+        <div class="fade-up d1 inline-flex items-center gap-2 text-[12px] font-medium text-[#27272B] bg-white border border-[#E6E8EB] rounded-full pl-2 pr-3.5 py-1 shadow-[0_1px_2px_rgba(17,24,28,0.04)] self-start">
+          <span class="px-1.5 py-0.5 text-[10px] uppercase tracking-wider bg-[var(--sticky-orange)] text-white rounded-full">SMS &amp; MMS</span>
+          Built for "shaft" industries carriers love to filter.
+        </div>
+
+        <h1 class="fade-up d2 t-display-lg tracking-[-0.035em] font-medium text-[#161518]" style="text-wrap:balance">
+          The only text your message
+          <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] t-margot-lg pr-2">actually</span>
+          arrives.
+        </h1>
+
+        <p class="fade-up d3 text-[20px] leading-[1.5] text-[#5F5F61] max-w-[560px]" style="text-wrap:pretty">
+          Age-gated, carrier-vetted, TCPA-compliant texting purpose-built for cannabis, gaming, and other industries telecoms call "shaft." Provisioned right. Delivered every time. Priced fairly.
+        </p>
+
+        <div class="fade-up d4 flex items-center gap-3">
+          <a href="book-demo.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium transition-colors gap-1.5 shadow-[0_1px_0_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.2)]">
+            See delivery rates <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#amplifier" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-white text-[#161518] border border-[#E6E8EB] hover:bg-[#F8F9FA] font-medium transition-colors gap-1.5">
+            How it amplifies other channels
+          </a>
+        </div>
+
+        <div class="fade-up d4 flex items-center gap-x-6 gap-y-2 text-[12px] text-[#656971] pt-2 flex-wrap">
+          <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> 99.1% carrier delivery</div>
+          <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> Age-verified opt-in</div>
+          <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> A2P 10DLC + Toll-Free Verified</div>
+          <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> TCPA + CTIA documented</div>
+        </div>
+      </div>
+
+      <!-- Phone with SMS convo -->
+      <div class="fade-up d3 flex items-center justify-center relative">
+        <!-- floating compliance chip -->
+        <div class="absolute -left-2 top-10 z-10 bg-white rounded-xl border border-[#E6E8EB] shadow-[0_10px_30px_-10px_rgba(17,24,28,0.18)] p-3 w-[200px] hidden md:block">
+          <div class="flex items-center gap-2 mb-1.5">
+            <div class="w-6 h-6 rounded-md bg-[#0E8157]/10 flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#0E8157]"></i>
+            </div>
+            <div class="text-[11px] font-semibold text-[#161518]">Pre-send check</div>
+          </div>
+          <div class="text-[10.5px] text-[#656971] leading-[1.5]">
+            ✓ Recipient 21+ verified<br/>
+            ✓ In quiet hours? No<br/>
+            ✓ Banned terms: 0<br/>
+            ✓ Opt-in on file (Mar&nbsp;4)
+          </div>
+        </div>
+
+        <!-- floating delivery receipt -->
+        <div class="absolute -right-2 bottom-10 z-10 bg-white rounded-xl border border-[#E6E8EB] shadow-[0_10px_30px_-10px_rgba(17,24,28,0.18)] p-3 w-[210px] hidden md:block">
+          <div class="flex items-center gap-2 mb-1.5">
+            <div class="w-6 h-6 rounded-md bg-[#1068EF]/10 flex items-center justify-center">
+              <i data-lucide="check-check" class="w-3.5 h-3.5 text-[#1068EF]"></i>
+            </div>
+            <div class="text-[11px] font-semibold text-[#161518]">Carrier receipt</div>
+          </div>
+          <div class="flex items-center justify-between text-[10.5px] text-[#656971] mb-1"><span>T-Mobile</span><span class="text-[#0E8157]">Delivered · 120ms</span></div>
+          <div class="flex items-center justify-between text-[10.5px] text-[#656971] mb-1"><span>AT&amp;T</span><span class="text-[#0E8157]">Delivered · 98ms</span></div>
+          <div class="flex items-center justify-between text-[10.5px] text-[#656971]"><span>Verizon</span><span class="text-[#0E8157]">Delivered · 142ms</span></div>
+        </div>
+
+        <div class="iphone">
+          <div class="iphone-inner h-[580px]">
+            <div class="iphone-notch"></div>
+            <!-- status bar -->
+            <div class="px-6 pt-4 flex items-center justify-between text-[11px] font-semibold">
+              <span>9:41</span>
+              <span class="opacity-0">.</span>
+              <div class="flex items-center gap-1"><i data-lucide="signal" class="w-3 h-3"></i><i data-lucide="wifi" class="w-3 h-3"></i><i data-lucide="battery-full" class="w-4 h-4"></i></div>
+            </div>
+            <!-- contact header -->
+            <div class="mt-4 px-4 pb-2 flex flex-col items-center border-b border-[#EDEFF2]">
+              <div class="w-12 h-12 rounded-full flex items-center justify-center mb-1.5" style="background: linear-gradient(135deg, #FFF3EB, #EC5B25);">
+                <span style="font-family:'Margot',cursive;font-style:italic" class="text-white text-[22px] leading-none pb-0.5">s</span>
+              </div>
+              <div class="text-[13px] font-semibold">Green Leaf Co.</div>
+              <div class="text-[10px] text-[#898D94] mb-1">text message · 55555</div>
+            </div>
+
+            <!-- messages -->
+            <div class="p-3 flex flex-col gap-2 overflow-hidden">
+              <div class="text-center text-[10px] text-[#898D94] mb-1">Today 10:58 AM</div>
+
+              <!-- inbound MMS w/ image -->
+              <div class="bubble" style="animation-delay: .5s">
+                <div class="max-w-[220px] bg-[#F4F4F6] rounded-2xl rounded-bl-sm overflow-hidden">
+                  <div class="aspect-[4/3] relative" style="background: linear-gradient(135deg, #FFF3EB, #ffd7bf);">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      <div style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[38px] leading-none">Spring</div>
+                    </div>
+                    <div class="absolute top-2 left-2 text-[8px] uppercase tracking-wider bg-black/60 text-white px-1.5 py-0.5 rounded">MMS</div>
+                  </div>
+                  <div class="p-3">
+                    <div class="text-[12px] leading-[1.45]">Hey Mara, the Blue Dream you liked is back in stock. <strong>20% off for Gold members</strong> this weekend only. Tap to shop 🌿</div>
+                    <div class="text-[11px] text-[var(--sticky-orange)] underline mt-1.5">grnleaf.co/m/a9f</div>
+                  </div>
+                </div>
+                <div class="text-[9px] text-[#898D94] mt-1 ml-1">Delivered</div>
+              </div>
+
+              <!-- outbound reply -->
+              <div class="bubble self-end" style="animation-delay: 1.4s">
+                <div class="max-w-[200px] bg-[#1068EF] text-white rounded-2xl rounded-br-sm px-3 py-2">
+                  <div class="text-[12px] leading-[1.45]">omg yes. save me one</div>
+                </div>
+                <div class="text-[9px] text-[#898D94] mt-1 mr-1 text-right">Read 11:02 AM</div>
+              </div>
+
+              <!-- inbound auto-reply -->
+              <div class="bubble" style="animation-delay: 2.1s">
+                <div class="max-w-[220px] bg-[#F4F4F6] rounded-2xl rounded-bl-sm px-3 py-2">
+                  <div class="text-[12px] leading-[1.45]">Reserved in your name, pickup by Sun 7pm. Show this text at the counter 👌</div>
+                </div>
+                <div class="text-[9px] text-[#898D94] mt-1 ml-1">Delivered</div>
+              </div>
+
+              <div class="text-[10px] text-center text-[#898D94] leading-relaxed pt-1.5">
+                21+. Msg&amp;data rates apply.<br/>Reply STOP to opt out, HELP for help.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- THE STAT BAR                                 -->
+<!-- ============================================ -->
+<section class="border-y border-[#EDEFF2] bg-[#FAFAFB]">
+  <div class="container-page py-10 md:py-14">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-4">
+      <div class="flex flex-col gap-1">
+        <div class="font-medium tabular-nums tracking-[-0.03em]" style="font-size:clamp(36px, 6vw, 56px); line-height:1">98<span class="text-[#656971]" style="font-size:0.65em">%</span></div>
+        <div class="text-[13px] text-[#656971]">of texts are read within 3 minutes of delivery.</div>
+      </div>
+      <div class="flex flex-col gap-1">
+        <div class="font-medium tabular-nums tracking-[-0.03em]" style="font-size:clamp(36px, 6vw, 56px); line-height:1">45<span class="text-[#656971]" style="font-size:0.65em">×</span></div>
+        <div class="text-[13px] text-[#656971]">higher response rate than email (Gartner, SMS CTR benchmark).</div>
+      </div>
+      <div class="flex flex-col gap-1">
+        <div class="font-medium tabular-nums tracking-[-0.03em]" style="font-size:clamp(36px, 6vw, 56px); line-height:1">90s</div>
+        <div class="text-[13px] text-[#656971]">median time from send to customer action. Nothing else moves like this.</div>
+      </div>
+      <div class="flex flex-col gap-1">
+        <div class="font-medium tabular-nums tracking-[-0.03em]" style="font-size:clamp(36px, 6vw, 56px); line-height:1">3.2<span class="text-[#656971]" style="font-size:0.65em">×</span></div>
+        <div class="text-[13px] text-[#656971]">revenue lift when SMS is layered onto email + wallet, versus email alone.</div>
+      </div>
+      </div>
+    </div>
+    <div class="mt-6 text-[11px] text-[#898D94] flex items-center gap-2">
+      <i data-lucide="info" class="w-3 h-3"></i>
+      Sticky benchmark cohort · n=412 dispensaries · Oct 2024 – Sep 2025 · POS-attributed.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- "SHAFT" / COMPLIANCE PILLAR                  -->
+<!-- ============================================ -->
+<section class="section-y">
+  <div class="container-page">
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-16 items-start">
+      <div class="flex flex-col gap-5">
+        <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+          <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+          SHAFT-compliant by design
+        </div>
+        <h2 class="t-display-md tracking-[-0.025em] font-medium" style="text-wrap:balance">
+          Carriers flag Cannabis texting. <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] t-margot-md">We unflag it.</span>
+        </h2>
+        <p class="t-lead text-[#656971]" style="text-wrap:pretty">
+          The major US carriers, AT&amp;T, T-Mobile, Verizon, classify cannabis, hemp, and CBD under "SHAFT" (Sex, Hate, Alcohol, Firearms, Tobacco). Generic SMS providers will <em>provision</em> your number, then quietly let 30–70% of your messages die in transit with no error.
+        </p>
+        <p class="text-[17px] leading-[1.5] text-[#656971]" style="text-wrap:pretty">
+          Sticky is built for the campaign registrar from day one. We file your brand with TCR, maintain purpose-built cannabis traffic categories, and operate carrier relationships that actually deliver to the handset, not to a silent blackhole.
+        </p>
+
+        <div class="mt-3 grid grid-cols-2 gap-4">
+          <div class="flex items-start gap-3">
+            <i data-lucide="id-card" class="w-4 h-4 text-[var(--sticky-orange)] mt-1 shrink-0"></i>
+            <div>
+              <div class="text-[14px] font-semibold">Age-verified opt-in</div>
+              <div class="text-[13px] text-[#656971] leading-[1.5]">21+ gate at every opt-in form. DOB captured, timestamped, stored for the TCPA 4-year window.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i data-lucide="scroll-text" class="w-4 h-4 text-[var(--sticky-orange)] mt-1 shrink-0"></i>
+            <div>
+              <div class="text-[14px] font-semibold">TCR registration done for you</div>
+              <div class="text-[13px] text-[#656971] leading-[1.5]">We file your brand, campaign use case, and sample messages. 7–10 day cycle, no paperwork on your side.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i data-lucide="moon" class="w-4 h-4 text-[var(--sticky-orange)] mt-1 shrink-0"></i>
+            <div>
+              <div class="text-[14px] font-semibold">Quiet-hours enforcement</div>
+              <div class="text-[13px] text-[#656971] leading-[1.5]">Send window locked to each state's TCPA rules (8am–9pm local, recipient-side). Can't be overridden by accident.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i data-lucide="ban" class="w-4 h-4 text-[var(--sticky-orange)] mt-1 shrink-0"></i>
+            <div>
+              <div class="text-[14px] font-semibold">Banned-term scanner</div>
+              <div class="text-[13px] text-[#656971] leading-[1.5]">Per-state dictionaries. Your marketer can't type "weed deal 🌿" in IL, but can in MI, the copy checker knows.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i data-lucide="hash" class="w-4 h-4 text-[var(--sticky-orange)] mt-1 shrink-0"></i>
+            <div>
+              <div class="text-[14px] font-semibold">STOP / HELP handled</div>
+              <div class="text-[13px] text-[#656971] leading-[1.5]">CTIA-compliant keywords auto-registered. Opt-outs suppress across all your stores, instantly.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i data-lucide="file-check-2" class="w-4 h-4 text-[var(--sticky-orange)] mt-1 shrink-0"></i>
+            <div>
+              <div class="text-[14px] font-semibold">Audit-ready logs</div>
+              <div class="text-[13px] text-[#656971] leading-[1.5]">Every opt-in, message, and opt-out timestamped with IP + source. Download the CSV the day the lawyer asks.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compliance panel -->
+      <div class="bg-white rounded-2xl border border-[#E6E8EB] shadow-[0_20px_50px_-20px_rgba(17,24,28,0.15)] overflow-hidden">
+        <div class="h-10 border-b border-[#EDEFF2] flex items-center px-4 gap-3 bg-[#FAFAFB]">
+          <div class="text-[12px] font-medium">Pre-flight compliance</div>
+          <div class="ml-auto flex items-center gap-1 text-[10px] text-[#0E8157] bg-[#0E8157]/10 px-2 py-0.5 rounded-full font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#0E8157]"></span> Cleared to send
+          </div>
+        </div>
+        <div class="p-5 fence-bg">
+          <!-- scanned text block -->
+          <div class="bg-white border border-[#E6E8EB] rounded-lg p-4 mb-4">
+            <div class="text-[10px] uppercase tracking-wider text-[#898D94] font-semibold mb-2">Message preview · 152 chars</div>
+            <div class="text-[13px] leading-[1.55] text-[#27272B]">
+              Hey <span class="bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] font-medium px-1 rounded">{{customer.first_name}}</span>, the Blue Dream you liked is back. <strong>20% off for Gold</strong> members this weekend only. <span class="underline text-[#1068EF]">grnleaf.co/m/a9f</span>
+              <br/><br/>
+              <span class="text-[11px] text-[#898D94]">21+. Msg&amp;data rates apply. Reply STOP to opt out.</span>
+            </div>
+          </div>
+
+          <!-- checks -->
+          <div class="flex flex-col gap-2.5">
+            <div class="flex items-center justify-between py-2 px-3 bg-white border border-[#E6E8EB] rounded-lg">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0E8157]"></i>
+                <span class="text-[13px] font-medium">Age-gate on opt-in (DOB 03/14/1991)</span>
+              </div>
+              <span class="text-[10px] text-[#898D94]">verified 8mo ago</span>
+            </div>
+            <div class="flex items-center justify-between py-2 px-3 bg-white border border-[#E6E8EB] rounded-lg">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0E8157]"></i>
+                <span class="text-[13px] font-medium">Send window: 8am–9pm America/Chicago</span>
+              </div>
+              <span class="text-[10px] text-[#898D94]">now 2:04 PM</span>
+            </div>
+            <div class="flex items-center justify-between py-2 px-3 bg-white border border-[#E6E8EB] rounded-lg">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0E8157]"></i>
+                <span class="text-[13px] font-medium">State banned-terms (IL): 0 matches</span>
+              </div>
+              <span class="text-[10px] text-[#898D94]">dictionary v2026.03</span>
+            </div>
+            <div class="flex items-center justify-between py-2 px-3 bg-white border border-[#E6E8EB] rounded-lg">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0E8157]"></i>
+                <span class="text-[13px] font-medium">Frequency cap: 2 / 7 days · within limit</span>
+              </div>
+              <span class="text-[10px] text-[#898D94]">1 sent this week</span>
+            </div>
+            <div class="flex items-center justify-between py-2 px-3 bg-white border border-[#E6E8EB] rounded-lg">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0E8157]"></i>
+                <span class="text-[13px] font-medium">TCR brand + campaign: approved</span>
+              </div>
+              <span class="text-[10px] text-[#898D94]">camp_C3ZX9K</span>
+            </div>
+            <div class="flex items-center justify-between py-2 px-3 bg-white border border-[#E6E8EB] rounded-lg">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0E8157]"></i>
+                <span class="text-[13px] font-medium">Disclosure footer detected</span>
+              </div>
+              <span class="text-[10px] text-[#898D94]">STOP · HELP · 21+</span>
+            </div>
+          </div>
+
+          <div class="mt-5 h-11 rounded-lg bg-[var(--sticky-orange)] text-white flex items-center justify-center text-[13px] font-semibold gap-1.5">
+            <i data-lucide="send" class="w-4 h-4"></i> Send to 3,418 recipients
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- AMPLIFIER                                    -->
+<!-- ============================================ -->
+<section id="amplifier" class="section-y bg-[#161518] text-white relative overflow-hidden">
+  <div class="absolute -top-40 -right-20 w-[500px] h-[500px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(236,91,37,0.25), transparent 70%)"></div>
+  <div class="absolute -bottom-20 -left-20 w-[400px] h-[400px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(16,104,239,0.15), transparent 70%)"></div>
+  <div class="relative container-page">
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-10 lg:gap-14 items-start">
+      <div class="flex flex-col gap-6">
+        <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+          <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+          SMS is the amplifier, not the campaign
+        </div>
+        <h2 class="t-display-lg tracking-[-0.03em] font-medium" style="text-wrap:balance">
+          Don't blast. <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] t-margot-lg">Layer.</span>
+        </h2>
+        <p class="text-[18px] leading-[1.55] text-white/75 max-w-[520px]" style="text-wrap:pretty">
+          SMS is expensive-per-send and precious on attention. Wasted standalone. Explosive as the second or third touch after email and wallet push. One canvas in Sticky, one customer, multiple channels pointing the same direction.
+        </p>
+
+        <blockquote class="mt-2 pl-5 border-l-2 border-[var(--sticky-orange)] max-w-[520px]">
+          <div class="text-[18px] italic leading-[1.5] text-white/90" style="font-family:'Margot',cursive;font-weight:400">
+            "The medium is the message."
+          </div>
+          <div class="text-[12px] text-white/50 mt-2 not-italic">- Marshall McLuhan, 1964. Still true. The channel you pick <em>is</em> the offer.</div>
+        </blockquote>
+
+        <div class="mt-4 flex flex-col gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 rounded-md bg-white/10 flex items-center justify-center text-[13px] font-semibold shrink-0 mt-0.5">1</div>
+            <div>
+              <div class="text-[15px] font-medium">Email sets the stage.</div>
+              <div class="text-[13px] text-white/60 leading-[1.5]">Launches the drop. Lays out the full story, images, product grid. Priced like pennies.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 rounded-md bg-white/10 flex items-center justify-center text-[13px] font-semibold shrink-0 mt-0.5">2</div>
+            <div>
+              <div class="text-[15px] font-medium">Wallet push nudges at 4pm Friday.</div>
+              <div class="text-[13px] text-white/60 leading-[1.5]">Lands on the lock screen. Gentle. Free. Zero attention tax.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 rounded-md bg-[var(--sticky-orange)]/20 border border-[var(--sticky-orange)]/50 flex items-center justify-center text-[13px] font-semibold shrink-0 mt-0.5 text-[var(--sticky-orange)]">3</div>
+            <div>
+              <div class="text-[15px] font-medium text-[var(--sticky-orange)]">SMS closes the loop.</div>
+              <div class="text-[13px] text-white/60 leading-[1.5]">Sunday morning, only to the segment that opened-but-didn't-buy. MMS image of the product. 90 seconds to action. That's the amplifier.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lift chart -->
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-7 backdrop-blur">
+        <div class="flex items-center justify-between mb-1">
+          <div class="text-[11px] uppercase tracking-wider text-white/60 font-semibold">Revenue / 1,000 customers</div>
+          <div class="text-[10px] text-white/50">Spring drop · Mar 2026 · n=412 stores</div>
+        </div>
+        <div class="text-[13px] text-white/70 mb-7">Same audience. Same offer. Different channel mix.</div>
+
+        <div class="flex flex-col gap-5">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[13px]"><i data-lucide="mail" class="w-3.5 h-3.5 inline-block mr-1.5 text-[#656971]"></i>Email only</span>
+              <span class="text-[14px] font-semibold tabular-nums">$412</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 19%; background: #656971; animation-delay: .2s"></div></div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[13px]"><i data-lucide="mail" class="w-3.5 h-3.5 inline-block mr-1.5 text-[#656971]"></i>Email + Wallet push</span>
+              <span class="text-[14px] font-semibold tabular-nums">$694</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 32%; background: #898D94; animation-delay: .4s"></div></div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[13px]"><i data-lucide="message-square" class="w-3.5 h-3.5 inline-block mr-1.5 text-[var(--sticky-orange)]"></i>Email + Wallet + <strong class="text-[var(--sticky-orange)]">SMS</strong></span>
+              <span class="text-[16px] font-semibold tabular-nums text-[var(--sticky-orange)]">$1,318</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 61%; background: linear-gradient(90deg, #EC5B25, #F59E0B); animation-delay: .6s"></div></div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[13px]"><i data-lucide="sparkles" class="w-3.5 h-3.5 inline-block mr-1.5 text-[var(--sticky-orange)]"></i>Full stack + Journey Builder</span>
+              <span class="text-[20px] font-semibold tabular-nums">$2,186</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 100%; background: linear-gradient(90deg, #EC5B25, #F59E0B, #EC5B25); animation-delay: .8s"></div></div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-5 border-t border-white/10 grid grid-cols-2 gap-5">
+          <div>
+            <div class="text-[32px] leading-none font-medium tabular-nums">+3.2×</div>
+            <div class="text-[12px] text-white/60 mt-1">revenue lift when SMS joins the mix</div>
+          </div>
+          <div>
+            <div class="text-[32px] leading-none font-medium tabular-nums">+42%</div>
+            <div class="text-[12px] text-white/60 mt-1">of SMS-driven revenue came from customers who <em>opened but didn't act</em> on the email.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- USE CASE TEMPLATES                           -->
+<!-- ============================================ -->
+<section class="section-y">
+  <div class="container-page">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-10 md:mb-14 gap-6 md:gap-10">
+      <div class="max-w-[680px]">
+        <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)] mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+          Proven plays
+        </div>
+        <h2 class="t-display-md tracking-[-0.025em] font-medium" style="text-wrap:balance">Six plays that pay for SMS on day one.</h2>
+      </div>
+      <p class="text-[15px] text-[#656971] max-w-[360px] leading-[1.5]" style="text-wrap:pretty">
+        Every template below is TCR-mapped, quiet-hour locked, and ready to clone into your Journey Builder.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+      <!-- Card template -->
+      <div class="rounded-2xl border border-[#EDEFF2] bg-white p-6 flex flex-col gap-4 hover:border-[#E6E8EB] hover:shadow-[0_12px_32px_-12px_rgba(17,24,28,0.12)] transition-all">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-[rgba(236,91,37,0.1)] flex items-center justify-center"><i data-lucide="shopping-cart" class="w-4 h-4 text-[var(--sticky-orange)]"></i></div>
+          <div class="text-[11px] uppercase tracking-wider text-[#898D94] font-semibold">Cart closer</div>
+        </div>
+        <div class="text-[17px] font-medium leading-[1.3]">The 2-hour abandoned cart</div>
+        <div class="bg-[#F4F4F6] rounded-xl rounded-bl-sm px-3 py-2.5 text-[13px] leading-[1.45] text-[#27272B]">
+          Jake, your cart's still warm 🔥 Gelato 41 + two more. Pick up by 9pm tonight? <span class="underline text-[#1068EF]">grnleaf.co/c</span>
+        </div>
+        <div class="mt-auto flex items-center justify-between text-[11px] text-[#656971] pt-2 border-t border-[#EDEFF2]">
+          <span class="flex items-center gap-1"><i data-lucide="trending-up" class="w-3 h-3 text-[#0E8157]"></i> 28.4% CTR</span>
+          <span>Triggers: cart &gt; 2h idle</span>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-[#EDEFF2] bg-white p-6 flex flex-col gap-4 hover:border-[#E6E8EB] hover:shadow-[0_12px_32px_-12px_rgba(17,24,28,0.12)] transition-all">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-[rgba(236,91,37,0.1)] flex items-center justify-center"><i data-lucide="rotate-ccw" class="w-4 h-4 text-[var(--sticky-orange)]"></i></div>
+          <div class="text-[11px] uppercase tracking-wider text-[#898D94] font-semibold">Winback</div>
+        </div>
+        <div class="text-[17px] font-medium leading-[1.3]">30-day "we miss you"</div>
+        <div class="bg-[#F4F4F6] rounded-xl rounded-bl-sm px-3 py-2.5 text-[13px] leading-[1.45] text-[#27272B]">
+          It's been a minute. Come back this week &amp; your Gold tier unlocks 25% off the whole menu, no minimum. Valid thru Sun.
+        </div>
+        <div class="mt-auto flex items-center justify-between text-[11px] text-[#656971] pt-2 border-t border-[#EDEFF2]">
+          <span class="flex items-center gap-1"><i data-lucide="trending-up" class="w-3 h-3 text-[#0E8157]"></i> 19.1% CTR</span>
+          <span>Triggers: no visit 30d</span>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-[#EDEFF2] bg-white p-6 flex flex-col gap-4 hover:border-[#E6E8EB] hover:shadow-[0_12px_32px_-12px_rgba(17,24,28,0.12)] transition-all">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-[rgba(236,91,37,0.1)] flex items-center justify-center"><i data-lucide="image" class="w-4 h-4 text-[var(--sticky-orange)]"></i></div>
+          <div class="text-[11px] uppercase tracking-wider text-[#898D94] font-semibold">MMS drop</div>
+        </div>
+        <div class="text-[17px] font-medium leading-[1.3]">New strain MMS alert</div>
+        <div class="bg-[#F4F4F6] rounded-xl rounded-bl-sm px-3 py-2.5 text-[13px] leading-[1.45] text-[#27272B]">
+          <div class="mb-1.5 h-16 bg-gradient-to-br from-[#FFF3EB] to-[#ffd7bf] rounded flex items-center justify-center" style="font-family:'Margot',cursive;font-style:italic"><span class="text-[var(--sticky-orange)] text-[22px]">Pink Runtz</span></div>
+          Pink Runtz just dropped. First 50 customers get $5 off. 🌸
+        </div>
+        <div class="mt-auto flex items-center justify-between text-[11px] text-[#656971] pt-2 border-t border-[#EDEFF2]">
+          <span class="flex items-center gap-1"><i data-lucide="trending-up" class="w-3 h-3 text-[#0E8157]"></i> 34.7% CTR</span>
+          <span>Triggers: new SKU live</span>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-[#EDEFF2] bg-white p-6 flex flex-col gap-4 hover:border-[#E6E8EB] hover:shadow-[0_12px_32px_-12px_rgba(17,24,28,0.12)] transition-all">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-[rgba(236,91,37,0.1)] flex items-center justify-center"><i data-lucide="map-pin" class="w-4 h-4 text-[var(--sticky-orange)]"></i></div>
+          <div class="text-[11px] uppercase tracking-wider text-[#898D94] font-semibold">Geo-fence</div>
+        </div>
+        <div class="text-[17px] font-medium leading-[1.3]">"Within 1 mile" nudge</div>
+        <div class="bg-[#F4F4F6] rounded-xl rounded-bl-sm px-3 py-2.5 text-[13px] leading-[1.45] text-[#27272B]">
+          Hey 👋 You're near our Wicker Park store, your Gold points pile is sitting at 2,140. Swing by today for a free pre-roll at pickup.
+        </div>
+        <div class="mt-auto flex items-center justify-between text-[11px] text-[#656971] pt-2 border-t border-[#EDEFF2]">
+          <span class="flex items-center gap-1"><i data-lucide="trending-up" class="w-3 h-3 text-[#0E8157]"></i> 41.2% CTR</span>
+          <span>Triggers: geo entry</span>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-[#EDEFF2] bg-white p-6 flex flex-col gap-4 hover:border-[#E6E8EB] hover:shadow-[0_12px_32px_-12px_rgba(17,24,28,0.12)] transition-all">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-[rgba(236,91,37,0.1)] flex items-center justify-center"><i data-lucide="party-popper" class="w-4 h-4 text-[var(--sticky-orange)]"></i></div>
+          <div class="text-[11px] uppercase tracking-wider text-[#898D94] font-semibold">Moments</div>
+        </div>
+        <div class="text-[17px] font-medium leading-[1.3]">4/20 countdown</div>
+        <div class="bg-[#F4F4F6] rounded-xl rounded-bl-sm px-3 py-2.5 text-[13px] leading-[1.45] text-[#27272B]">
+          2 days til 4/20 🎉 Your Gold tier flex: first pick of the limited-edition drops + 30% off flower. Reserve a slot 👉 <span class="underline text-[#1068EF]">grnleaf.co/420</span>
+        </div>
+        <div class="mt-auto flex items-center justify-between text-[11px] text-[#656971] pt-2 border-t border-[#EDEFF2]">
+          <span class="flex items-center gap-1"><i data-lucide="trending-up" class="w-3 h-3 text-[#0E8157]"></i> 38.9% CTR</span>
+          <span>Triggers: date-based</span>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-[#EDEFF2] bg-white p-6 flex flex-col gap-4 hover:border-[#E6E8EB] hover:shadow-[0_12px_32px_-12px_rgba(17,24,28,0.12)] transition-all">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-[rgba(236,91,37,0.1)] flex items-center justify-center"><i data-lucide="star" class="w-4 h-4 text-[var(--sticky-orange)]"></i></div>
+          <div class="text-[11px] uppercase tracking-wider text-[#898D94] font-semibold">Tier-up</div>
+        </div>
+        <div class="text-[17px] font-medium leading-[1.3]">You just hit Gold</div>
+        <div class="bg-[#F4F4F6] rounded-xl rounded-bl-sm px-3 py-2.5 text-[13px] leading-[1.45] text-[#27272B]">
+          Mara, you just hit Gold 🏆 Your wallet card updated automatically. Use it on your next pickup for 2× points.
+        </div>
+        <div class="mt-auto flex items-center justify-between text-[11px] text-[#656971] pt-2 border-t border-[#EDEFF2]">
+          <span class="flex items-center gap-1"><i data-lucide="trending-up" class="w-3 h-3 text-[#0E8157]"></i> 52.3% CTR</span>
+          <span>Triggers: loyalty event</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- TWO-WAY / KEYWORDS                           -->
+<!-- ============================================ -->
+<section class="section-y bg-[#FAFAFB] border-y border-[#EDEFF2]">
+  <div class="container-page">
+    <div class="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-14 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)] mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+          Two-way, not one-way
+        </div>
+        <h2 class="t-display-md tracking-[-0.025em] font-medium mb-5" style="text-wrap:balance">
+          Your customer can text you back. And someone actually replies.
+        </h2>
+        <p class="text-[17px] leading-[1.5] text-[#656971] mb-6" style="text-wrap:pretty">
+          Shared inbox for your whole team. Shortcuts for common questions. Auto-replies for hours, menu, pickup status. Every conversation is tied to the POS profile, so you see last order, tier, and pickup history before you type a word.
+        </p>
+
+        <div class="flex flex-col gap-3 mb-6">
+          <div class="flex items-start gap-3">
+            <i data-lucide="keyboard" class="w-4 h-4 text-[var(--sticky-orange)] mt-1 shrink-0"></i>
+            <div>
+              <div class="text-[14px] font-semibold">Custom keywords</div>
+              <div class="text-[13px] text-[#656971] leading-[1.5]">Text <code class="bg-white px-1 py-0.5 rounded border border-[#E6E8EB] text-[11px]">DROP</code> to get this week's menu. Text <code class="bg-white px-1 py-0.5 rounded border border-[#E6E8EB] text-[11px]">STATUS</code> to check your pickup.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i data-lucide="users" class="w-4 h-4 text-[var(--sticky-orange)] mt-1 shrink-0"></i>
+            <div>
+              <div class="text-[14px] font-semibold">Shared inbox, assigned per store</div>
+              <div class="text-[13px] text-[#656971] leading-[1.5]">Bud-tenders at Store 3 see Store 3's convos. Management sees all. No customer waits more than 4 minutes on avg.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i data-lucide="bot" class="w-4 h-4 text-[var(--sticky-orange)] mt-1 shrink-0"></i>
+            <div>
+              <div class="text-[14px] font-semibold">Smart auto-reply</div>
+              <div class="text-[13px] text-[#656971] leading-[1.5]">After-hours? Holiday? We answer "what's your 4/20 hours" with a menu + order link, not a "we're closed" dead-end.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inbox mock -->
+      <div class="bg-white rounded-2xl border border-[#E6E8EB] shadow-[0_20px_50px_-20px_rgba(17,24,28,0.15)] overflow-hidden">
+        <div class="h-10 border-b border-[#EDEFF2] flex items-center px-4 gap-3 bg-[#FAFAFB]">
+          <div class="text-[12px] font-medium">Inbox · Wicker Park</div>
+          <div class="ml-auto text-[11px] text-[#0E8157] font-medium">3 unread</div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-[180px_1fr] min-h-[420px]">
+          <div class="border-r border-[#EDEFF2] flex flex-col">
+            <div class="py-2.5 px-3 border-b border-[#EDEFF2] bg-[rgba(236,91,37,0.05)] border-l-2 border-l-[var(--sticky-orange)]">
+              <div class="flex items-center justify-between mb-0.5">
+                <span class="text-[12px] font-semibold">Mara C.</span>
+                <span class="text-[9px] text-[#898D94]">2m</span>
+              </div>
+              <div class="text-[11px] text-[#656971] truncate">omg yes. save me one</div>
+              <div class="text-[9px] text-[#898D94] mt-0.5">Gold · 2,140 pts</div>
+            </div>
+            <div class="py-2.5 px-3 border-b border-[#EDEFF2]">
+              <div class="flex items-center justify-between mb-0.5">
+                <span class="text-[12px] font-medium">Jake R.</span>
+                <span class="text-[9px] text-[#898D94]">8m</span>
+              </div>
+              <div class="text-[11px] text-[#656971] truncate">STATUS</div>
+              <div class="text-[9px] text-[#898D94] mt-0.5">Silver · 840 pts</div>
+            </div>
+            <div class="py-2.5 px-3 border-b border-[#EDEFF2]">
+              <div class="flex items-center justify-between mb-0.5">
+                <span class="text-[12px] font-medium">Alex T.</span>
+                <span class="text-[9px] text-[#898D94]">11m</span>
+              </div>
+              <div class="text-[11px] text-[#656971] truncate">DROP</div>
+              <div class="text-[9px] text-[#898D94] mt-0.5">Bronze · 210 pts</div>
+            </div>
+            <div class="py-2.5 px-3 border-b border-[#EDEFF2]">
+              <div class="flex items-center justify-between mb-0.5">
+                <span class="text-[12px] font-medium">Sam L.</span>
+                <span class="text-[9px] text-[#898D94]">24m</span>
+              </div>
+              <div class="text-[11px] text-[#656971] truncate">do you have live resin?</div>
+              <div class="text-[9px] text-[#898D94] mt-0.5">Gold · 3,102 pts</div>
+            </div>
+          </div>
+          <div class="p-4 flex flex-col gap-2">
+            <!-- customer context -->
+            <div class="rounded-lg bg-[#FAFAFB] border border-[#EDEFF2] p-3 mb-2">
+              <div class="flex items-center gap-2 mb-1.5">
+                <div class="w-7 h-7 rounded-full flex items-center justify-center text-white text-[11px] font-semibold" style="background:linear-gradient(135deg, #FFF3EB, #EC5B25)">MC</div>
+                <div>
+                  <div class="text-[13px] font-semibold">Mara Collins</div>
+                  <div class="text-[10px] text-[#656971]">Gold · 2,140 pts · 14 visits · LTV $612</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 text-[10px] text-[#656971]">
+                <span class="px-1.5 py-0.5 bg-white border border-[#E6E8EB] rounded">Fav: Blue Dream</span>
+                <span class="px-1.5 py-0.5 bg-white border border-[#E6E8EB] rounded">Last visit: 6d</span>
+              </div>
+            </div>
+
+            <!-- messages -->
+            <div class="self-start bg-[#F4F4F6] rounded-2xl rounded-bl-sm px-3 py-2 text-[12px] max-w-[240px]">Hey Mara, the Blue Dream you liked is back. 20% off for Gold this weekend.</div>
+            <div class="self-end bg-[#1068EF] text-white rounded-2xl rounded-br-sm px-3 py-2 text-[12px] max-w-[180px]">omg yes. save me one</div>
+
+            <!-- reply composer -->
+            <div class="mt-auto pt-3 border-t border-[#EDEFF2]">
+              <div class="flex items-center gap-1.5 mb-2 flex-wrap">
+                <span class="text-[10px] px-2 py-1 rounded-md bg-[rgba(236,91,37,0.08)] text-[var(--sticky-orange)] border border-[rgba(236,91,37,0.2)] cursor-pointer">+ Reserve pickup</span>
+                <span class="text-[10px] px-2 py-1 rounded-md bg-[rgba(236,91,37,0.08)] text-[var(--sticky-orange)] border border-[rgba(236,91,37,0.2)] cursor-pointer">+ Send menu</span>
+                <span class="text-[10px] px-2 py-1 rounded-md bg-white text-[#656971] border border-[#E6E8EB] cursor-pointer">+ Loyalty reward</span>
+              </div>
+              <div class="h-9 rounded-md border border-[#E6E8EB] bg-white px-3 flex items-center text-[12px] text-[#898D94]">
+                Reserved in your name, pickup by Sun 7pm...
+                <span class="ml-auto w-7 h-7 rounded-md bg-[var(--sticky-orange)] text-white flex items-center justify-center"><i data-lucide="send" class="w-3.5 h-3.5"></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PROVISIONING TIMELINE                        -->
+<!-- ============================================ -->
+<section class="section-y">
+  <div class="container-page">
+    <div class="max-w-[760px] mb-10 md:mb-14">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)] mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        We do the boring part
+      </div>
+      <h2 class="t-display-md tracking-[-0.025em] font-medium" style="text-wrap:balance">You spend zero minutes with The Campaign Registry.</h2>
+      <p class="t-lead text-[#656971] mt-4">10DLC registration is a 47-field form written by an engineer who hates you. We've done it 1,400+ times. You'll see Day 1 and Day 10, nothing in between.</p>
+    </div>
+
+    <div class="relative">
+      <!-- horizontal line -->
+      <div class="absolute top-4 left-[40px] right-[40px] h-px bg-[#E6E8EB]"></div>
+      <div class="grid grid-cols-5 gap-6">
+        <div class="flex flex-col items-center text-center">
+          <div class="relative w-8 h-8 rounded-full bg-[var(--sticky-orange)] text-white flex items-center justify-center text-[12px] font-semibold z-10 mb-4">1</div>
+          <div class="text-[13px] font-semibold mb-1">Day 0, Kickoff</div>
+          <div class="text-[12px] text-[#656971] leading-[1.45]">You fill one form. Business name, EIN, sample messages. 4 minutes, tops.</div>
+        </div>
+        <div class="flex flex-col items-center text-center">
+          <div class="relative w-8 h-8 rounded-full bg-[var(--sticky-orange)] text-white flex items-center justify-center text-[12px] font-semibold z-10 mb-4">2</div>
+          <div class="text-[13px] font-semibold mb-1">Day 1, Filed</div>
+          <div class="text-[12px] text-[#656971] leading-[1.45]">We submit brand + campaign use-case to TCR. Priority cannabis lane.</div>
+        </div>
+        <div class="flex flex-col items-center text-center">
+          <div class="relative w-8 h-8 rounded-full bg-white border-2 border-[var(--sticky-orange)] text-[var(--sticky-orange)] flex items-center justify-center text-[12px] font-semibold z-10 mb-4">3</div>
+          <div class="text-[13px] font-semibold mb-1">Day 3-7, Review</div>
+          <div class="text-[12px] text-[#656971] leading-[1.45]">Carriers review. We handle any clarifications on your behalf. Zero pings for you.</div>
+        </div>
+        <div class="flex flex-col items-center text-center">
+          <div class="relative w-8 h-8 rounded-full bg-white border-2 border-[var(--sticky-orange)] text-[var(--sticky-orange)] flex items-center justify-center text-[12px] font-semibold z-10 mb-4">4</div>
+          <div class="text-[13px] font-semibold mb-1">Day 8, Provisioned</div>
+          <div class="text-[12px] text-[#656971] leading-[1.45]">Your dedicated long code (or toll-free) is live. Vetted throughput tier assigned.</div>
+        </div>
+        <div class="flex flex-col items-center text-center">
+          <div class="relative w-8 h-8 rounded-full bg-[#0E8157] text-white flex items-center justify-center text-[12px] font-semibold z-10 mb-4"><i data-lucide="check" class="w-4 h-4"></i></div>
+          <div class="text-[13px] font-semibold mb-1">Day 10, First send</div>
+          <div class="text-[12px] text-[#656971] leading-[1.45]">Campaign goes out. 99%+ delivery. You've done effectively nothing.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PRICING TEASER + CTA                         -->
+<!-- ============================================ -->
+<section class="section-y bg-[#FAFAFB] border-t border-[#EDEFF2]">
+  <div class="max-w-[920px] mx-auto container-page-x text-center">
+    <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)] mb-5">
+      <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+      Honest pricing
+    </div>
+    <h2 class="t-display-md tracking-[-0.025em] font-medium mb-4" style="text-wrap:balance">
+      $0.012 per SMS. $0.035 per MMS. <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] t-margot-md pr-1">No</span> markup games.
+    </h2>
+    <p class="t-lead text-[#656971] mb-10 max-w-[640px] mx-auto" style="text-wrap:pretty">
+      What it costs us, plus a fair platform fee. No "credits" system, no rollover expiry, no 3× markup the way other cannabis marketing tools charge. See your exact spend, live, per campaign.
+    </p>
+
+    <div class="flex items-center justify-center gap-3 mb-10">
+      <a href="book-demo.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium gap-1.5 shadow-[0_1px_0_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.2)]">
+        Book a demo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+      <a href="email.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-white text-[#161518] border border-[#E6E8EB] hover:bg-[#F8F9FA] font-medium">
+        See Email builder
+      </a>
+      <a href="index.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg text-[#161518] hover:bg-white font-medium">
+        Back to platform
+      </a>
+    </div>
+
+    <div class="flex items-center justify-center gap-x-6 gap-y-2 text-[12px] text-[#656971] flex-wrap">
+      <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> No setup fee on SMS</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> TCR filing free</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> Month-to-month</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> Cancel at any time</span>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<div class="border-t border-[#EDEFF2] bg-[#FAFAFB]">
+  <div class="container-page py-8 flex flex-col sm:flex-row sm:items-center sm:justify-between text-[12px] text-[#898D94] gap-3">
+    <span>© 2026 Sticky Technologies Inc.</span>
+    <div class="flex items-center gap-5">
+      <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#0E8157]"></i> TCPA aligned</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#0E8157]"></i> CTIA compliant</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 text-[#0E8157]"></i> SOC 2</span>
+      <a href="index.html" class="hover:text-[#161518]">← Back to home</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => { if (window.lucide) window.lucide.createIcons(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Email campaigns · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  html, body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: #fff;
+    color: #161518;
+    font-feature-settings: 'ss01','cv11';
+  }
+  ::selection { background: rgba(236,91,37,0.2); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp .6s cubic-bezier(.22,1,.36,1) both; }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .13s; } .d3 { animation-delay: .21s; } .d4 { animation-delay: .29s; }
+
+  /* Builder canvas mock */
+  .builder-grid-bg {
+    background-image:
+      linear-gradient(#EDEFF2 1px, transparent 1px),
+      linear-gradient(90deg, #EDEFF2 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .block-tile {
+    background: #fff;
+    border: 1px solid #E6E8EB;
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: #27272B; font-weight: 500;
+    cursor: grab;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+  }
+  .block-tile:hover { border-color: #EC5B25; box-shadow: 0 4px 12px -4px rgba(236,91,37,0.2); transform: translateY(-1px); }
+
+  /* Floating hover outline on a "selected" block in canvas */
+  .selected-outline {
+    position: absolute;
+    inset: -2px;
+    border: 2px solid #EC5B25;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  .selected-outline::before {
+    content: 'Hero';
+    position: absolute;
+    top: -22px;
+    left: -2px;
+    background: #EC5B25;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  /* Journey canvas */
+  .journey-bg {
+    background-image: radial-gradient(circle, #E6E8EB 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '';</script>
+<script type="text/babel" src="NavEmbed.jsx"></script>
+</head>
+<body data-screen-label="Email feature page">
+
+<div id="mnav-root"></div>
+
+<!-- ============================================ -->
+<!-- HERO                                         -->
+<!-- ============================================ -->
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(1200px 500px at 50% -10%, rgba(236,91,37,0.12), transparent 60%)"></div>
+  <div class="relative container-page pt-12 md:pt-20 pb-10 md:pb-14">
+    <div class="flex flex-col items-center text-center gap-6 max-w-[920px] mx-auto">
+      <div class="fade-up d1 inline-flex items-center gap-2 text-[12px] font-medium text-[#27272B] bg-white border border-[#E6E8EB] rounded-full pl-2 pr-3.5 py-1 shadow-[0_1px_2px_rgba(17,24,28,0.04)]">
+        <span class="px-1.5 py-0.5 text-[10px] uppercase tracking-wider bg-[var(--sticky-orange)] text-white rounded-full">Email</span>
+        Drag, drop, deliver. Proven at 1,400+ dispensaries.
+      </div>
+
+      <h1 class="fade-up d2 t-display-lg tracking-[-0.035em] font-medium text-[#161518]" style="text-wrap:balance">
+        The email builder your team
+        <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] t-margot-lg pr-2">already</span>
+        knows how to use.
+      </h1>
+
+      <p class="fade-up d3 t-lead text-[#5F5F61] max-w-[720px]" style="text-wrap:pretty">
+        A familiar, intuitive drag-and-drop canvas. Beautiful, cannabis-ready templates. Reliable deliverability and security, tuned for the senders carriers love to filter.
+      </p>
+
+      <div class="fade-up d4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+        <a href="book-demo.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium transition-colors gap-1.5 shadow-[0_1px_0_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.2)]">
+          See it live <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-white text-[#161518] border border-[#E6E8EB] hover:bg-[#F8F9FA] font-medium transition-colors gap-1.5">
+          <i data-lucide="play" class="w-4 h-4"></i> Watch the 90-sec tour
+        </a>
+      </div>
+
+      <div class="fade-up d4 flex items-center gap-6 text-[12px] text-[#656971] pt-2 flex-wrap justify-center">
+        <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> 98.2% avg. inbox placement</div>
+        <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> SPF · DKIM · DMARC handled for you</div>
+        <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> SOC 2 aligned</div>
+      </div>
+    </div>
+
+    <!-- BUILDER MOCK (desktop) -->
+    <div class="mt-16 mx-auto max-w-[1100px] hidden lg:block">
+      <div class="bg-white rounded-[16px] border border-[#E6E8EB] shadow-[0_30px_80px_-20px_rgba(17,24,28,0.18),0_8px_24px_-8px_rgba(17,24,28,0.08)] overflow-hidden">
+        <!-- chrome -->
+        <div class="h-9 border-b border-[#EDEFF2] bg-[#FAFAFB] flex items-center gap-1.5 px-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F57]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#28C840]"></span>
+          <div class="mx-auto text-[11px] text-[#898D94]">app.sticky.co / campaigns / new / builder</div>
+        </div>
+        <!-- builder toolbar -->
+        <div class="h-10 border-b border-[#EDEFF2] flex items-center px-4 gap-3 bg-white">
+          <div class="text-[12px] font-medium">Spring Flower Sale <span class="text-[#898D94] font-normal">· Draft</span></div>
+          <div class="ml-auto flex items-center gap-2">
+            <div class="flex items-center border border-[#E6E8EB] rounded-md p-0.5 bg-white">
+              <button class="h-6 px-2 rounded-sm bg-[#F4F4F6] text-[11px] font-medium flex items-center gap-1"><i data-lucide="monitor" class="w-3 h-3"></i> Desktop</button>
+              <button class="h-6 px-2 rounded-sm text-[11px] text-[#656971] flex items-center gap-1"><i data-lucide="smartphone" class="w-3 h-3"></i> Mobile</button>
+            </div>
+            <div class="h-6 px-2.5 rounded-md border border-[#E6E8EB] text-[11px] flex items-center gap-1.5"><i data-lucide="eye" class="w-3 h-3"></i> Preview</div>
+            <div class="h-6 px-2.5 rounded-md border border-[#E6E8EB] text-[11px] flex items-center gap-1.5"><i data-lucide="flask-conical" class="w-3 h-3"></i> A/B test</div>
+            <div class="h-6 px-2.5 rounded-md bg-[var(--sticky-orange)] text-white text-[11px] font-medium flex items-center gap-1.5">Schedule send</div>
+          </div>
+        </div>
+        <!-- body -->
+        <div class="grid grid-cols-[200px_1fr_220px] min-h-[520px] bg-[#FAFAFB]" data-builder-body>
+          <!-- Block library -->
+          <div class="border-r border-[#EDEFF2] bg-white p-3 flex flex-col gap-2">
+            <div class="text-[10px] uppercase tracking-wider text-[#898D94] font-semibold px-1 mb-1">Content blocks</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <div class="block-tile"><i data-lucide="type" class="w-3 h-3 text-[#656971]"></i>Heading</div>
+              <div class="block-tile"><i data-lucide="align-left" class="w-3 h-3 text-[#656971]"></i>Text</div>
+              <div class="block-tile"><i data-lucide="image" class="w-3 h-3 text-[#656971]"></i>Image</div>
+              <div class="block-tile"><i data-lucide="square-mouse-pointer" class="w-3 h-3 text-[#656971]"></i>Button</div>
+              <div class="block-tile"><i data-lucide="columns-2" class="w-3 h-3 text-[#656971]"></i>Columns</div>
+              <div class="block-tile"><i data-lucide="minus" class="w-3 h-3 text-[#656971]"></i>Divider</div>
+              <div class="block-tile"><i data-lucide="video" class="w-3 h-3 text-[#656971]"></i>Video</div>
+              <div class="block-tile"><i data-lucide="share-2" class="w-3 h-3 text-[#656971]"></i>Social</div>
+            </div>
+            <div class="text-[10px] uppercase tracking-wider text-[#898D94] font-semibold px-1 mt-4 mb-1">Cannabis-ready</div>
+            <div class="grid grid-cols-1 gap-1.5">
+              <div class="block-tile"><i data-lucide="leaf" class="w-3 h-3 text-[var(--sticky-orange)]"></i>Strain product block</div>
+              <div class="block-tile"><i data-lucide="ticket-percent" class="w-3 h-3 text-[var(--sticky-orange)]"></i>Loyalty reward</div>
+              <div class="block-tile"><i data-lucide="shield-check" class="w-3 h-3 text-[var(--sticky-orange)]"></i>Age-gate footer</div>
+            </div>
+          </div>
+
+          <!-- Canvas -->
+          <div class="builder-grid-bg p-8 flex items-start justify-center">
+            <div class="bg-white w-[460px] rounded-md shadow-[0_8px_24px_-8px_rgba(17,24,28,0.12)] overflow-hidden">
+              <!-- Email content -->
+              <div class="relative p-8 text-center" style="background: linear-gradient(135deg, #FFF3EB, #fff);">
+                <div class="selected-outline"></div>
+                <div style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[44px] leading-none mb-3">Spring is here</div>
+                <div class="text-[13px] text-[#656971] max-w-[340px] mx-auto">Fresh drops from Green Leaf Co. Members save 20% this weekend, tap your Sticky Card at checkout.</div>
+              </div>
+              <div class="px-8 pb-6">
+                <div class="grid grid-cols-3 gap-3">
+                  <div class="flex flex-col gap-1.5">
+                    <div class="aspect-square rounded bg-[#F4F4F6]"></div>
+                    <div class="text-[10px] font-semibold text-[#161518]">Blue Dream</div>
+                    <div class="text-[9px] text-[#656971]">Sativa · 22% THC</div>
+                    <div class="text-[10px] font-semibold text-[var(--sticky-orange)]">$38 <span class="line-through text-[#898D94]">$48</span></div>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <div class="aspect-square rounded bg-[#F4F4F6]"></div>
+                    <div class="text-[10px] font-semibold text-[#161518]">Wedding Cake</div>
+                    <div class="text-[9px] text-[#656971]">Indica · 24% THC</div>
+                    <div class="text-[10px] font-semibold text-[var(--sticky-orange)]">$42 <span class="line-through text-[#898D94]">$52</span></div>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <div class="aspect-square rounded bg-[#F4F4F6]"></div>
+                    <div class="text-[10px] font-semibold text-[#161518]">Gelato 41</div>
+                    <div class="text-[9px] text-[#656971]">Hybrid · 26% THC</div>
+                    <div class="text-[10px] font-semibold text-[var(--sticky-orange)]">$45 <span class="line-through text-[#898D94]">$55</span></div>
+                  </div>
+                </div>
+                <button class="mt-5 w-full h-10 bg-[var(--sticky-orange)] text-white text-[12px] font-semibold rounded">Shop spring drops →</button>
+              </div>
+              <div class="px-8 py-4 bg-[#FAFAFB] border-t border-[#EDEFF2] text-center text-[9px] text-[#898D94] leading-relaxed">
+                Green Leaf Co. · 21+ only · For use by adults. Keep out of reach of children.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right rail: properties -->
+          <div class="border-l border-[#EDEFF2] bg-white p-3 flex flex-col gap-3">
+            <div class="text-[10px] uppercase tracking-wider text-[#898D94] font-semibold">Hero block</div>
+            <div class="flex flex-col gap-2">
+              <label class="text-[10px] text-[#656971]">Background</label>
+              <div class="h-7 border border-[#E6E8EB] rounded px-2 flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-sm" style="background:linear-gradient(135deg,#FFF3EB,#fff)"></span>
+                <span class="text-[10px] text-[#27272B]">Gradient / warm</span>
+              </div>
+              <label class="text-[10px] text-[#656971] mt-1">Padding</label>
+              <div class="flex gap-1">
+                <div class="flex-1 h-7 border border-[#E6E8EB] rounded text-[10px] flex items-center justify-center text-[#898D94]">32</div>
+                <div class="flex-1 h-7 border border-[#E6E8EB] rounded text-[10px] flex items-center justify-center text-[#898D94]">32</div>
+              </div>
+              <label class="text-[10px] text-[#656971] mt-1">Heading font</label>
+              <div class="h-7 border border-[#E6E8EB] rounded px-2 text-[10px] text-[#27272B] flex items-center justify-between">
+                Margot Italic <i data-lucide="chevron-down" class="w-3 h-3"></i>
+              </div>
+              <label class="text-[10px] text-[#656971] mt-1">Personalization</label>
+              <div class="h-7 border border-[#EC5B25] rounded bg-[rgba(236,91,37,0.06)] px-2 text-[10px] text-[#27272B] flex items-center gap-1.5">
+                <i data-lucide="at-sign" class="w-3 h-3 text-[#EC5B25]"></i>
+                {{customer.first_name}}
+              </div>
+            </div>
+            <div class="mt-auto pt-3 border-t border-[#EDEFF2] text-[10px] text-[#898D94] leading-relaxed">
+              <div class="flex items-center gap-1 mb-1"><i data-lucide="wand-2" class="w-3 h-3 text-[#EC5B25]"></i><span class="font-medium text-[#27272B]">AI copy helper</span></div>
+              Tighten 30%, make warmer, or rewrite for Gen-Z, one click.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUILDER MOCK (mobile / tablet) -->
+    <div class="mt-10 md:mt-14 lg:hidden mx-auto max-w-[420px] w-full">
+      <div class="bg-white rounded-[16px] border border-[#E6E8EB] shadow-[0_20px_50px_-15px_rgba(17,24,28,0.18)] overflow-hidden">
+        <div class="h-9 border-b border-[#EDEFF2] bg-[#FAFAFB] flex items-center gap-1.5 px-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F57]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#28C840]"></span>
+          <div class="mx-auto text-[10px] text-[#898D94]">Spring Flower Sale · Draft</div>
+        </div>
+        <div class="builder-grid-bg p-5 flex items-start justify-center">
+          <div class="bg-white w-full max-w-[320px] rounded-md shadow-[0_8px_24px_-8px_rgba(17,24,28,0.12)] overflow-hidden">
+            <div class="relative p-6 text-center" style="background: linear-gradient(135deg, #FFF3EB, #fff);">
+              <div class="selected-outline"></div>
+              <div style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[36px] leading-none mb-2">Spring is here</div>
+              <div class="text-[12px] text-[#656971]">Members save 20% this weekend, tap your Sticky Card at checkout.</div>
+            </div>
+            <div class="px-6 pb-5">
+              <div class="grid grid-cols-3 gap-2">
+                <div class="flex flex-col gap-1"><div class="aspect-square rounded bg-[#F4F4F6]"></div><div class="text-[9px] font-semibold">Blue Dream</div><div class="text-[9px] text-[var(--sticky-orange)] font-semibold">$38</div></div>
+                <div class="flex flex-col gap-1"><div class="aspect-square rounded bg-[#F4F4F6]"></div><div class="text-[9px] font-semibold">Wedding Cake</div><div class="text-[9px] text-[var(--sticky-orange)] font-semibold">$42</div></div>
+                <div class="flex flex-col gap-1"><div class="aspect-square rounded bg-[#F4F4F6]"></div><div class="text-[9px] font-semibold">Gelato 41</div><div class="text-[9px] text-[var(--sticky-orange)] font-semibold">$45</div></div>
+              </div>
+              <button class="mt-4 w-full h-9 bg-[var(--sticky-orange)] text-white text-[11px] font-semibold rounded">Shop spring drops →</button>
+            </div>
+            <div class="px-6 py-3 bg-[#FAFAFB] border-t border-[#EDEFF2] text-center text-[8px] text-[#898D94]">21+ only · Keep out of reach of children.</div>
+          </div>
+        </div>
+        <div class="px-4 py-3 border-t border-[#EDEFF2] bg-white flex items-center gap-2 overflow-x-auto">
+          <span class="shrink-0 text-[10px] uppercase tracking-wider text-[#898D94] font-semibold">Blocks</span>
+          <span class="shrink-0 block-tile" style="padding:4px 8px;font-size:11px">Heading</span>
+          <span class="shrink-0 block-tile" style="padding:4px 8px;font-size:11px">Image</span>
+          <span class="shrink-0 block-tile" style="padding:4px 8px;font-size:11px">Strain</span>
+          <span class="shrink-0 block-tile" style="padding:4px 8px;font-size:11px">Loyalty</span>
+        </div>
+      </div>
+      <div class="text-[11px] text-[#898D94] text-center mt-3">Full builder available on desktop, <a href="book-demo.html" class="text-[var(--sticky-orange)] font-medium">book a demo</a> for a live tour.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- FAMILIAR + INTUITIVE                         -->
+<!-- ============================================ -->
+<section class="section-y border-t border-[#EDEFF2]">
+  <div class="container-page">
+    <div class="flex flex-col gap-4 max-w-[720px]">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        If your team has used Mailchimp or AIQ, they already know Sticky.
+      </div>
+      <h2 class="t-display-md tracking-[-0.025em] font-medium" style="text-wrap:balance">A builder that gets out of the way.</h2>
+      <p class="t-lead text-[#656971]" style="text-wrap:pretty">
+        No brittle HTML. No "import a .zip template and pray." Drag blocks. Type copy. Hit send. The whole team, not just the power-user, can ship a campaign on their first day.
+      </p>
+    </div>
+
+    <div class="mt-10 md:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+      <div class="bg-[#FAFAFB] rounded-2xl border border-[#EDEFF2] p-7">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.1)] flex items-center justify-center mb-5"><i data-lucide="mouse-pointer-2" class="w-5 h-5 text-[var(--sticky-orange)]"></i></div>
+        <div class="text-[18px] font-medium mb-1.5">Drag-and-drop, not drag-and-cry.</div>
+        <p class="text-[14px] leading-[1.5] text-[#5F5F61]">The same intuitive canvas your marketer used at their last job. Blocks snap. Columns nest. Undo actually undoes.</p>
+      </div>
+      <div class="bg-[#FAFAFB] rounded-2xl border border-[#EDEFF2] p-7">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.1)] flex items-center justify-center mb-5"><i data-lucide="layers" class="w-5 h-5 text-[var(--sticky-orange)]"></i></div>
+        <div class="text-[18px] font-medium mb-1.5">60+ cannabis-tuned templates.</div>
+        <p class="text-[14px] leading-[1.5] text-[#5F5F61]">Weekend drops. 4/20. Loyalty tier-ups. Compliance-aware age-gate footers built in. Edit in minutes; ship the same day.</p>
+      </div>
+      <div class="bg-[#FAFAFB] rounded-2xl border border-[#EDEFF2] p-7">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.1)] flex items-center justify-center mb-5"><i data-lucide="smartphone" class="w-5 h-5 text-[var(--sticky-orange)]"></i></div>
+        <div class="text-[18px] font-medium mb-1.5">Mobile-first, actually.</div>
+        <p class="text-[14px] leading-[1.5] text-[#5F5F61]">Live desktop/mobile preview toggle. Dark-mode-aware. Renders cleanly in Apple Mail, Gmail, Outlook, and Yahoo, every send.</p>
+      </div>
+      <div class="bg-[#FAFAFB] rounded-2xl border border-[#EDEFF2] p-7">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.1)] flex items-center justify-center mb-5"><i data-lucide="at-sign" class="w-5 h-5 text-[var(--sticky-orange)]"></i></div>
+        <div class="text-[18px] font-medium mb-1.5">Personalization from live POS data.</div>
+        <p class="text-[14px] leading-[1.5] text-[#5F5F61]">First name, favorite strain, loyalty tier, last visit, pulled straight from Dutchie, Treez, or Jane at send time.</p>
+      </div>
+      <div class="bg-[#FAFAFB] rounded-2xl border border-[#EDEFF2] p-7">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.1)] flex items-center justify-center mb-5"><i data-lucide="flask-conical" class="w-5 h-5 text-[var(--sticky-orange)]"></i></div>
+        <div class="text-[18px] font-medium mb-1.5">A/B testing without spreadsheets.</div>
+        <p class="text-[14px] leading-[1.5] text-[#5F5F61]">Test subjects, copy, hero blocks, even send times. Winner auto-sends to the remainder. Revenue delta reported, not just opens.</p>
+      </div>
+      <div class="bg-[#FAFAFB] rounded-2xl border border-[#EDEFF2] p-7">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.1)] flex items-center justify-center mb-5"><i data-lucide="wand-2" class="w-5 h-5 text-[var(--sticky-orange)]"></i></div>
+        <div class="text-[18px] font-medium mb-1.5">AI copy helpers that respect compliance.</div>
+        <p class="text-[14px] leading-[1.5] text-[#5F5F61]">Tighten, rewrite, translate, and the model is trained to never use banned terms in your state. Every suggestion is auditable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- JOURNEYS / AUTOMATIONS                       -->
+<!-- ============================================ -->
+<section class="section-y bg-[#FAFAFB] border-t border-[#EDEFF2]">
+  <div class="container-page">
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-10 lg:gap-16 items-center">
+      <div class="flex flex-col gap-4">
+        <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+          <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+          Campaigns → Journeys
+        </div>
+        <h2 class="t-display-md tracking-[-0.025em] font-medium" style="text-wrap:balance">Not just one-off blasts. Entire customer journeys.</h2>
+        <p class="t-lead text-[#656971]" style="text-wrap:pretty">
+          Welcome series. Abandoned cart. Winback at 30/60/90 days. Post-purchase review requests. Tier-up celebrations. Every email can be a node in a larger automation, branching, delaying, splitting on live POS behavior.
+        </p>
+
+        <div class="mt-4 flex flex-col gap-3">
+          <div class="flex items-start gap-3">
+            <i data-lucide="git-branch" class="w-4 h-4 text-[var(--sticky-orange)] mt-1 shrink-0"></i>
+            <div>
+              <div class="text-[14.5px] font-medium">Visual canvas, not YAML.</div>
+              <div class="text-[13.5px] text-[#656971]">Drag a trigger, drop a delay, connect a send. Your GM can build automations without a developer.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i data-lucide="zap" class="w-4 h-4 text-[var(--sticky-orange)] mt-1 shrink-0"></i>
+            <div>
+              <div class="text-[14.5px] font-medium">Real-time POS triggers.</div>
+              <div class="text-[13.5px] text-[#656971]">Customer skips 14 days? Buys a new category? Hits Gold tier? Fire the journey that moment, not hours later.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i data-lucide="repeat" class="w-4 h-4 text-[var(--sticky-orange)] mt-1 shrink-0"></i>
+            <div>
+              <div class="text-[14.5px] font-medium">Email, SMS, push, one journey.</div>
+              <div class="text-[13.5px] text-[#656971]">Hop channels mid-flow. Send email, wait 48 hours, escalate to SMS if no open, one canvas, one story.</div>
+            </div>
+          </div>
+        </div>
+
+        <a href="playbooks.html" class="mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--sticky-orange)] hover:gap-2.5 transition-all">
+          See Playbooks &middot; the AI that drafts these for you <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+      <!-- Journey canvas mock -->
+      <div class="bg-white rounded-2xl border border-[#E6E8EB] shadow-[0_20px_50px_-15px_rgba(17,24,28,0.15)] overflow-hidden max-w-full">
+        <div class="h-10 border-b border-[#EDEFF2] flex items-center px-4 gap-3 bg-[#FAFAFB]">
+          <div class="text-[12px] font-medium">Abandoned cart · 3-touch · <span class="text-[#0E8157] font-semibold">Live</span></div>
+          <div class="ml-auto text-[11px] text-[#656971]">22.8% open · $4,226 / wk</div>
+        </div>
+        <div class="journey-bg p-4 sm:p-6 relative h-[420px] sm:h-[460px] overflow-x-auto">
+          <svg class="absolute inset-0 w-full h-full" viewBox="0 0 500 460" fill="none" stroke="#C6CED6" stroke-width="1.5">
+            <path d="M250,80 L250,130" />
+            <path d="M250,180 L250,230" />
+            <path d="M250,280 L180,330" />
+            <path d="M250,280 L320,330" />
+          </svg>
+          <!-- Trigger -->
+          <div class="absolute left-1/2 -translate-x-1/2 top-4 w-[220px] bg-white rounded-xl border-2 border-[#1068EF] p-3 shadow-[0_4px_12px_-4px_rgba(16,104,239,0.3)]">
+            <div class="flex items-center gap-2 text-[10px] uppercase tracking-wider text-[#1068EF] font-semibold mb-1"><i data-lucide="zap" class="w-3 h-3"></i> Trigger</div>
+            <div class="text-[13px] font-medium">Cart abandoned &gt; 2 hrs</div>
+            <div class="text-[11px] text-[#898D94] mt-0.5">Source: Dutchie POS · live</div>
+          </div>
+          <!-- Email 1 -->
+          <div class="absolute left-1/2 -translate-x-1/2 top-[130px] w-[220px] bg-white rounded-xl border border-[#E6E8EB] p-3">
+            <div class="flex items-center gap-2 text-[10px] uppercase tracking-wider text-[var(--sticky-orange)] font-semibold mb-1"><i data-lucide="mail" class="w-3 h-3"></i> Email</div>
+            <div class="text-[13px] font-medium">"You left these behind"</div>
+            <div class="text-[11px] text-[#898D94] mt-0.5">2,019 sent · 24.8% open</div>
+          </div>
+          <!-- Delay -->
+          <div class="absolute left-1/2 -translate-x-1/2 top-[230px] w-[160px] bg-white rounded-full border border-dashed border-[#C6CED6] p-2 text-center">
+            <div class="text-[12px] font-medium inline-flex items-center gap-1.5"><i data-lucide="clock" class="w-3 h-3 text-[#656971]"></i> Wait 48 hours</div>
+          </div>
+          <!-- Split condition row -->
+          <div class="absolute left-[40px] top-[330px] w-[200px] bg-white rounded-xl border border-[#E6E8EB] p-3">
+            <div class="flex items-center gap-2 text-[10px] uppercase tracking-wider text-[#0E8157] font-semibold mb-1"><i data-lucide="check" class="w-3 h-3"></i> Opened</div>
+            <div class="text-[13px] font-medium">SMS reminder (−10%)</div>
+            <div class="text-[11px] text-[#898D94] mt-0.5">Exit after purchase</div>
+          </div>
+          <div class="absolute right-[40px] top-[330px] w-[200px] bg-white rounded-xl border border-[#E6E8EB] p-3">
+            <div class="flex items-center gap-2 text-[10px] uppercase tracking-wider text-[#898D94] font-semibold mb-1"><i data-lucide="x" class="w-3 h-3"></i> No open</div>
+            <div class="text-[13px] font-medium">Push · wallet card</div>
+            <div class="text-[11px] text-[#898D94] mt-0.5">In-store only (geo-fenced)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- DELIVERABILITY + SECURITY                    -->
+<!-- ============================================ -->
+<section class="section-y bg-[#161518] text-white border-t border-[#EDEFF2] relative overflow-hidden">
+  <div class="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(236,91,37,0.2), transparent 70%)"></div>
+  <div class="relative container-page">
+    <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-14 items-start">
+      <div>
+        <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)] mb-5">
+          <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+          Deliverability &amp; security
+        </div>
+        <h2 class="t-display-md tracking-[-0.025em] font-medium mb-5" style="text-wrap:balance">
+          The inbox is a <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] t-margot-md pr-1">hostile</span> place for cannabis senders.
+        </h2>
+        <p class="t-lead text-white/65 max-w-[600px]" style="text-wrap:pretty">
+          Generic ESPs weren't built for the scrutiny your industry faces. Sticky ships with warmed IP pools, per-domain reputation monitoring, and authentication configured before your first campaign, so you land in the primary tab instead of promotions or spam.
+        </p>
+        <div class="mt-8 md:mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
+          <div>
+            <div class="flex items-center gap-2 text-[14px] font-medium mb-1"><i data-lucide="check" class="w-4 h-4 text-[var(--sticky-orange)]"></i>SPF · DKIM · DMARC</div>
+            <div class="text-[13.5px] text-white/60 pl-6">Configured on onboarding by our deliverability team. No DNS ticket wars with IT.</div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 text-[14px] font-medium mb-1"><i data-lucide="check" class="w-4 h-4 text-[var(--sticky-orange)]"></i>Warmed IPs for cannabis</div>
+            <div class="text-[13.5px] text-white/60 pl-6">Separate sender pools per vertical. Your reputation isn't pooled with some unrelated SaaS.</div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 text-[14px] font-medium mb-1"><i data-lucide="check" class="w-4 h-4 text-[var(--sticky-orange)]"></i>Real-time reputation alerts</div>
+            <div class="text-[13.5px] text-white/60 pl-6">If Gmail or Apple tightens on you, we catch it in minutes, not after your next Monday blast.</div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 text-[14px] font-medium mb-1"><i data-lucide="check" class="w-4 h-4 text-[var(--sticky-orange)]"></i>Bounce &amp; complaint scrubbing</div>
+            <div class="text-[13.5px] text-white/60 pl-6">Auto-suppress hard bounces, complaints, and repeat non-openers. Your list stays clean, your reputation stays up.</div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 text-[14px] font-medium mb-1"><i data-lucide="shield-check" class="w-4 h-4 text-[var(--sticky-orange)]"></i>SOC 2 Type II</div>
+            <div class="text-[13.5px] text-white/60 pl-6">Full audit available. Encrypted at rest &amp; in transit. Role-based access &amp; audit logs on everything.</div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 text-[14px] font-medium mb-1"><i data-lucide="scale" class="w-4 h-4 text-[var(--sticky-orange)]"></i>State compliance baked in</div>
+            <div class="text-[13.5px] text-white/60 pl-6">I-502, AUMA, OMMA + more. Age-gate footers, banned-term checks, and send-time enforcement.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Score card -->
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur">
+        <div class="flex items-center justify-between mb-5">
+          <div class="text-[12px] uppercase tracking-wider text-white/60 font-semibold">Your deliverability score</div>
+          <div class="flex items-center gap-1 text-[10px] text-[#0E8157] bg-[#0E8157]/15 px-2 py-0.5 rounded-full font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#0E8157]"></span> Live
+          </div>
+        </div>
+        <div class="flex items-end gap-2 mb-6">
+          <div class="text-[72px] leading-none font-medium tabular-nums">98.2</div>
+          <div class="text-[18px] text-white/50 pb-2">/100</div>
+          <div class="ml-auto pb-3 text-[12px] text-[#22c55e]">▲ +0.4 vs last week</div>
+        </div>
+        <div class="flex flex-col gap-3">
+          <div>
+            <div class="flex items-center justify-between text-[12px] mb-1"><span class="text-white/70">Inbox placement</span><span class="tabular-nums font-medium">98.2%</span></div>
+            <div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-[#22c55e]" style="width:98.2%"></div></div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between text-[12px] mb-1"><span class="text-white/70">Auth coverage (SPF/DKIM/DMARC)</span><span class="tabular-nums font-medium">100%</span></div>
+            <div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-[#22c55e]" style="width:100%"></div></div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between text-[12px] mb-1"><span class="text-white/70">Domain reputation</span><span class="tabular-nums font-medium">High</span></div>
+            <div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-[#22c55e]" style="width:94%"></div></div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between text-[12px] mb-1"><span class="text-white/70">Bounce rate</span><span class="tabular-nums font-medium">0.4%</span></div>
+            <div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-[#22c55e]" style="width:6%"></div></div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between text-[12px] mb-1"><span class="text-white/70">Complaint rate</span><span class="tabular-nums font-medium">0.02%</span></div>
+            <div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-[#22c55e]" style="width:3%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- CTA                                          -->
+<!-- ============================================ -->
+<section class="section-y border-t border-[#EDEFF2]">
+  <div class="max-w-[920px] mx-auto container-page-x text-center">
+    <h2 class="t-display-md tracking-[-0.025em] font-medium mb-4" style="text-wrap:balance">
+      Ship your first campaign in under an
+      <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] t-margot-md pr-1">hour.</span>
+    </h2>
+    <p class="t-lead text-[#656971] mb-8 max-w-[600px] mx-auto" style="text-wrap:pretty">
+      Book a 30-minute demo and we'll design a real campaign for your store on the call, strain products, loyalty block, compliance footer, the works.
+    </p>
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+      <a href="book-demo.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium gap-1.5 shadow-[0_1px_0_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.2)]">
+        Book a demo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+      <a href="index.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-white text-[#161518] border border-[#E6E8EB] hover:bg-[#F8F9FA] font-medium">
+        Explore the full platform
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<div class="border-t border-[#EDEFF2] bg-[#FAFAFB]">
+  <div class="container-page py-8 flex flex-col sm:flex-row sm:items-center sm:justify-between text-[12px] text-[#898D94] gap-3">
+    <span>© 2026 Sticky Technologies Inc.</span>
+    <div class="flex items-center gap-5">
+      <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#0E8157]"></i> SOC 2 aligned</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 text-[#0E8157]"></i> HIPAA-aware</span>
+      <a href="index.html" class="hover:text-[#161518]">← Back to home</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => { if (window.lucide) window.lucide.createIcons(); });
+</script>
+</body>
+</html>

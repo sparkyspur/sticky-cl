@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Developers · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '';</script>
+<script type="text/babel" src="NavEmbed.jsx"></script>
+<style>
+  html, body { font-family: 'Inter Tight', -apple-system, sans-serif; background: #fff; color: #161518; font-feature-settings: 'ss01','cv11'; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  ::selection { background: rgba(236,91,37,0.2); }
+  :root { --sticky-orange: #EC5B25; --sticky-orange-deep: #B84510; --ink: #161518; }
+
+  /* Hero gradient grid */
+  .hero-grid {
+    background-image:
+      radial-gradient(1200px 500px at 50% 0%, rgba(236,91,37,0.08), transparent 70%),
+      linear-gradient(to right, rgba(22,21,24,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(22,21,24,0.05) 1px, transparent 1px);
+    background-size: auto, 56px 56px, 56px 56px;
+    background-position: center top;
+  }
+  .hero-fade { mask-image: linear-gradient(to bottom, black 60%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%); }
+
+  /* Code shell */
+  .code-shell { background: #0F1115; border: 1px solid #20232A; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px -25px rgba(17,24,28,0.4); }
+  .code-bar { background: linear-gradient(#181B21, #14161B); border-bottom: 1px solid #20232A; }
+  .code-body { font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; padding: 18px 22px; color: #DDE2E8; overflow-x: auto; white-space: pre; }
+  .tok-key { color: #82AAFF; }
+  .tok-str { color: #B5E48C; }
+  .tok-num { color: #FFB570; }
+  .tok-com { color: #6E7681; font-style: italic; }
+  .tok-prop { color: #C9D1D9; }
+  .tok-meth { color: #EC5B25; }
+  .tok-fn { color: #FFD23F; }
+
+  .lang-tab { padding: 6px 12px; font-size: 12px; font-family: 'JetBrains Mono', monospace; color: #768390; cursor: pointer; border-bottom: 2px solid transparent; }
+  .lang-tab.active { color: #fff; border-bottom-color: var(--sticky-orange); }
+
+  /* Stat ticker */
+  @keyframes scrollX { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .ticker { animation: scrollX 60s linear infinite; }
+  .ticker:hover { animation-play-state: paused; }
+
+  /* Status pill */
+  @keyframes ping { 0%,100% { box-shadow: 0 0 0 0 rgba(14,129,87,0.6); } 50% { box-shadow: 0 0 0 6px rgba(14,129,87,0); } }
+  .status-dot { animation: ping 2s ease-out infinite; }
+
+  /* Form */
+  .field input, .field textarea, .field select {
+    width: 100%; padding: 11px 14px; font-size: 14px;
+    border: 1px solid #E6E8EB; border-radius: 9px; background: #fff;
+    transition: border-color .15s, box-shadow .15s;
+    font-family: inherit;
+  }
+  .field textarea { resize: vertical; min-height: 92px; }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    outline: none; border-color: var(--sticky-orange);
+    box-shadow: 0 0 0 3px rgba(236,91,37,0.15);
+  }
+  .field label { display:block; font-size: 12.5px; font-weight: 500; color: #27272B; margin-bottom: 5px; }
+  .field .hint { font-size: 11.5px; color: #898D94; margin-top: 4px; }
+
+  .checkpill {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 12px 14px; border: 1px solid #E6E8EB; border-radius: 10px;
+    cursor: pointer; transition: all .15s; background: #fff;
+  }
+  .checkpill:hover { border-color: #161518; }
+  .checkpill input { margin-top: 2px; accent-color: var(--sticky-orange); }
+  .checkpill input:checked + div .label { color: var(--sticky-orange-deep); }
+  .checkpill:has(input:checked) { border-color: var(--sticky-orange); background: rgba(236,91,37,0.04); }
+
+  /* SDK pill */
+  .sdk-pill { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #20232A; background: #14161B; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #DDE2E8; }
+
+  /* Roadmap dot */
+  .road-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+  .road-shipped { background: #0E8157; box-shadow: 0 0 0 3px rgba(14,129,87,0.15); }
+  .road-progress { background: var(--sticky-orange); box-shadow: 0 0 0 3px rgba(236,91,37,0.18); }
+  .road-planned { background: #C9CDD3; box-shadow: 0 0 0 3px rgba(201,205,211,0.3); }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Card hover lift */
+  .lift { transition: transform .2s, box-shadow .2s, border-color .2s; }
+  .lift:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -16px rgba(17,24,28,0.16); border-color: #161518; }
+
+  /* Inline reference */
+  .inline-ref { font-family: 'JetBrains Mono', monospace; font-size: 0.92em; padding: 1px 6px; background: rgba(22,21,24,0.06); border-radius: 4px; }
+</style>
+</head>
+<body data-screen-label="Developer portal">
+
+<div id="mnav-root"></div>
+
+<!-- ───────  HERO  ─────── -->
+<section class="hero-grid border-b border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6 pt-20 pb-24 hero-fade">
+    <div class="flex items-center gap-2 mb-6 reveal in">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#E6E8EB] text-[12px] font-medium">
+        <span class="status-dot w-1.5 h-1.5 rounded-full bg-[#0E8157]"></span>
+        All systems operational &middot; 99.98% uptime · 30 days
+      </div>
+      <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#E6E8EB] text-[12px] mono">
+        <span class="text-[#898D94]">v1</span>
+        <span class="text-[#0F62FE]">·</span>
+        <span class="text-[#27272B]">api.sticky.co</span>
+      </div>
+    </div>
+
+    <h1 class="text-[64px] md:text-[80px] tracking-[-0.035em] font-medium leading-[0.96] max-w-[920px] mb-6" style="text-wrap:balance">
+      Build on the loyalty layer<br />
+      <span class="text-[var(--sticky-orange)]">cannabis ops actually trust.</span>
+    </h1>
+    <p class="text-[18px] md:text-[20px] text-[#27272B] leading-[1.55] max-w-[680px] mb-9" style="text-wrap:pretty">
+      A REST API, signed webhooks, and SDKs for Node, Python, Ruby, and Go.
+      Sandbox keys are free, production access is approval-gated, because cannabis means
+      strict compliance.
+    </p>
+
+    <div class="flex flex-wrap items-center gap-3 mb-12">
+      <a href="#signup" class="inline-flex items-center gap-2 h-12 px-6 rounded-lg bg-[#161518] text-white text-[14.5px] font-medium hover:bg-[var(--sticky-orange)] transition-colors">
+        Request developer access <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+      <a href="api-docs.html" class="inline-flex items-center gap-2 h-12 px-6 rounded-lg border border-[#E6E8EB] text-[14.5px] font-medium hover:border-[#161518] transition-colors">
+        <i data-lucide="book-open" class="w-4 h-4"></i> Browse API reference
+      </a>
+      <a href="#sdks" class="inline-flex items-center gap-2 h-12 px-4 text-[14px] text-[#656971] hover:text-[#161518]">
+        Or grab an SDK &darr;
+      </a>
+    </div>
+
+    <!-- Hero code preview -->
+    <div class="grid md:grid-cols-[1fr_360px] gap-6 max-w-[1080px]">
+      <div class="code-shell">
+        <div class="code-bar flex items-center gap-1 px-4 py-2.5">
+          <span class="lang-tab active">Node</span>
+          <span class="lang-tab">Python</span>
+          <span class="lang-tab">Ruby</span>
+          <span class="lang-tab">Go</span>
+          <span class="lang-tab">cURL</span>
+          <div class="ml-auto flex items-center gap-2 text-[11px] text-[#768390] mono">
+            <i data-lucide="terminal" class="w-3.5 h-3.5"></i> example.js
+          </div>
+        </div>
+<pre class="code-body"><span class="tok-com">// Push a sale event, a customer just bought 2 pre-rolls</span>
+<span class="tok-key">import</span> Sticky <span class="tok-key">from</span> <span class="tok-str">'@sticky/node'</span>;
+<span class="tok-key">const</span> sticky = <span class="tok-key">new</span> <span class="tok-fn">Sticky</span>(process.env.<span class="tok-prop">STICKY_KEY</span>);
+
+<span class="tok-key">await</span> sticky.<span class="tok-meth">events</span>.<span class="tok-meth">create</span>({
+  <span class="tok-prop">type</span>: <span class="tok-str">'order.completed'</span>,
+  <span class="tok-prop">customer_id</span>: <span class="tok-str">'cus_8K2xQp'</span>,
+  <span class="tok-prop">amount_cents</span>: <span class="tok-num">14400</span>,
+  <span class="tok-prop">items</span>: [{ <span class="tok-prop">sku</span>: <span class="tok-str">'cd-pre-1g-1'</span>, <span class="tok-prop">qty</span>: <span class="tok-num">2</span> }]
+});
+<span class="tok-com">// → triggers points award + tier eval + journey enrollment</span>
+<span class="tok-com">// → fires `customer.tier_changed` webhook if applicable</span></pre>
+      </div>
+
+      <div class="bg-[#FAFAFB] border border-[#EDEFF2] rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="text-[11px] uppercase tracking-[0.12em] font-semibold text-[#898D94] mb-3">What you get</div>
+          <ul class="space-y-3 text-[13.5px]">
+            <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] mt-0.5 shrink-0"></i><span>Sandbox + production environments</span></li>
+            <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] mt-0.5 shrink-0"></i><span>HMAC-signed webhooks with 24h retry</span></li>
+            <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] mt-0.5 shrink-0"></i><span>Native wallet pass minting</span></li>
+            <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] mt-0.5 shrink-0"></i><span>Test phone numbers, no real SMS sent</span></li>
+            <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] mt-0.5 shrink-0"></i><span>Direct Slack to a real engineer</span></li>
+          </ul>
+        </div>
+        <div class="mt-6 pt-5 border-t border-[#E6E8EB] flex items-center gap-3 text-[12px] text-[#656971]">
+          <i data-lucide="clock" class="w-4 h-4"></i>
+          <span>Sandbox approval typically <strong class="text-[#161518]">&lt; 2 business days</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live ticker -->
+  <div class="bg-[#161518] text-white overflow-hidden border-t border-[#20232A]">
+    <div class="flex items-center gap-2 px-6 py-3 max-w-[1240px] mx-auto text-[11px] uppercase tracking-[0.14em] text-white/50 font-semibold">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#0E8157] status-dot"></span>
+      Live API activity, last 60s
+    </div>
+    <div class="overflow-hidden whitespace-nowrap pb-3">
+      <div class="ticker inline-flex gap-8 mono text-[12px] text-white/70">
+        <!-- duplicated for seamless loop -->
+        <span><span class="text-[#0E8157]">200</span> POST /v1/events <span class="text-white/40">8ms</span></span>
+        <span><span class="text-[#0E8157]">200</span> POST /v1/passes <span class="text-white/40">22ms</span></span>
+        <span><span class="text-[#0E8157]">200</span> GET /v1/customers/cus_8K2xQp <span class="text-white/40">4ms</span></span>
+        <span><span class="text-[#0E8157]">201</span> POST /v1/webhooks <span class="text-white/40">11ms</span></span>
+        <span><span class="text-[#0E8157]">200</span> POST /v1/events <span class="text-white/40">7ms</span></span>
+        <span><span class="text-[#FFB570]">429</span> POST /v1/messages <span class="text-white/40">retry-after 1s</span></span>
+        <span><span class="text-[#0E8157]">200</span> GET /v1/segments <span class="text-white/40">14ms</span></span>
+        <span><span class="text-[#0E8157]">200</span> POST /v1/passes/push <span class="text-white/40">31ms</span></span>
+        <span><span class="text-[#0E8157]">200</span> POST /v1/events <span class="text-white/40">9ms</span></span>
+        <span><span class="text-[#0E8157]">204</span> DELETE /v1/customers/cus_8K2xQp <span class="text-white/40">12ms</span></span>
+        <!-- repeat -->
+        <span><span class="text-[#0E8157]">200</span> POST /v1/events <span class="text-white/40">8ms</span></span>
+        <span><span class="text-[#0E8157]">200</span> POST /v1/passes <span class="text-white/40">22ms</span></span>
+        <span><span class="text-[#0E8157]">200</span> GET /v1/customers/cus_8K2xQp <span class="text-white/40">4ms</span></span>
+        <span><span class="text-[#0E8157]">201</span> POST /v1/webhooks <span class="text-white/40">11ms</span></span>
+        <span><span class="text-[#0E8157]">200</span> POST /v1/events <span class="text-white/40">7ms</span></span>
+        <span><span class="text-[#FFB570]">429</span> POST /v1/messages <span class="text-white/40">retry-after 1s</span></span>
+        <span><span class="text-[#0E8157]">200</span> GET /v1/segments <span class="text-white/40">14ms</span></span>
+        <span><span class="text-[#0E8157]">200</span> POST /v1/passes/push <span class="text-white/40">31ms</span></span>
+        <span><span class="text-[#0E8157]">200</span> POST /v1/events <span class="text-white/40">9ms</span></span>
+        <span><span class="text-[#0E8157]">204</span> DELETE /v1/customers/cus_8K2xQp <span class="text-white/40">12ms</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────  CAPABILITIES  ─────── -->
+<section class="py-24 border-b border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="max-w-[680px] mb-14">
+      <div class="text-[12px] uppercase tracking-[0.14em] font-semibold text-[var(--sticky-orange)] mb-3">Surface area</div>
+      <h2 class="text-[40px] md:text-[52px] tracking-[-0.025em] font-medium leading-[1.05]" style="text-wrap:balance">Everything you can read, write, and listen to.</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <!-- Customers -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-6 bg-white">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-9 h-9 rounded-lg bg-[#161518] flex items-center justify-center"><i data-lucide="user-circle-2" class="w-4 h-4 text-white"></i></div>
+          <div class="text-[15px] font-medium">Customers</div>
+        </div>
+        <p class="text-[13.5px] text-[#656971] leading-[1.55] mb-4">Phone-first identity, points, tier, consent, and metadata. Idempotent upserts. PII redaction on demand.</p>
+        <div class="space-y-1.5 text-[12px] mono">
+          <div><span class="text-[#0F62FE] font-semibold">GET</span> <span class="text-[#27272B]">/v1/customers</span></div>
+          <div><span class="text-[#0E8157] font-semibold">POST</span> <span class="text-[#27272B]">/v1/customers</span></div>
+          <div><span class="text-[#0F62FE] font-semibold">GET</span> <span class="text-[#27272B]">/v1/customers/&#123;id&#125;</span></div>
+          <div><span class="text-[#D73A2C] font-semibold">DEL</span> <span class="text-[#27272B]">/v1/customers/&#123;id&#125;</span></div>
+        </div>
+      </div>
+
+      <!-- Events -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-6 bg-white">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-9 h-9 rounded-lg bg-[#161518] flex items-center justify-center"><i data-lucide="zap" class="w-4 h-4 text-white"></i></div>
+          <div class="text-[15px] font-medium">Events</div>
+        </div>
+        <p class="text-[13.5px] text-[#656971] leading-[1.55] mb-4">Push orders, visits, referrals. Sticky handles points, tier eval, and journey enrollment server-side.</p>
+        <div class="space-y-1.5 text-[12px] mono">
+          <div><span class="text-[#0E8157] font-semibold">POST</span> <span class="text-[#27272B]">/v1/events</span></div>
+          <div><span class="text-[#0F62FE] font-semibold">GET</span> <span class="text-[#27272B]">/v1/events</span></div>
+          <div class="text-[#898D94]">12 event types &middot; ~8ms p50</div>
+        </div>
+      </div>
+
+      <!-- Wallet -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-6 bg-white">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-9 h-9 rounded-lg bg-[#161518] flex items-center justify-center"><i data-lucide="wallet" class="w-4 h-4 text-white"></i></div>
+          <div class="text-[15px] font-medium">Wallet passes</div>
+        </div>
+        <p class="text-[13.5px] text-[#656971] leading-[1.55] mb-4">Mint Apple Wallet &amp; Google Wallet passes. Push live updates that hit the lock screen in seconds.</p>
+        <div class="space-y-1.5 text-[12px] mono">
+          <div><span class="text-[#0E8157] font-semibold">POST</span> <span class="text-[#27272B]">/v1/passes</span></div>
+          <div><span class="text-[#0E8157] font-semibold">POST</span> <span class="text-[#27272B]">/v1/passes/&#123;id&#125;/push</span></div>
+          <div class="text-[#898D94]">Apple + Google native</div>
+        </div>
+      </div>
+
+      <!-- Messaging -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-6 bg-white">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-9 h-9 rounded-lg bg-[#161518] flex items-center justify-center"><i data-lucide="send" class="w-4 h-4 text-white"></i></div>
+          <div class="text-[15px] font-medium">Messaging</div>
+        </div>
+        <p class="text-[13.5px] text-[#656971] leading-[1.55] mb-4">Send transactional email and SMS through Sticky's compliance layer. TCPA, quiet hours, and STOP all enforced.</p>
+        <div class="space-y-1.5 text-[12px] mono">
+          <div><span class="text-[#0E8157] font-semibold">POST</span> <span class="text-[#27272B]">/v1/messages/email</span></div>
+          <div><span class="text-[#0E8157] font-semibold">POST</span> <span class="text-[#27272B]">/v1/messages/sms</span></div>
+          <div class="text-[#898D94]">Compliance-checked at send</div>
+        </div>
+      </div>
+
+      <!-- Segments -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-6 bg-white">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-9 h-9 rounded-lg bg-[#161518] flex items-center justify-center"><i data-lucide="users" class="w-4 h-4 text-white"></i></div>
+          <div class="text-[15px] font-medium">Segments</div>
+        </div>
+        <p class="text-[13.5px] text-[#656971] leading-[1.55] mb-4">Read computed segments, evaluate a customer against rules, or trigger custom recompute on-demand.</p>
+        <div class="space-y-1.5 text-[12px] mono">
+          <div><span class="text-[#0F62FE] font-semibold">GET</span> <span class="text-[#27272B]">/v1/segments</span></div>
+          <div><span class="text-[#0E8157] font-semibold">POST</span> <span class="text-[#27272B]">/v1/segments/&#123;id&#125;/eval</span></div>
+        </div>
+      </div>
+
+      <!-- Webhooks -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-6 bg-white">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-9 h-9 rounded-lg bg-[#161518] flex items-center justify-center"><i data-lucide="webhook" class="w-4 h-4 text-white"></i></div>
+          <div class="text-[15px] font-medium">Webhooks</div>
+        </div>
+        <p class="text-[13.5px] text-[#656971] leading-[1.55] mb-4">Subscribe to 24 event types. HMAC signed, exponential backoff, full delivery log per endpoint.</p>
+        <div class="space-y-1.5 text-[12px] mono">
+          <div><span class="text-[#0E8157] font-semibold">POST</span> <span class="text-[#27272B]">/v1/webhooks</span></div>
+          <div><span class="text-[#0F62FE] font-semibold">GET</span> <span class="text-[#27272B]">/v1/webhooks/log</span></div>
+          <div class="text-[#898D94]">24 event types</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────  WEBHOOKS DEEP DIVE  ─────── -->
+<section class="py-24 bg-[#FAFAFB] border-b border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6 grid md:grid-cols-[1.1fr_1fr] gap-14 items-center">
+    <div>
+      <div class="text-[12px] uppercase tracking-[0.14em] font-semibold text-[var(--sticky-orange)] mb-3">Webhooks</div>
+      <h2 class="text-[40px] md:text-[52px] tracking-[-0.025em] font-medium leading-[1.05] mb-5" style="text-wrap:balance">Listen to what your customers actually do.</h2>
+      <p class="text-[16px] text-[#656971] leading-[1.6] mb-7" style="text-wrap:pretty">
+        We sign every webhook with HMAC-SHA256 in the <span class="inline-ref">Sticky-Signature</span> header.
+        Failed deliveries retry 6 times over 24 hours with exponential backoff.
+        Replay any event from the dashboard or via <span class="inline-ref">/v1/webhooks/log</span>.
+      </p>
+      <div class="grid grid-cols-2 gap-2 mb-7">
+        <div class="px-3 py-2 rounded-lg bg-white border border-[#E6E8EB] text-[12.5px] mono">customer.created</div>
+        <div class="px-3 py-2 rounded-lg bg-white border border-[#E6E8EB] text-[12.5px] mono">customer.tier_changed</div>
+        <div class="px-3 py-2 rounded-lg bg-white border border-[#E6E8EB] text-[12.5px] mono">order.completed</div>
+        <div class="px-3 py-2 rounded-lg bg-white border border-[#E6E8EB] text-[12.5px] mono">pass.installed</div>
+        <div class="px-3 py-2 rounded-lg bg-white border border-[#E6E8EB] text-[12.5px] mono">journey.entered</div>
+        <div class="px-3 py-2 rounded-lg bg-white border border-[#E6E8EB] text-[12.5px] mono">message.delivered</div>
+      </div>
+      <a href="api-docs.html#create-webhook" class="inline-flex items-center gap-2 text-[14px] font-medium text-[#161518] hover:text-[var(--sticky-orange)]">
+        See full event taxonomy <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+
+    <div class="code-shell">
+      <div class="code-bar flex items-center px-4 py-2.5">
+        <span class="lang-tab active">Verify signature</span>
+        <span class="lang-tab">Payload</span>
+        <div class="ml-auto text-[11px] text-[#768390] mono">Node.js</div>
+      </div>
+<pre class="code-body"><span class="tok-key">import</span> crypto <span class="tok-key">from</span> <span class="tok-str">'crypto'</span>;
+
+<span class="tok-key">export function</span> <span class="tok-fn">verifySticky</span>(req, secret) {
+  <span class="tok-key">const</span> sig = req.headers[<span class="tok-str">'sticky-signature'</span>];
+  <span class="tok-key">const</span> body = req.rawBody;
+
+  <span class="tok-key">const</span> expected = crypto
+    .<span class="tok-meth">createHmac</span>(<span class="tok-str">'sha256'</span>, secret)
+    .<span class="tok-meth">update</span>(body)
+    .<span class="tok-meth">digest</span>(<span class="tok-str">'hex'</span>);
+
+  <span class="tok-key">if</span> (!crypto.<span class="tok-meth">timingSafeEqual</span>(
+    Buffer.<span class="tok-meth">from</span>(sig),
+    Buffer.<span class="tok-meth">from</span>(expected)
+  )) <span class="tok-key">throw new</span> <span class="tok-fn">Error</span>(<span class="tok-str">'invalid signature'</span>);
+
+  <span class="tok-key">return</span> JSON.<span class="tok-meth">parse</span>(body);
+}</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ───────  SDKs  ─────── -->
+<section id="sdks" class="py-24 border-b border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex flex-wrap items-end justify-between gap-6 mb-10">
+      <div>
+        <div class="text-[12px] uppercase tracking-[0.14em] font-semibold text-[var(--sticky-orange)] mb-3">Official SDKs</div>
+        <h2 class="text-[40px] md:text-[48px] tracking-[-0.025em] font-medium leading-[1.05]">Pick your stack.</h2>
+      </div>
+      <a href="https://github.com/" class="inline-flex items-center gap-2 text-[14px] font-medium text-[#161518] hover:text-[var(--sticky-orange)]">
+        <i data-lucide="github" class="w-4 h-4"></i> View all on GitHub
+      </a>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Node -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-5 bg-white">
+        <div class="flex items-center justify-between mb-4">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#3C873A"><path d="M11.998 24c-.321 0-.641-.084-.922-.247l-2.936-1.737c-.438-.245-.224-.332-.08-.383.585-.203.703-.25 1.328-.604.065-.037.151-.023.218.017l2.256 1.339a.295.295 0 00.272 0l8.795-5.076a.276.276 0 00.134-.238V6.921a.283.283 0 00-.137-.244l-8.791-5.072a.273.273 0 00-.271 0L3.075 6.68a.277.277 0 00-.139.241v10.15a.27.27 0 00.139.234l2.409 1.392c1.307.654 2.108-.116 2.108-.89V7.787c0-.142.114-.253.256-.253h1.115c.139 0 .255.111.255.253v10.021c0 1.745-.95 2.745-2.604 2.745-.508 0-.909 0-2.026-.551L2.28 18.675a1.856 1.856 0 01-.922-1.604V6.921c0-.659.353-1.275.922-1.603L11.077.235a1.92 1.92 0 011.845 0l8.794 5.083c.57.329.924.944.924 1.603v10.15c0 .659-.354 1.275-.924 1.604l-8.794 5.078c-.28.163-.6.247-.924.247z"/></svg>
+          <div class="text-[10.5px] mono text-[#898D94]">v3.4.1</div>
+        </div>
+        <div class="text-[15px] font-medium mb-1">@sticky/node</div>
+        <div class="text-[12px] text-[#656971] mb-4">TypeScript-first, fully typed events &amp; webhooks.</div>
+        <div class="sdk-pill"><i data-lucide="terminal" class="w-3.5 h-3.5 text-[#768390]"></i><span><span class="text-[#FFD23F]">npm</span> install @sticky/node</span></div>
+      </div>
+
+      <!-- Python -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-5 bg-white">
+        <div class="flex items-center justify-between mb-4">
+          <svg class="w-8 h-8" viewBox="0 0 24 24"><path fill="#306998" d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.42 3.35-3.42h5.766s3.24.052 3.24-3.148V3.202S18.28 0 11.914 0zM8.708 1.85a1.06 1.06 0 011.062 1.058 1.06 1.06 0 01-1.062 1.058 1.06 1.06 0 01-1.062-1.058A1.06 1.06 0 018.707 1.85z"/><path fill="#FFD43B" d="M12.087 24c6.094 0 5.713-2.656 5.713-2.656l-.006-2.752H11.98v-.826h8.124s3.9.445 3.9-5.735c0-6.18-3.404-5.96-3.404-5.96h-2.03v2.867s.109 3.42-3.35 3.42H9.453s-3.24-.052-3.24 3.148v5.292S5.722 24 12.087 24zm3.206-1.85a1.06 1.06 0 01-1.062-1.058c0-.585.476-1.058 1.062-1.058a1.06 1.06 0 011.062 1.058 1.06 1.06 0 01-1.062 1.058z"/></svg>
+          <div class="text-[10.5px] mono text-[#898D94]">v2.8.0</div>
+        </div>
+        <div class="text-[15px] font-medium mb-1">sticky-python</div>
+        <div class="text-[12px] text-[#656971] mb-4">Sync &amp; async clients, full type stubs.</div>
+        <div class="sdk-pill"><i data-lucide="terminal" class="w-3.5 h-3.5 text-[#768390]"></i><span><span class="text-[#FFD23F]">pip</span> install sticky</span></div>
+      </div>
+
+      <!-- Ruby -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-5 bg-white">
+        <div class="flex items-center justify-between mb-4">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#CC342D"><path d="M20.156.083l3.748 3.74-9.808 9.808-3.748-3.74L20.156.083zM4.6 17.7L1.5 24l6.32-3.085L4.6 17.7zm6.064-7.84L0 22.5l11.5-3.5 5.835-5.84-3.74-3.748zm12.99-7.92L24 0l-3.74.083L20.156.083l-1.46 1.46 4.957-1.45z"/></svg>
+          <div class="text-[10.5px] mono text-[#898D94]">v1.6.2</div>
+        </div>
+        <div class="text-[15px] font-medium mb-1">sticky-ruby</div>
+        <div class="text-[12px] text-[#656971] mb-4">Rails-friendly, idiomatic Ruby blocks.</div>
+        <div class="sdk-pill"><i data-lucide="terminal" class="w-3.5 h-3.5 text-[#768390]"></i><span><span class="text-[#FFD23F]">gem</span> install sticky</span></div>
+      </div>
+
+      <!-- Go -->
+      <div class="lift rounded-2xl border border-[#E6E8EB] p-5 bg-white">
+        <div class="flex items-center justify-between mb-4">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#00ADD8"><path d="M1.811 10.231c-.047 0-.058-.023-.035-.059l.246-.315c.023-.035.081-.058.128-.058h4.172c.046 0 .058.034.035.07l-.199.303c-.023.035-.081.07-.116.07zM.047 11.306c-.047 0-.058-.023-.035-.058l.245-.316c.023-.035.082-.058.128-.058h5.328c.047 0 .07.035.058.07l-.093.28c-.012.046-.058.07-.105.07zm2.828 1.075c-.047 0-.059-.035-.035-.07l.163-.292c.023-.035.07-.07.117-.07h2.337c.047 0 .07.035.07.082l-.023.28c0 .047-.047.082-.082.082zm12.129-2.36c-.737.187-1.241.327-1.965.514-.176.046-.187.058-.34-.117-.174-.199-.303-.327-.548-.444-.737-.362-1.45-.257-2.115.175-.795.514-1.205 1.275-1.193 2.22.011.935.654 1.706 1.577 1.835.795.105 1.46-.175 1.985-.77.105-.13.198-.27.315-.434H10.59c-.245 0-.304-.152-.222-.35.152-.362.432-.97.596-1.273a.315.315 0 01.292-.187h4.253c-.023.316-.023.631-.07.947a4.983 4.983 0 01-.958 2.29c-.841 1.11-1.94 1.8-3.33 1.986-1.146.152-2.209-.07-3.143-.77-.866-.654-1.357-1.52-1.485-2.595-.151-1.274.222-2.419.993-3.424.83-1.086 1.928-1.776 3.272-2.02 1.098-.2 2.15-.07 3.096.571.62.41 1.063.97 1.357 1.648.07.105.023.164-.117.2m3.868 6.461c-1.064-.024-2.034-.328-2.852-1.029a3.665 3.665 0 01-1.262-2.255c-.21-1.32.152-2.489.947-3.529.853-1.122 1.881-1.706 3.272-1.951 1.193-.21 2.314-.094 3.33.595.923.63 1.496 1.484 1.648 2.605.198 1.578-.257 2.863-1.345 3.962-.771.783-1.718 1.273-2.805 1.495-.315.06-.63.07-.933.107zm2.78-4.72c-.011-.153-.011-.27-.034-.387-.21-1.157-1.274-1.81-2.384-1.554-1.087.245-1.788.935-2.045 2.033-.21.912.234 1.835 1.075 2.21.643.28 1.286.244 1.905-.07.923-.48 1.425-1.228 1.484-2.232z"/></svg>
+          <div class="text-[10.5px] mono text-[#898D94]">v1.2.4</div>
+        </div>
+        <div class="text-[15px] font-medium mb-1">go-sticky</div>
+        <div class="text-[12px] text-[#656971] mb-4">Zero-allocation event ingestion.</div>
+        <div class="sdk-pill"><i data-lucide="terminal" class="w-3.5 h-3.5 text-[#768390]"></i><span><span class="text-[#FFD23F]">go get</span> sticky.co/go</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────  ROADMAP / CHANGELOG  ─────── -->
+<section id="changelog" class="py-24 border-b border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6 grid md:grid-cols-[280px_1fr] gap-14">
+    <div class="md:sticky md:top-24 md:self-start">
+      <div class="text-[12px] uppercase tracking-[0.14em] font-semibold text-[var(--sticky-orange)] mb-3">What's shipping</div>
+      <h2 class="text-[34px] tracking-[-0.02em] font-medium leading-[1.1] mb-4" style="text-wrap:balance">Public roadmap &amp; changelog.</h2>
+      <p class="text-[14px] text-[#656971] leading-[1.6] mb-5">We ship something every Friday. Subscribe to changelog updates and get the diff in your inbox.</p>
+      <div class="flex gap-2">
+        <input type="email" placeholder="dev@yourbrand.com" class="flex-1 px-3 py-2 text-[13px] border border-[#E6E8EB] rounded-lg focus:outline-none focus:border-[var(--sticky-orange)]" />
+        <button class="px-4 py-2 bg-[#161518] text-white text-[13px] rounded-lg hover:bg-[var(--sticky-orange)] transition-colors">Subscribe</button>
+      </div>
+    </div>
+
+    <div class="space-y-3">
+      <!-- Group: This week -->
+      <div class="text-[10.5px] uppercase tracking-[0.14em] font-semibold text-[#898D94] mb-2">Apr 28 · This week</div>
+
+      <div class="rounded-xl border border-[#E6E8EB] p-5 flex gap-4">
+        <div class="road-dot road-shipped"></div>
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+            <div class="text-[15px] font-medium">Idempotency keys for <span class="inline-ref">/v1/events</span></div>
+            <span class="text-[10px] uppercase tracking-[0.1em] font-semibold bg-[#0E8157]/10 text-[#0E8157] px-2 py-0.5 rounded-full">Shipped</span>
+          </div>
+          <p class="text-[13.5px] text-[#656971] leading-[1.55]">Pass an <span class="inline-ref">Idempotency-Key</span> header on event creation. Replays return the original response, so retries from a failing webhook handler are safe.</p>
+          <div class="mt-3 flex items-center gap-3 text-[11.5px] text-[#898D94]"><span class="mono">v1.42.0</span> &middot; <a href="api-docs.html" class="hover:text-[#161518]">View in docs</a></div>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-[#E6E8EB] p-5 flex gap-4">
+        <div class="road-dot road-shipped"></div>
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+            <div class="text-[15px] font-medium">Wallet pass templates API</div>
+            <span class="text-[10px] uppercase tracking-[0.1em] font-semibold bg-[#0E8157]/10 text-[#0E8157] px-2 py-0.5 rounded-full">Shipped</span>
+          </div>
+          <p class="text-[13.5px] text-[#656971] leading-[1.55]">Define re-usable Apple/Google pass templates programmatically. Mint passes from a template ID instead of duplicating layout JSON.</p>
+          <div class="mt-3 flex items-center gap-3 text-[11.5px] text-[#898D94]"><span class="mono">v1.41.0</span></div>
+        </div>
+      </div>
+
+      <!-- Group: In progress -->
+      <div class="text-[10.5px] uppercase tracking-[0.14em] font-semibold text-[#898D94] mt-8 mb-2">In progress</div>
+
+      <div class="rounded-xl border border-[#E6E8EB] p-5 flex gap-4">
+        <div class="road-dot road-progress"></div>
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+            <div class="text-[15px] font-medium">GraphQL endpoint (beta)</div>
+            <span class="text-[10px] uppercase tracking-[0.1em] font-semibold bg-[var(--sticky-orange)]/15 text-[var(--sticky-orange-deep)] px-2 py-0.5 rounded-full">Beta · invite-only</span>
+          </div>
+          <p class="text-[13.5px] text-[#656971] leading-[1.55]">Read-only at first. Useful for building dashboards that aggregate customers + events + segments without three round trips. Want in?</p>
+          <div class="mt-3 flex items-center gap-3 text-[11.5px]"><a href="#signup" class="text-[var(--sticky-orange)] hover:underline">Request beta access &rarr;</a></div>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-[#E6E8EB] p-5 flex gap-4">
+        <div class="road-dot road-progress"></div>
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+            <div class="text-[15px] font-medium">Java SDK</div>
+            <span class="text-[10px] uppercase tracking-[0.1em] font-semibold bg-[var(--sticky-orange)]/15 text-[var(--sticky-orange-deep)] px-2 py-0.5 rounded-full">In progress</span>
+          </div>
+          <p class="text-[13.5px] text-[#656971] leading-[1.55]">For our enterprise customers running on Spring Boot. Targeting May ship.</p>
+        </div>
+      </div>
+
+      <!-- Group: Planned -->
+      <div class="text-[10.5px] uppercase tracking-[0.14em] font-semibold text-[#898D94] mt-8 mb-2">Planned · Q3</div>
+
+      <div class="rounded-xl border border-[#E6E8EB] p-5 flex gap-4">
+        <div class="road-dot road-planned"></div>
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+            <div class="text-[15px] font-medium">OAuth 2.0 for partner apps</div>
+            <span class="text-[10px] uppercase tracking-[0.1em] font-semibold bg-[#C9CDD3]/40 text-[#27272B] px-2 py-0.5 rounded-full">Planned</span>
+          </div>
+          <p class="text-[13.5px] text-[#656971] leading-[1.55]">Build apps that operators can install across their workspaces, standard OAuth 2.0 with scoped permissions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────  SIGN-UP FORM  ─────── -->
+<section id="signup" class="py-24 bg-[#161518] text-white relative overflow-hidden">
+  <div class="absolute inset-0 opacity-30 pointer-events-none" style="background:radial-gradient(800px 400px at 80% 0%, rgba(236,91,37,0.4), transparent 60%)"></div>
+  <div class="max-w-[1100px] mx-auto px-6 grid md:grid-cols-[1fr_1.2fr] gap-14 items-start relative">
+    <div>
+      <div class="text-[12px] uppercase tracking-[0.14em] font-semibold text-[var(--sticky-orange)] mb-3">Request access</div>
+      <h2 class="text-[44px] md:text-[56px] tracking-[-0.025em] font-medium leading-[1.05] mb-5" style="text-wrap:balance">Tell us what you're building.</h2>
+      <p class="text-[16px] text-white/70 leading-[1.6] mb-7" style="text-wrap:pretty">
+        Why we approve manually: cannabis APIs touch real customer PII, real consent records,
+        and real wallet passes that go in real wallets. We want to know your name before we hand over the keys.
+      </p>
+
+      <div class="space-y-4 text-[14px]">
+        <div class="flex gap-3"><div class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center shrink-0"><span class="mono text-[12px]">1</span></div><div><div class="font-medium mb-0.5">Submit this form</div><div class="text-white/55 text-[13px]">2 minutes. We just want context.</div></div></div>
+        <div class="flex gap-3"><div class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center shrink-0"><span class="mono text-[12px]">2</span></div><div><div class="font-medium mb-0.5">A real engineer reviews it</div><div class="text-white/55 text-[13px]">Usually within 1 business day, max 2.</div></div></div>
+        <div class="flex gap-3"><div class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center shrink-0"><span class="mono text-[12px]">3</span></div><div><div class="font-medium mb-0.5">You get sandbox keys + a Slack invite</div><div class="text-white/55 text-[13px]">Build whatever you want against test data.</div></div></div>
+        <div class="flex gap-3"><div class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center shrink-0"><span class="mono text-[12px]">4</span></div><div><div class="font-medium mb-0.5">Production access when you're ready</div><div class="text-white/55 text-[13px]">Quick compliance review, no contract gating.</div></div></div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-white/10 text-[12.5px] text-white/45">
+        Questions? Email <a href="mailto:devs@sticky.co" class="text-white hover:text-[var(--sticky-orange)]">devs@sticky.co</a> or jump in our <a href="#" class="text-white hover:text-[var(--sticky-orange)]">Discord</a>.
+      </div>
+    </div>
+
+    <!-- Form card -->
+    <div class="bg-white text-[#161518] rounded-2xl p-7 md:p-9 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.5)]">
+      <form id="devForm" class="space-y-5">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="field"><label>First name</label><input type="text" required placeholder="Sam" /></div>
+          <div class="field"><label>Last name</label><input type="text" required placeholder="Garcia" /></div>
+        </div>
+        <div class="field"><label>Work email</label><input type="email" required placeholder="sam@yourbrand.com" /><div class="hint">We'll send your sandbox key here.</div></div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="field"><label>Company / project</label><input type="text" required placeholder="Yourbrand Tech" /></div>
+          <div class="field"><label>Role</label>
+            <select>
+              <option>Engineer</option>
+              <option>Tech lead / EM</option>
+              <option>Product manager</option>
+              <option>Founder / CTO</option>
+              <option>Agency / consultant</option>
+              <option>Researcher</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>What are you building? <span class="text-[#898D94] font-normal">- 1 sentence is fine</span></label>
+          <textarea required placeholder="A POS plugin for Cova that pushes loyalty points to Sticky in real-time…"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[12.5px] font-medium text-[#27272B] mb-2.5">Which surfaces do you need? <span class="text-[#898D94] font-normal">(select all)</span></label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="checkpill"><input type="checkbox" checked /><div><div class="label text-[13.5px] font-medium">Customers &amp; events</div><div class="text-[11.5px] text-[#656971]">Read/write loyalty data</div></div></label>
+            <label class="checkpill"><input type="checkbox" /><div><div class="label text-[13.5px] font-medium">Wallet passes</div><div class="text-[11.5px] text-[#656971]">Mint &amp; push updates</div></div></label>
+            <label class="checkpill"><input type="checkbox" /><div><div class="label text-[13.5px] font-medium">Webhooks</div><div class="text-[11.5px] text-[#656971]">Subscribe to events</div></div></label>
+            <label class="checkpill"><input type="checkbox" /><div><div class="label text-[13.5px] font-medium">Messaging</div><div class="text-[11.5px] text-[#656971]">Programmatic email/SMS</div></div></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Your relationship to a licensed dispensary</label>
+          <select required>
+            <option value="">Select one…</option>
+            <option>I work for a licensed dispensary</option>
+            <option>I'm building a tool a licensed dispensary will install</option>
+            <option>I'm an agency with dispensary clients</option>
+            <option>Research / academic project (no real customer data)</option>
+            <option>Other</option>
+          </select>
+          <div class="hint">Required for compliance. We won't share this with anyone.</div>
+        </div>
+
+        <label class="flex items-start gap-2.5 text-[12.5px] text-[#656971] leading-[1.5]">
+          <input type="checkbox" required class="mt-0.5 accent-[var(--sticky-orange)]" />
+          <span>I agree to the <a href="pricing.html" class="text-[#161518] underline">Developer Terms</a> and understand sandbox keys may not be used to send messages to real consumer phone numbers.</span>
+        </label>
+
+        <button type="submit" id="submitBtn" class="w-full inline-flex items-center justify-center gap-2 h-12 px-6 rounded-lg bg-[#161518] text-white text-[14.5px] font-medium hover:bg-[var(--sticky-orange)] transition-colors">
+          Submit application <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+
+        <div class="text-center text-[12px] text-[#898D94] pt-1">
+          Already approved? <a href="api-docs.html" class="text-[#161518] hover:text-[var(--sticky-orange)] font-medium">Open API reference &rarr;</a>
+        </div>
+      </form>
+
+      <div id="successState" class="hidden text-center py-6">
+        <div class="w-14 h-14 rounded-full bg-[#0E8157]/10 flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="check" class="w-6 h-6 text-[#0E8157]"></i>
+        </div>
+        <div class="text-[24px] tracking-[-0.015em] font-medium mb-2">Application received.</div>
+        <p class="text-[14px] text-[#656971] leading-[1.55] mb-5 max-w-[360px] mx-auto" style="text-wrap:pretty">We'll review and reply to your inbox within 2 business days. The API reference will unlock automatically once approved.</p>
+        <a href="api-docs.html" class="inline-flex items-center gap-2 h-10 px-5 rounded-lg border border-[#E6E8EB] text-[13.5px] font-medium hover:border-[#161518]">Browse the docs while you wait <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────  FOOTER STRIP  ─────── -->
+<footer class="bg-white py-10 border-t border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6 flex flex-wrap items-center justify-between gap-4 text-[13px] text-[#656971]">
+    <div class="flex items-center gap-2">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#0E8157] status-dot"></span>
+      <a href="#" class="hover:text-[#161518]">status.sticky.co</a>
+      <span class="text-[#C9CDD3]">·</span>
+      <span>API v1 · 99.98% uptime · 30 days</span>
+    </div>
+    <div class="flex items-center gap-5">
+      <a href="api-docs.html" class="hover:text-[#161518]">Docs</a>
+      <a href="#changelog" class="hover:text-[#161518]">Changelog</a>
+      <a href="https://github.com/" class="hover:text-[#161518] flex items-center gap-1.5"><i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub</a>
+      <a href="mailto:devs@sticky.co" class="hover:text-[#161518]">devs@sticky.co</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const refresh = () => window.lucide?.createIcons();
+  refresh(); setInterval(refresh, 1000);
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Lang tab toggling (visual only, single sample per group)
+  document.querySelectorAll('.code-bar').forEach(bar => {
+    bar.querySelectorAll('.lang-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        bar.querySelectorAll('.lang-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+  });
+
+  // Form submit → set localStorage + show success
+  const form = document.getElementById('devForm');
+  const success = document.getElementById('successState');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    localStorage.setItem('sticky_dev_status', 'pending');
+    form.classList.add('hidden');
+    success.classList.remove('hidden');
+    refresh();
+    window.scrollTo({ top: success.getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth' });
+  });
+
+  // If already submitted/approved, show success state on load when targeting #signup
+  const status = localStorage.getItem('sticky_dev_status');
+  if (status && location.hash === '#signup') {
+    form.classList.add('hidden');
+    success.classList.remove('hidden');
+    if (status === 'approved') {
+      document.querySelector('#successState .text-\\[24px\\]').textContent = "You're approved.";
+      document.querySelector('#successState p').textContent = "Welcome aboard. The API reference is fully unlocked, go build something.";
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Help Center · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '';</script>
+<script type="text/babel" src="NavEmbed.jsx"></script>
+<style>
+  html, body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: #fff;
+    color: #161518;
+    font-feature-settings: 'ss01','cv11';
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  ::selection { background: rgba(236,91,37,0.2); }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s, transform .55s; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Demo card */
+  .demo-card { transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s, border-color .25s; }
+  .demo-card:hover { transform: translateY(-2px); border-color: #161518; box-shadow: 0 18px 30px -16px rgba(17,24,28,0.18); }
+  .demo-card:hover .play-btn { transform: scale(1.06); background: #EC5B25; color: #fff; }
+  .demo-card:hover .play-btn i { transform: translateX(1px); }
+  .play-btn { transition: all .25s; }
+  .play-btn i { transition: transform .25s; }
+
+  /* Track card */
+  .track-card { transition: transform .25s, border-color .25s, box-shadow .25s; }
+  .track-card:hover { transform: translateY(-3px); border-color: #161518; }
+
+  /* Sticky sidebar offset for nav */
+  .cat-sticky { top: 88px; }
+
+  /* Search input focus ring */
+  .search-input:focus-within { border-color: #161518; box-shadow: 0 0 0 4px rgba(22,21,24,0.07); }
+
+  /* Modal */
+  .modal-bg {
+    background: rgba(11,12,14,0.72);
+    backdrop-filter: blur(8px);
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .modal-shell { animation: modalIn .22s cubic-bezier(.22,1,.36,1) both; }
+
+  /* Subtle dot grid for hero bg */
+  .dot-grid {
+    background-image: radial-gradient(rgba(17,24,28,0.07) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Category color helpers (set via inline style, but we use these for thumbnails) */
+  .cat-thumb {
+    position: relative;
+    aspect-ratio: 16/9;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cat-thumb::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 18% 20%, rgba(255,255,255,0.18), transparent 35%),
+      radial-gradient(circle at 90% 90%, rgba(0,0,0,0.18), transparent 40%);
+  }
+  .cat-thumb::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Active category highlight, brand orange, AA-compliant */
+  .cat-active {
+    background: #B84510; color: #fff;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 6px 14px -6px rgba(184,69,16,0.45);
+  }
+  .cat-active i { opacity: 1 !important; color: #fff !important; }
+  .cat-active span:first-of-type,
+  .cat-active span { color: #fff !important; }
+  .cat-active .cat-count {
+    background: rgba(255,255,255,0.22); color: #fff;
+  }
+
+  /* Hide scrollbar in modal iframe area */
+  .modal-shell iframe { display: block; }
+
+  /* Progress bar shimmer */
+  @keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+  .shimmer-bar {
+    background: linear-gradient(90deg, #EC5B25 0%, #FF8A55 40%, #EC5B25 80%);
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+</style>
+</head>
+<body data-screen-label="Help Center">
+
+<div id="mnav-root"></div>
+
+<!-- ─────────────────────────  HERO  ───────────────────────── -->
+<section class="relative overflow-hidden border-b border-[#EDEFF2]">
+  <div class="absolute inset-0 dot-grid pointer-events-none opacity-60"></div>
+  <div class="absolute inset-x-0 -top-32 h-[420px] pointer-events-none" style="background: radial-gradient(900px 360px at 50% 0%, rgba(236,91,37,0.10), transparent 60%);"></div>
+
+  <div class="relative max-w-[1240px] mx-auto px-6 pt-20 pb-14">
+    <div class="flex flex-col items-center text-center gap-6 max-w-[820px] mx-auto">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium text-[#27272B] bg-white border border-[#E6E8EB] rounded-full pl-2 pr-3.5 py-1 shadow-[0_1px_2px_rgba(17,24,28,0.04)]">
+        <span class="px-1.5 py-0.5 text-[10px] uppercase tracking-wider bg-[var(--sticky-orange)] text-white rounded-full">Library</span>
+        17 step-by-step product demos, new ones every week
+      </div>
+
+      <h1 class="text-[68px] leading-[1.0] tracking-[-0.032em] font-medium" style="text-wrap: balance;">
+        Learn Sticky in <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[88px] align-middle">an afternoon</span>.
+      </h1>
+      <p class="text-[19px] leading-[1.5] text-[#5F5F61] max-w-[620px]" style="text-wrap: pretty;">
+        Every screen, every workflow, explained in 1&ndash;3 minute interactive walk-throughs you can pause, rewind, and click through yourself. No 40-minute Looms. No PDF manuals.
+      </p>
+
+      <!-- Search -->
+      <div class="search-input mt-3 w-full max-w-[560px] h-[58px] rounded-xl border border-[#E6E8EB] bg-white flex items-center gap-3 px-4 transition-all">
+        <i data-lucide="search" class="w-5 h-5 text-[#898D94] shrink-0"></i>
+        <input id="demoSearch" type="text" placeholder="Search 'create a segment', 'verify domain', 'SMS template'…" class="flex-1 outline-none bg-transparent text-[15px] placeholder:text-[#898D94]" />
+        <kbd class="text-[11px] mono bg-[#F4F4F6] text-[#656971] rounded px-1.5 py-0.5 border border-[#E6E8EB]">/</kbd>
+      </div>
+
+      <!-- Quick links -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mt-1">
+        <span class="text-[12px] text-[#898D94]">Most-watched:</span>
+        <button class="quick-pill" data-pill="navigate the Sticky dashboard">Navigate the dashboard</button>
+        <button class="quick-pill" data-pill="verify your email sending">Verify your domain</button>
+        <button class="quick-pill" data-pill="create a customer segment">Create a segment</button>
+        <button class="quick-pill" data-pill="rewards program">Rewards program</button>
+      </div>
+
+      <!-- Stats strip -->
+      <div class="grid grid-cols-4 gap-8 mt-10 w-full max-w-[680px] text-center">
+        <div>
+          <div class="text-[28px] font-medium tracking-tight tabular-nums">17</div>
+          <div class="text-[12px] text-[#898D94] mt-0.5">interactive demos</div>
+        </div>
+        <div>
+          <div class="text-[28px] font-medium tracking-tight tabular-nums">2.4 <span class="text-[14px] text-[#898D94]">min</span></div>
+          <div class="text-[12px] text-[#898D94] mt-0.5">avg. length</div>
+        </div>
+        <div>
+          <div class="text-[28px] font-medium tracking-tight tabular-nums">6</div>
+          <div class="text-[12px] text-[#898D94] mt-0.5">categories</div>
+        </div>
+        <div>
+          <div class="text-[28px] font-medium tracking-tight tabular-nums">8 <span class="text-[14px] text-[#898D94]">min</span></div>
+          <div class="text-[12px] text-[#898D94] mt-0.5">avg. response time</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .quick-pill {
+    height: 30px; padding: 0 12px;
+    font-size: 12px; font-weight: 500;
+    border-radius: 999px;
+    border: 1px solid #E6E8EB;
+    background: white;
+    color: #27272B;
+    transition: all .15s;
+    cursor: pointer;
+  }
+  .quick-pill:hover { background: #F4F4F6; border-color: #C9CDD4; }
+</style>
+
+<!-- ─────────────────────────  CURATED TRACKS  ───────────────────────── -->
+<section class="max-w-[1240px] mx-auto px-6 py-20">
+  <div class="flex items-end justify-between gap-6 mb-10">
+    <div class="max-w-[640px]">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)] mb-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        Start here
+      </div>
+      <h2 class="text-[40px] leading-[1.05] tracking-[-0.025em] font-medium" style="text-wrap: balance;">
+        Three guided paths, picked by the team that onboards 100+ stores a year.
+      </h2>
+    </div>
+    <a href="#library" class="hidden md:inline-flex items-center gap-1.5 text-[14px] font-medium text-[#27272B] hover:text-[var(--sticky-orange)] transition-colors">
+      Browse all <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <!-- Track 1 -->
+    <a href="#track-first-week" class="track-card relative rounded-2xl border border-[#E6E8EB] bg-white p-7 flex flex-col gap-5 overflow-hidden">
+      <div class="absolute top-0 right-0 w-32 h-32 pointer-events-none" style="background: radial-gradient(120px 120px at 100% 0%, rgba(236,91,37,0.16), transparent 70%);"></div>
+      <div class="flex items-center justify-between">
+        <div class="text-[10px] mono uppercase tracking-[0.14em] text-[#898D94]">Track 01</div>
+        <div class="text-[10px] mono text-[#27272B] bg-[#F4F4F6] rounded px-2 py-1">~14 min total</div>
+      </div>
+      <div>
+        <div class="text-[22px] leading-[1.15] font-medium tracking-[-0.015em] mb-1">First week on Sticky</div>
+        <div class="text-[13px] text-[#656971] leading-snug">For brand-new admins. Domain verified, team invited, first campaign sent, before lunch.</div>
+      </div>
+      <div class="flex flex-col gap-1.5 text-[13px] text-[#27272B]">
+        <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#F4F4F6] flex items-center justify-center text-[9px] mono">1</span> Navigate the dashboard</div>
+        <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#F4F4F6] flex items-center justify-center text-[9px] mono">2</span> Verify your email domain</div>
+        <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#F4F4F6] flex items-center justify-center text-[9px] mono">3</span> Configure SMS sending</div>
+        <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#F4F4F6] flex items-center justify-center text-[9px] mono">4</span> Invite your team</div>
+        <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#F4F4F6] flex items-center justify-center text-[9px] mono">5</span> Send your first campaign</div>
+      </div>
+      <div class="flex items-center justify-between mt-1 pt-4 border-t border-[#EDEFF2]">
+        <div class="text-[11px] text-[#898D94]">5 demos &middot; required for Sticky Academy</div>
+        <div class="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--sticky-orange)]">Start <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></div>
+      </div>
+    </a>
+
+    <!-- Track 2 -->
+    <a href="#track-marketer" class="track-card relative rounded-2xl border border-[#E6E8EB] bg-white p-7 flex flex-col gap-5 overflow-hidden">
+      <div class="absolute top-0 right-0 w-32 h-32 pointer-events-none" style="background: radial-gradient(120px 120px at 100% 0%, rgba(91,91,214,0.16), transparent 70%);"></div>
+      <div class="flex items-center justify-between">
+        <div class="text-[10px] mono uppercase tracking-[0.14em] text-[#898D94]">Track 02</div>
+        <div class="text-[10px] mono text-[#27272B] bg-[#F4F4F6] rounded px-2 py-1">~22 min total</div>
+      </div>
+      <div>
+        <div class="text-[22px] leading-[1.15] font-medium tracking-[-0.015em] mb-1">The marketing operator</div>
+        <div class="text-[13px] text-[#656971] leading-snug">Day-to-day workflow for the person actually shipping the campaigns. Every customer + template + send.</div>
+      </div>
+      <div class="flex flex-col gap-1.5 text-[13px] text-[#27272B]">
+        <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#F4F4F6] flex items-center justify-center text-[9px] mono">1</span> Add &amp; import customers</div>
+        <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#F4F4F6] flex items-center justify-center text-[9px] mono">2</span> Build a customer segment</div>
+        <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#F4F4F6] flex items-center justify-center text-[9px] mono">3</span> Create email + SMS templates</div>
+        <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#F4F4F6] flex items-center justify-center text-[9px] mono">4</span> Schedule a multi-channel campaign</div>
+        <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#F4F4F6] flex items-center justify-center text-[9px] mono">5</span> Clone winners &amp; iterate</div>
+      </div>
+      <div class="flex items-center justify-between mt-1 pt-4 border-t border-[#EDEFF2]">
+        <div class="text-[11px] text-[#898D94]">8 demos &middot; specialization track</div>
+        <div class="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--sticky-orange)]">Start <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></div>
+      </div>
+    </a>
+
+    <!-- Track 3 -->
+    <a href="#track-loyalty" class="track-card relative rounded-2xl border border-[#E6E8EB] bg-white p-7 flex flex-col gap-5 overflow-hidden">
+      <div class="absolute top-0 right-0 w-32 h-32 pointer-events-none" style="background: radial-gradient(120px 120px at 100% 0%, rgba(14,129,87,0.16), transparent 70%);"></div>
+      <div class="flex items-center justify-between">
+        <div class="text-[10px] mono uppercase tracking-[0.14em] text-[#898D94]">Track 03</div>
+        <div class="text-[10px] mono text-[#27272B] bg-[#F4F4F6] rounded px-2 py-1">~9 min total</div>
+      </div>
+      <div>
+        <div class="text-[22px] leading-[1.15] font-medium tracking-[-0.015em] mb-1">Loyalty &amp; retention</div>
+        <div class="text-[13px] text-[#656971] leading-snug">Wallet-based loyalty, segments off real spend data, profile views your budtenders will actually use.</div>
+      </div>
+      <div class="flex flex-col gap-1.5 text-[13px] text-[#27272B]">
+        <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#F4F4F6] flex items-center justify-center text-[9px] mono">1</span> Build a customer segment</div>
+        <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#F4F4F6] flex items-center justify-center text-[9px] mono">2</span> View customer profiles</div>
+        <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#F4F4F6] flex items-center justify-center text-[9px] mono">3</span> Create a rewards program</div>
+      </div>
+      <div class="flex items-center justify-between mt-1 pt-4 border-t border-[#EDEFF2]">
+        <div class="text-[11px] text-[#898D94]">3 demos &middot; specialization track</div>
+        <div class="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--sticky-orange)]">Start <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ─────────────────────────  LIBRARY  ───────────────────────── -->
+<section id="library" class="border-t border-[#EDEFF2] bg-[#FAFAFB]">
+  <div class="max-w-[1240px] mx-auto px-6 py-20">
+    <div class="mb-12 max-w-[640px]">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)] mb-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        Full library
+      </div>
+      <h2 class="text-[40px] leading-[1.05] tracking-[-0.025em] font-medium" style="text-wrap: balance;">
+        Every demo, organized exactly the way the dashboard is.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-[220px_1fr] gap-10" id="libGrid">
+      <!-- Sidebar -->
+      <aside class="cat-sticky sticky self-start">
+        <div class="text-[10.5px] uppercase tracking-[0.12em] font-semibold text-[#898D94] mb-3 px-3">Categories</div>
+        <nav id="catNav" class="flex flex-col gap-0.5 text-[13.5px]">
+          <!-- Filled in by JS -->
+        </nav>
+        <div class="mt-6 pt-5 border-t border-[#E6E8EB] mx-3">
+          <div class="text-[11px] text-[#898D94] mb-2">Filter by length</div>
+          <div class="flex flex-wrap gap-1.5" id="lengthFilter">
+            <button data-len="all" class="len-pill active">All</button>
+            <button data-len="2" class="len-pill">≤2 min</button>
+            <button data-len="5" class="len-pill">≤5 min</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Demos -->
+      <div id="demoSections" class="flex flex-col gap-14">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+
+    <div id="emptyState" class="hidden text-center py-20">
+      <div class="w-12 h-12 rounded-full bg-white border border-[#E6E8EB] flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="search-x" class="w-5 h-5 text-[#898D94]"></i>
+      </div>
+      <div class="text-[16px] font-medium">No demos match your search.</div>
+      <div class="text-[13px] text-[#898D94] mt-1">Try a different keyword, or <button onclick="document.getElementById('demoSearch').value='';filterDemos();" class="text-[var(--sticky-orange)] hover:underline">clear the search</button>.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cat-link {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px; border-radius: 8px;
+    color: #27272B;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .cat-link:hover { background: white; }
+  .cat-link.cat-active:hover { background: #9F3A0D; color: #fff; }
+  .cat-link i { width: 14px; height: 14px; opacity: 0.7; }
+  .cat-link .cat-count {
+    margin-left: auto;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    background: white;
+    color: #898D94;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px solid #E6E8EB;
+  }
+
+  .len-pill {
+    height: 26px; padding: 0 10px;
+    font-size: 11px; font-weight: 500;
+    font-family: 'JetBrains Mono', monospace;
+    border-radius: 999px;
+    border: 1px solid #E6E8EB;
+    background: white;
+    color: #656971;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .len-pill.active { background: #161518; color: white; border-color: #161518; }
+  .len-pill:hover:not(.active) { background: #F4F4F6; }
+</style>
+
+<!-- ─────────────────────────  STICKY ACADEMY  ───────────────────────── -->
+<section class="bg-[#0B0C0E] text-white relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(800px 360px at 80% 20%, rgba(236,91,37,0.18), transparent 60%);"></div>
+  <div class="absolute inset-0 pointer-events-none opacity-[0.07]" style="background-image: linear-gradient(to right, rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.4) 1px, transparent 1px); background-size: 56px 56px;"></div>
+
+  <div class="relative max-w-[1240px] mx-auto px-6 py-24">
+    <div class="grid md:grid-cols-[1fr_440px] gap-14 items-start">
+      <!-- Left: copy + reqs -->
+      <div>
+        <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-white/70 mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--sticky-orange)]"></span>
+          Sticky Academy
+        </div>
+        <h2 class="text-[48px] leading-[1.0] tracking-[-0.028em] font-medium mb-5" style="text-wrap: balance;">
+          Get certified. Get listed. <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[60px] align-middle">Get hired.</span>
+        </h2>
+        <p class="text-[18px] leading-[1.5] text-white/65 max-w-[560px] mb-10" style="text-wrap: pretty;">
+          Sticky Academy is our free certification program for cannabis marketing operators. Finish the requirements below, pass a 10-question practical exam, and you&rsquo;ll be listed in our public operator directory, the one our 1,400+ dispensary clients hire from when they need help.
+        </p>
+
+        <!-- Requirements -->
+        <div class="rounded-2xl border border-white/12 bg-white/[0.03] p-6 mb-6">
+          <div class="text-[11px] uppercase tracking-[0.12em] text-white/50 mb-4">Path to certification</div>
+          <ul class="flex flex-col gap-4">
+            <li class="flex items-start gap-4">
+              <div class="w-7 h-7 rounded-full bg-[var(--sticky-orange)]/20 border border-[var(--sticky-orange)]/40 flex items-center justify-center shrink-0 mt-0.5">
+                <span class="text-[12px] mono font-semibold text-[var(--sticky-orange)]">1</span>
+              </div>
+              <div>
+                <div class="text-[15px] font-medium mb-0.5">Complete <a href="#track-first-week" class="text-[var(--sticky-orange)] hover:underline">First week on Sticky</a></div>
+                <div class="text-[13px] text-white/55 leading-snug">5 demos covering domain verification, SMS setup, team invites, and your first campaign. ~14 min.</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-7 h-7 rounded-full bg-[var(--sticky-orange)]/20 border border-[var(--sticky-orange)]/40 flex items-center justify-center shrink-0 mt-0.5">
+                <span class="text-[12px] mono font-semibold text-[var(--sticky-orange)]">2</span>
+              </div>
+              <div>
+                <div class="text-[15px] font-medium mb-0.5">Finish at least one specialization track</div>
+                <div class="text-[13px] text-white/55 leading-snug">Pick <a href="#track-marketer" class="text-[var(--sticky-orange)] hover:underline">The marketing operator</a> or <a href="#track-loyalty" class="text-[var(--sticky-orange)] hover:underline">Loyalty &amp; retention</a>, or both for the Sticky Pro badge.</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-7 h-7 rounded-full bg-[var(--sticky-orange)]/20 border border-[var(--sticky-orange)]/40 flex items-center justify-center shrink-0 mt-0.5">
+                <span class="text-[12px] mono font-semibold text-[var(--sticky-orange)]">3</span>
+              </div>
+              <div>
+                <div class="text-[15px] font-medium mb-0.5">Pass the 10-question practical exam</div>
+                <div class="text-[13px] text-white/55 leading-snug">Build a real segment, schedule a real campaign, configure a real reward in our sandbox. 30 min, open-book.</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-7 h-7 rounded-full bg-[var(--sticky-orange)]/20 border border-[var(--sticky-orange)]/40 flex items-center justify-center shrink-0 mt-0.5">
+                <span class="text-[12px] mono font-semibold text-[var(--sticky-orange)]">4</span>
+              </div>
+              <div>
+                <div class="text-[15px] font-medium mb-0.5">Ship one campaign that earns &gt;3× ROAS</div>
+                <div class="text-[13px] text-white/55 leading-snug">Submit any sent campaign from your live workspace. We verify the numbers from the underlying POS data, no screenshots, no honor system.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Perks -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-xl border border-white/10 p-4 flex items-start gap-3">
+            <i data-lucide="badge-check" class="w-5 h-5 text-[var(--sticky-orange)] mt-0.5"></i>
+            <div>
+              <div class="text-[13.5px] font-medium">Public profile + badge</div>
+              <div class="text-[12px] text-white/55 leading-snug mt-0.5">Listed in our operator directory. Verified clients hire from this list.</div>
+            </div>
+          </div>
+          <div class="rounded-xl border border-white/10 p-4 flex items-start gap-3">
+            <i data-lucide="zap" class="w-5 h-5 text-[var(--sticky-orange)] mt-0.5"></i>
+            <div>
+              <div class="text-[13.5px] font-medium">Priority support queue</div>
+              <div class="text-[12px] text-white/55 leading-snug mt-0.5">Sub-2-min first response from a senior CSM.</div>
+            </div>
+          </div>
+          <div class="rounded-xl border border-white/10 p-4 flex items-start gap-3">
+            <i data-lucide="users-round" class="w-5 h-5 text-[var(--sticky-orange)] mt-0.5"></i>
+            <div>
+              <div class="text-[13.5px] font-medium">Operator Slack</div>
+              <div class="text-[12px] text-white/55 leading-snug mt-0.5">Private channel with 600+ certified cannabis marketers.</div>
+            </div>
+          </div>
+          <div class="rounded-xl border border-white/10 p-4 flex items-start gap-3">
+            <i data-lucide="rocket" class="w-5 h-5 text-[var(--sticky-orange)] mt-0.5"></i>
+            <div>
+              <div class="text-[13.5px] font-medium">Beta access</div>
+              <div class="text-[12px] text-white/55 leading-snug mt-0.5">First in line for every new feature, with a direct line to the PM.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 mt-8">
+          <a href="book-demo.html" class="inline-flex items-center gap-1.5 h-12 px-5 rounded-lg bg-[var(--sticky-orange)] hover:bg-[#DA5B06] text-white font-medium text-[14px] transition-colors">
+            Enroll in Sticky Academy <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#library" class="inline-flex items-center gap-1.5 h-12 px-5 rounded-lg border border-white/25 hover:bg-white/5 text-white font-medium text-[14px] transition-colors">
+            <i data-lucide="play" class="w-4 h-4"></i> Just browse the library
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Certificate mockup -->
+      <div class="md:sticky md:top-24">
+        <div class="relative rounded-2xl bg-white text-[#161518] p-7 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] overflow-hidden">
+          <div class="absolute top-0 right-0 w-40 h-40 pointer-events-none" style="background: radial-gradient(160px 160px at 100% 0%, rgba(236,91,37,0.20), transparent 70%);"></div>
+
+          <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-1.5">
+              <img src="../assets/sticky-mark.png" class="h-5 w-auto" alt="" />
+              <span style="font-family:'Margot',cursive;font-style:italic" class="text-[20px] text-[var(--sticky-orange)] leading-none pb-0.5">sticky</span>
+              <span class="text-[10px] mono uppercase tracking-[0.14em] text-[#898D94] ml-1.5 border-l border-[#E6E8EB] pl-1.5">Academy</span>
+            </div>
+            <div class="text-[10px] mono uppercase tracking-[0.14em] text-[#898D94]">N&deg; 1,847</div>
+          </div>
+
+          <div class="text-[11px] mono uppercase tracking-[0.14em] text-[#898D94] mb-1.5">Certificate of completion</div>
+          <div class="text-[26px] leading-[1.05] tracking-[-0.02em] font-medium mb-1" style="text-wrap: balance;">Maya Lin</div>
+          <div class="text-[13px] text-[#656971] mb-5">Marketing Manager &middot; Canopy Crossroads</div>
+
+          <div class="flex items-center gap-3 mb-5">
+            <div class="text-[10px] uppercase mono tracking-[0.12em] font-semibold bg-[var(--sticky-orange)] text-white px-2 py-1 rounded">Sticky Pro</div>
+            <div class="text-[10px] uppercase mono tracking-[0.12em] font-semibold bg-[#0E8157] text-white px-2 py-1 rounded">Loyalty</div>
+            <div class="text-[10px] uppercase mono tracking-[0.12em] font-semibold bg-[#5B5BD6] text-white px-2 py-1 rounded">Operator</div>
+          </div>
+
+          <div class="border-t border-[#EDEFF2] pt-4 mb-5">
+            <div class="flex justify-between text-[11px] text-[#898D94] mb-1">
+              <span>Track progress</span>
+              <span class="mono">12 of 17 demos</span>
+            </div>
+            <div class="h-1.5 rounded-full bg-[#F4F4F6] overflow-hidden">
+              <div class="h-full shimmer-bar" style="width: 70%;"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <div class="text-[18px] font-medium tracking-tight tabular-nums">14</div>
+              <div class="text-[10px] text-[#898D94] uppercase tracking-wider">campaigns</div>
+            </div>
+            <div>
+              <div class="text-[18px] font-medium tracking-tight tabular-nums">4.8&times;</div>
+              <div class="text-[10px] text-[#898D94] uppercase tracking-wider">avg. ROAS</div>
+            </div>
+            <div>
+              <div class="text-[18px] font-medium tracking-tight tabular-nums">98%</div>
+              <div class="text-[10px] text-[#898D94] uppercase tracking-wider">deliverability</div>
+            </div>
+          </div>
+
+          <div class="absolute bottom-5 right-5 w-14 h-14 rounded-full border-2 border-[var(--sticky-orange)] flex items-center justify-center" style="background: radial-gradient(circle, rgba(236,91,37,0.12), transparent);">
+            <i data-lucide="award" class="w-7 h-7 text-[var(--sticky-orange)]"></i>
+          </div>
+        </div>
+
+        <div class="mt-3 text-[11px] text-white/45 text-center">Sample certificate &middot; not a real customer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────  STILL STUCK?  ───────────────────────── -->
+<section class="border-t border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6 py-20 grid md:grid-cols-3 gap-5">
+    <a href="book-demo.html" class="rounded-2xl border border-[#E6E8EB] bg-white p-7 flex flex-col gap-3 hover:border-[#161518] transition-colors group">
+      <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.10)] flex items-center justify-center">
+        <i data-lucide="ticket" class="w-5 h-5 text-[var(--sticky-orange)]"></i>
+      </div>
+      <div class="text-[18px] font-medium">Same-day support</div>
+      <div class="text-[13.5px] text-[#656971] leading-snug">Submit a ticket or send us an email, every request is triaged and responded to the same business day, guaranteed.</div>
+      <div class="mt-2 inline-flex items-center gap-1 text-[13px] font-medium text-[var(--sticky-orange)] group-hover:gap-2 transition-all">
+        Open a ticket <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+      </div>
+    </a>
+
+    <a href="book-demo.html" class="rounded-2xl border border-[#E6E8EB] bg-white p-7 flex flex-col gap-3 hover:border-[#161518] transition-colors group">
+      <div class="w-10 h-10 rounded-lg bg-[rgba(91,91,214,0.10)] flex items-center justify-center">
+        <i data-lucide="calendar" class="w-5 h-5 text-[#5B5BD6]"></i>
+      </div>
+      <div class="text-[18px] font-medium">Book a 1:1 onboarding session</div>
+      <div class="text-[13.5px] text-[#656971] leading-snug">30 min with a senior CSM. We&rsquo;ll get your domain, SMS, and first campaign live on the call.</div>
+      <div class="mt-2 inline-flex items-center gap-1 text-[13px] font-medium text-[var(--sticky-orange)] group-hover:gap-2 transition-all">
+        Pick a time <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+      </div>
+    </a>
+
+    <a href="book-demo.html" class="rounded-2xl border border-[#E6E8EB] bg-white p-7 flex flex-col gap-3 hover:border-[#161518] transition-colors group">
+      <div class="w-10 h-10 rounded-lg bg-[rgba(14,129,87,0.10)] flex items-center justify-center">
+        <i data-lucide="file-bar-chart" class="w-5 h-5 text-[#0E8157]"></i>
+      </div>
+      <div class="text-[18px] font-medium">Request a feature</div>
+      <div class="text-[13.5px] text-[#656971] leading-snug">Got a workflow we don&rsquo;t support yet? Submit a feature request and vote on what ships next. Our product team reads every one.</div>
+      <div class="mt-2 inline-flex items-center gap-1 text-[13px] font-medium text-[var(--sticky-orange)] group-hover:gap-2 transition-all">
+        Submit request <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ─────────────────────────  FOOTER  ───────────────────────── -->
+<footer class="border-t border-[#EDEFF2] bg-[#FAFAFB]">
+  <div class="max-w-[1240px] mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-4 text-[13px] text-[#656971]">
+    <div class="flex items-center gap-1.5">
+      <img src="../assets/sticky-mark.png" class="h-5 w-auto" alt="" />
+      <span style="font-family:'Margot',cursive;font-style:italic" class="text-[22px] text-[var(--sticky-orange)] leading-none pb-0.5">sticky</span>
+      <span class="ml-3 text-[12px] text-[#898D94]">&copy; 2026 Sticky Cards Inc.</span>
+    </div>
+    <div class="flex items-center gap-6">
+      <a href="privacy.html" class="hover:text-[#161518]">Privacy</a>
+      <a href="terms.html" class="hover:text-[#161518]">Terms</a>
+      <a href="security.html" class="hover:text-[#161518]">Security</a>
+      <a href="book-demo.html" class="hover:text-[#161518]">Status</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ─────────────────────────  MODAL  ───────────────────────── -->
+<div id="modal" class="fixed inset-0 z-[60] hidden modal-bg items-center justify-center p-6">
+  <div class="modal-shell relative w-full max-w-[1100px] bg-white rounded-2xl overflow-hidden shadow-[0_40px_80px_-20px_rgba(0,0,0,0.5)]">
+    <div class="flex items-center justify-between px-5 h-14 border-b border-[#EDEFF2]">
+      <div class="flex items-center gap-3 min-w-0">
+        <div id="modalCatBadge" class="text-[10px] mono uppercase tracking-[0.12em] font-semibold text-white px-2 py-1 rounded shrink-0">-</div>
+        <div id="modalTitle" class="text-[15px] font-medium truncate">-</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a id="modalOpen" href="#" target="_blank" class="text-[12px] text-[#656971] hover:text-[#161518] inline-flex items-center gap-1">
+          Open in new tab <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+        <button id="modalClose" class="w-8 h-8 rounded-md hover:bg-[#F4F4F6] flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+    <div class="aspect-[16/10] bg-[#0B0C0E] relative">
+      <iframe id="modalFrame" class="w-full h-full" allow="autoplay; fullscreen; clipboard-write" allowfullscreen></iframe>
+    </div>
+    <div class="px-5 py-4 border-t border-[#EDEFF2] flex items-center justify-between">
+      <div id="modalDesc" class="text-[13px] text-[#656971] max-w-[680px]">-</div>
+      <div class="flex items-center gap-2">
+        <button id="modalPrev" class="text-[13px] font-medium text-[#27272B] hover:text-[var(--sticky-orange)] inline-flex items-center gap-1"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Previous</button>
+        <span class="text-[#E6E8EB]">|</span>
+        <button id="modalNext" class="text-[13px] font-medium text-[#27272B] hover:text-[var(--sticky-orange)] inline-flex items-center gap-1">Next <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── Demo data ────────────────────────────────────────────────────────────
+  const CATEGORIES = [
+    { id: 'getting-started', label: 'Getting started', icon: 'rocket', color: '#EC5B25' },
+    { id: 'dashboard',       label: 'Dashboard',        icon: 'layout-dashboard', color: '#5B5BD6' },
+    { id: 'customers',       label: 'Customers',        icon: 'users', color: '#0E8157' },
+    { id: 'campaigns',       label: 'Campaigns',        icon: 'send', color: '#D63384' },
+    { id: 'templates',       label: 'Templates',        icon: 'file-text', color: '#0EA5E9' },
+    { id: 'loyalty',         label: 'Loyalty',          icon: 'gift', color: '#D97706' },
+  ];
+
+  // Each demo: id (Supademo), title, duration (min), category, blurb, glyph (lucide icon for thumbnail)
+  const DEMOS = [
+    // Getting started
+    { id: 'cmklp61u40jv712fiuk8c9dd8', title: 'Invite your team',                     dur: 1.5, cat: 'getting-started', blurb: 'Bring your full marketing & ops crew into Sticky with role-based access and granular store permissions.', glyph: 'user-plus' },
+    { id: 'cmklouyef0jhs12fiesj9ll0p', title: 'Verify your email sending domain',     dur: 3.5, cat: 'getting-started', blurb: 'Set up SPF, DKIM, and DMARC so every campaign lands in the inbox, not the spam folder.', glyph: 'shield-check' },
+    { id: 'cmkmypkb52fgd12fis10114sl', title: 'Configure SMS sending (US)',           dur: 2.5, cat: 'getting-started', blurb: 'Provision your TCPA-compliant shortcode + sending number. Carrier-friendly defaults pre-configured for cannabis.', glyph: 'phone' },
+
+    // Dashboard
+    { id: 'cmmxwxkxj027hsjdoxex0qgat', title: 'Navigate the Sticky dashboard',        dur: 4,   cat: 'dashboard', blurb: 'Tour every page, every panel, and every menu, including the keyboard shortcuts your team will actually live in.', glyph: 'compass' },
+
+    // Customers
+    { id: 'cmilu5objg8d0b7b4b53pc0gt', title: 'Add a new customer & import customers', dur: 2.5, cat: 'customers', blurb: 'Single adds, CSV bulk import, and automatic POS sync, covered end-to-end.', glyph: 'user-plus-2' },
+    { id: 'cmmmh7at912by9cvjyyf66qnf', title: 'Search and filter customers',          dur: 1.5, cat: 'customers', blurb: 'Live full-text search plus 12+ filterable attributes including last visit, total spend, and preferred channel.', glyph: 'search' },
+    { id: 'cmmmfl4vz0y0f9cvjsymuafsd', title: 'View customer profiles',               dur: 2,   cat: 'customers', blurb: 'Lifetime spend, visit history, every message they\'ve ever received, and current points balance, one screen.', glyph: 'id-card' },
+    { id: 'cmmnq9x5f3j1q9cvj9iz4kn7z', title: 'Create a customer segment',            dur: 3,   cat: 'customers', blurb: 'Build dynamic audiences that update in real time as new POS data flows in. Save them, share them, suppress them.', glyph: 'filter' },
+    { id: 'cmmp6hdvc0046yj0jzdvhhj0s', title: 'Edit customer information',            dur: 1,   cat: 'customers', blurb: 'Update tags, contact preferences, opt-in status, and birthday in seconds, with full audit history.', glyph: 'pencil' },
+    { id: 'cmmtc7pqj0k8lf3u912vbtz5a', title: 'Delete a customer',                    dur: 1,   cat: 'customers', blurb: 'GDPR / CCPA-compliant deletion with audit trail. Soft-delete first; permanent deletion after 30 days.', glyph: 'trash-2' },
+
+    // Campaigns
+    { id: 'cmit4ps073093l821nfercmks', title: 'Create and schedule a campaign',       dur: 3.5, cat: 'campaigns', blurb: 'Pick your audience, channel, content, and send time. Preview, test, then schedule, all in one flow.', glyph: 'send' },
+    { id: 'cmmowf7690008100j5wghjo24', title: 'Choose campaign channels (Email/SMS/Push)', dur: 2.5, cat: 'campaigns', blurb: 'A practical guide to when each channel wins. Includes our internal cost-per-conversion benchmarks.', glyph: 'split' },
+    { id: 'cmit5kkox312sl821tokthyq3', title: 'Clone or duplicate a campaign',        dur: 1,   cat: 'campaigns', blurb: 'Re-run a winner without rebuilding. Perfect for weekly recurring sends and seasonal repeats.', glyph: 'copy' },
+
+    // Templates
+    { id: 'cmioorzgi19ehgxadkmhf0ekg', title: 'Create a new email template',          dur: 4,   cat: 'templates', blurb: 'Drag-drop builder with branded blocks. Save your headers, footers, and product cards once, reuse forever.', glyph: 'mail-plus' },
+    { id: 'cmmmfydkg0zdp9cvj0sd4y5hd', title: 'Create a new SMS template',            dur: 2,   cat: 'templates', blurb: 'Stay under 160 chars, add merge tags, generate trackable links, and preview on real iOS / Android renders.', glyph: 'message-square-plus' },
+    { id: 'cmmtid6xt0zjrf3u9fmasthqg', title: 'Clone or delete an existing template', dur: 1,   cat: 'templates', blurb: 'Manage your template library. Lock approved versions so junior teammates can\'t overwrite them by accident.', glyph: 'files' },
+
+    // Loyalty
+    { id: 'cmmxvy68s00b6sjdo4lpqugix', title: 'Create a rewards program',             dur: 4,   cat: 'loyalty',   blurb: 'Points, tiers, milestone rewards, expiry rules, configure the whole program in 4 minutes flat.', glyph: 'award' },
+  ];
+
+  // Track membership (used for Academy badges in the future)
+  const TRACKS = {
+    'first-week': ['cmmxwxkxj027hsjdoxex0qgat','cmklouyef0jhs12fiesj9ll0p','cmkmypkb52fgd12fis10114sl','cmklp61u40jv712fiuk8c9dd8','cmit4ps073093l821nfercmks'],
+    'marketer':   ['cmilu5objg8d0b7b4b53pc0gt','cmmmh7at912by9cvjyyf66qnf','cmmnq9x5f3j1q9cvj9iz4kn7z','cmmp6hdvc0046yj0jzdvhhj0s','cmioorzgi19ehgxadkmhf0ekg','cmmmfydkg0zdp9cvj0sd4y5hd','cmit4ps073093l821nfercmks','cmit5kkox312sl821tokthyq3'],
+    'loyalty':    ['cmmnq9x5f3j1q9cvj9iz4kn7z','cmmmfl4vz0y0f9cvjsymuafsd','cmmxvy68s00b6sjdo4lpqugix'],
+  };
+
+  // ── Render category nav ──────────────────────────────────────────────────
+  const catNav = document.getElementById('catNav');
+  CATEGORIES.forEach(c => {
+    const count = DEMOS.filter(d => d.cat === c.id).length;
+    const a = document.createElement('a');
+    a.href = `#cat-${c.id}`;
+    a.className = 'cat-link';
+    a.dataset.cat = c.id;
+    a.innerHTML = `<i data-lucide="${c.icon}"></i><span>${c.label}</span><span class="cat-count">${count}</span>`;
+    catNav.appendChild(a);
+  });
+
+  // ── Render demo sections ─────────────────────────────────────────────────
+  const sections = document.getElementById('demoSections');
+  CATEGORIES.forEach((c, i) => {
+    const demos = DEMOS.filter(d => d.cat === c.id);
+    if (!demos.length) return;
+    const sec = document.createElement('div');
+    sec.id = `cat-${c.id}`;
+    sec.className = 'cat-section';
+    sec.dataset.cat = c.id;
+    sec.style.scrollMarginTop = '80px';
+    sec.innerHTML = `
+      <div class="flex items-center gap-3 mb-5 pb-3 border-b border-[#E6E8EB]">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background: ${c.color}1A;">
+          <i data-lucide="${c.icon}" class="w-4 h-4" style="color: ${c.color};"></i>
+        </div>
+        <div>
+          <div class="text-[20px] leading-tight font-medium tracking-[-0.012em]">${c.label}</div>
+          <div class="text-[12px] text-[#898D94]">${demos.length} demo${demos.length === 1 ? '' : 's'} &middot; ${demos.reduce((s,d) => s+d.dur, 0).toFixed(1)} min total</div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 demo-grid"></div>
+    `;
+    const grid = sec.querySelector('.demo-grid');
+    demos.forEach((d, idx) => {
+      const card = document.createElement('button');
+      card.className = 'demo-card text-left rounded-xl border border-[#E6E8EB] bg-white p-4 flex flex-col gap-3 cursor-pointer';
+      card.dataset.demoId = d.id;
+      card.dataset.title = d.title.toLowerCase();
+      card.dataset.blurb = d.blurb.toLowerCase();
+      card.dataset.dur = d.dur;
+      card.innerHTML = `
+        <div class="cat-thumb" style="background: linear-gradient(135deg, ${c.color} 0%, ${shade(c.color, -25)} 100%);">
+          <i data-lucide="${d.glyph}" class="w-12 h-12 text-white relative z-10" style="opacity: 0.9;"></i>
+          <div class="play-btn absolute z-20 w-12 h-12 rounded-full bg-white text-[#161518] flex items-center justify-center shadow-[0_6px_20px_-4px_rgba(0,0,0,0.4)]">
+            <i data-lucide="play" class="w-5 h-5" style="margin-left: 2px; fill: currentColor;"></i>
+          </div>
+          <div class="absolute top-2.5 left-2.5 z-20 mono text-[10px] uppercase tracking-[0.12em] font-semibold text-white/90 bg-black/30 backdrop-blur px-2 py-1 rounded">${String(idx+1).padStart(2,'0')}</div>
+          <div class="absolute bottom-2.5 right-2.5 z-20 mono text-[10px] font-medium text-white bg-black/40 backdrop-blur px-2 py-1 rounded">~${d.dur} min</div>
+        </div>
+        <div class="flex flex-col gap-1">
+          <div class="text-[14.5px] font-medium leading-tight">${d.title}</div>
+          <div class="text-[12.5px] text-[#656971] leading-snug" style="text-wrap: pretty;">${d.blurb}</div>
+        </div>
+      `;
+      card.addEventListener('click', () => openDemo(d.id));
+      grid.appendChild(card);
+    });
+    sections.appendChild(sec);
+  });
+
+  // ── Color shade utility ──────────────────────────────────────────────────
+  function shade(hex, percent) {
+    const num = parseInt(hex.slice(1), 16);
+    const r = Math.max(0, Math.min(255, ((num >> 16) & 0xff) + percent));
+    const g = Math.max(0, Math.min(255, ((num >> 8) & 0xff) + percent));
+    const b = Math.max(0, Math.min(255, (num & 0xff) + percent));
+    return '#' + (r << 16 | g << 8 | b).toString(16).padStart(6, '0');
+  }
+
+  // ── Search / length filter ───────────────────────────────────────────────
+  const searchInput = document.getElementById('demoSearch');
+  const emptyState = document.getElementById('emptyState');
+  let activeLen = 'all';
+
+  function filterDemos() {
+    const q = searchInput.value.trim().toLowerCase();
+    let visibleTotal = 0;
+    document.querySelectorAll('.cat-section').forEach(sec => {
+      let visibleInSec = 0;
+      sec.querySelectorAll('.demo-card').forEach(card => {
+        const matchQ = !q || card.dataset.title.includes(q) || card.dataset.blurb.includes(q);
+        const matchLen = activeLen === 'all' || parseFloat(card.dataset.dur) <= parseFloat(activeLen);
+        const show = matchQ && matchLen;
+        card.style.display = show ? '' : 'none';
+        if (show) { visibleInSec++; visibleTotal++; }
+      });
+      sec.style.display = visibleInSec ? '' : 'none';
+    });
+    emptyState.classList.toggle('hidden', visibleTotal > 0);
+    document.getElementById('libGrid').classList.toggle('hidden', visibleTotal === 0);
+  }
+  searchInput.addEventListener('input', filterDemos);
+
+  document.querySelectorAll('.len-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.len-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeLen = btn.dataset.len;
+      filterDemos();
+    });
+  });
+
+  // Quick pills
+  document.querySelectorAll('.quick-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      searchInput.value = btn.dataset.pill;
+      filterDemos();
+      document.getElementById('library').scrollIntoView({behavior: 'smooth', block: 'start'});
+    });
+  });
+
+  // Cmd/ shortcut for search
+  window.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== searchInput) {
+      e.preventDefault();
+      searchInput.focus();
+    }
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // ── Sticky sidebar active highlight (intersection observer) ──────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.cat-link').forEach(l => l.classList.toggle('cat-active', l.dataset.cat === entry.target.dataset.cat));
+      }
+    });
+  }, { rootMargin: '-100px 0px -55% 0px' });
+  document.querySelectorAll('.cat-section').forEach(s => observer.observe(s));
+
+  // ── Modal ────────────────────────────────────────────────────────────────
+  const modal = document.getElementById('modal');
+  const modalFrame = document.getElementById('modalFrame');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalCatBadge = document.getElementById('modalCatBadge');
+  const modalOpen = document.getElementById('modalOpen');
+  const modalPrev = document.getElementById('modalPrev');
+  const modalNext = document.getElementById('modalNext');
+  let currentIdx = 0;
+
+  function openDemo(id) {
+    currentIdx = DEMOS.findIndex(d => d.id === id);
+    renderModal();
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+  function renderModal() {
+    const d = DEMOS[currentIdx];
+    const c = CATEGORIES.find(x => x.id === d.cat);
+    modalFrame.src = `https://app.supademo.com/embed/${d.id}?embed_v=2`;
+    modalTitle.textContent = d.title;
+    modalDesc.innerHTML = d.blurb;
+    modalCatBadge.textContent = c.label;
+    modalCatBadge.style.background = c.color;
+    modalOpen.href = `https://app.supademo.com/demo/${d.id}`;
+  }
+  function closeModal() {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    modalFrame.src = '';
+    document.body.style.overflow = '';
+  }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  modalPrev.addEventListener('click', () => { currentIdx = (currentIdx - 1 + DEMOS.length) % DEMOS.length; renderModal(); });
+  modalNext.addEventListener('click', () => { currentIdx = (currentIdx + 1) % DEMOS.length; renderModal(); });
+
+  // ── Init ─────────────────────────────────────────────────────────────────
+  window.addEventListener('load', () => {
+    setTimeout(() => window.lucide?.createIcons(), 0);
+    // re-run after dynamic content
+    setTimeout(() => window.lucide?.createIcons(), 80);
+  });
+</script>
+
+</body>
+</html>

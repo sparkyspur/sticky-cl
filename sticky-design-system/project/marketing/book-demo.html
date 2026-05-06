@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Book a demo · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  html, body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: #FAFAFB;
+    color: #161518;
+    font-feature-settings: 'ss01','cv11';
+  }
+  ::selection { background: rgba(236,91,37,0.2); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp .6s cubic-bezier(.22,1,.36,1) both; }
+  .d1 { animation-delay: .04s; }
+  .d2 { animation-delay: .10s; }
+  .d3 { animation-delay: .18s; }
+  .d4 { animation-delay: .26s; }
+  .d5 { animation-delay: .34s; }
+
+  /* Soft radial background accent behind calendar card */
+  .bg-accent {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(720px 380px at 50% -80px, rgba(236,91,37,0.08), transparent 70%),
+      radial-gradient(480px 300px at 12% 30%, rgba(236,91,37,0.05), transparent 60%),
+      radial-gradient(480px 300px at 88% 30%, rgba(236,91,37,0.05), transparent 60%);
+    pointer-events: none;
+  }
+
+  .step-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: rgba(236,91,37,0.1);
+    border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '';</script>
+<script type="text/babel" src="NavEmbed.jsx"></script>
+</head>
+<body data-screen-label="Book a demo">
+
+<div id="mnav-root"></div>
+
+<!-- ============================================ -->
+<!-- HERO, headline above calendar, centered     -->
+<!-- ============================================ -->
+<div class="relative">
+  <div class="bg-accent"></div>
+  <div class="relative max-w-[1100px] mx-auto px-6 pt-14 pb-8 text-center">
+
+    <div class="fade-up d1 inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)] mb-5">
+      <span class="w-1.5 h-1.5 rounded-full bg-current pulse-dot"></span>
+      Live product tour · 30 min · free
+    </div>
+
+    <h1 class="fade-up d2 text-[52px] leading-[1.02] tracking-[-0.03em] font-medium mb-5" style="text-wrap:balance">
+      See exactly how Sticky would work for
+      <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[62px] pr-1"> your</span>
+      dispensary.
+    </h1>
+
+    <p class="fade-up d3 text-[19px] text-[#656971] leading-relaxed max-w-[680px] mx-auto mb-8" style="text-wrap:pretty">
+      No slide decks. A real operator walks you through the platform live, and you leave with a custom pricing quote before the call ends.
+    </p>
+
+    <!-- Quick social proof row above calendar -->
+    <div class="fade-up d4 flex items-center justify-center gap-5 text-[13px] text-[#656971] mb-10 flex-wrap">
+      <span class="flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0E8157]"></i>
+        1,400+ dispensaries onboarded
+      </span>
+      <span class="text-[#E6E8EB]">·</span>
+      <span class="flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0E8157]"></i>
+        Free migration from SpringBig &amp; Alpine IQ
+      </span>
+      <span class="text-[#E6E8EB]">·</span>
+      <span class="flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0E8157]"></i>
+        No contract required
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- CALENDAR, full width, center, uncropped     -->
+<!-- ============================================ -->
+<div class="max-w-[1100px] mx-auto px-6 pb-20">
+  <div class="fade-up d3 bg-white rounded-[20px] border border-[#E6E8EB] shadow-[0_8px_48px_-12px_rgba(17,24,28,0.14)] overflow-hidden">
+
+    <!-- Card header -->
+    <div class="px-7 py-4 border-b border-[#EDEFF2] flex items-center justify-between flex-wrap gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[rgba(236,91,37,0.1)] flex items-center justify-center">
+          <i data-lucide="calendar-check" class="w-5 h-5 text-[var(--sticky-orange)]"></i>
+        </div>
+        <div>
+          <div class="text-[15px] font-semibold text-[#161518]">Pick a time that works for you</div>
+          <div class="text-[12.5px] text-[#656971]">Instant confirmation · 30 minutes · Zoom link emailed</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-[11.5px] text-[#0E8157] bg-[#F0FDF4] px-3 py-1.5 rounded-full font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#0E8157] pulse-dot"></span>
+        Team is available, new slots added daily
+      </div>
+    </div>
+
+    <!-- Google Calendar embed, tall enough to fit the full calendar + time grid -->
+    <iframe
+      src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0JY9_sYo06rppkO8vD6CXQ0BBg5pUwRUW233s6L-jpoBR_oeGF3_ycQakam0QKIV8R2olWFizf?gv=true"
+      style="border:0;display:block;width:100%;"
+      height="900"
+      frameborder="0"
+      title="Book a Sticky demo">
+    </iframe>
+  </div>
+
+  <p class="text-center text-[13px] text-[#898D94] mt-5">
+    Prefer email? Reach us at
+    <a href="mailto:hello@sticky.co" class="text-[#161518] underline underline-offset-2 hover:text-[var(--sticky-orange)] transition-colors">hello@sticky.co</a>
+  </p>
+</div>
+
+<!-- ============================================ -->
+<!-- WHAT HAPPENS ON THE CALL                     -->
+<!-- ============================================ -->
+<div class="bg-white border-t border-[#EDEFF2]">
+  <div class="max-w-[1100px] mx-auto px-6 py-20">
+    <div class="text-center mb-12">
+      <div class="text-[11px] uppercase tracking-[0.12em] font-medium text-[#898D94] mb-3">What happens on the call</div>
+      <h2 class="text-[36px] leading-[1.1] tracking-[-0.02em] font-medium" style="text-wrap:balance">
+        30 minutes. Four things covered. No fluff.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 max-w-[920px] mx-auto">
+
+      <div class="flex items-start gap-4">
+        <div class="step-icon mt-0.5"><i data-lucide="clock" class="w-4 h-4 text-[var(--sticky-orange)]"></i></div>
+        <div>
+          <div class="text-[11px] font-semibold text-[var(--sticky-orange)] uppercase tracking-wider mb-1">0–5 min · Intro</div>
+          <div class="text-[15px] text-[#27272B] leading-snug">Tell us about your store, your POS, and what you're trying to solve. That's it.</div>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-4">
+        <div class="step-icon mt-0.5"><i data-lucide="layout-dashboard" class="w-4 h-4 text-[var(--sticky-orange)]"></i></div>
+        <div>
+          <div class="text-[11px] font-semibold text-[var(--sticky-orange)] uppercase tracking-wider mb-1">5–20 min · Live walkthrough</div>
+          <div class="text-[15px] text-[#27272B] leading-snug">Campaigns, Journey Builder, and segmentation, running on sample data that mirrors your store.</div>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-4">
+        <div class="step-icon mt-0.5"><i data-lucide="wallet" class="w-4 h-4 text-[var(--sticky-orange)]"></i></div>
+        <div>
+          <div class="text-[11px] font-semibold text-[var(--sticky-orange)] uppercase tracking-wider mb-1">20–25 min · Wallet loyalty</div>
+          <div class="text-[15px] text-[#27272B] leading-snug">Apple &amp; Google Wallet cards, geo-fenced push, in-store scan, referral flows.</div>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-4">
+        <div class="step-icon mt-0.5"><i data-lucide="file-text" class="w-4 h-4 text-[var(--sticky-orange)]"></i></div>
+        <div>
+          <div class="text-[11px] font-semibold text-[var(--sticky-orange)] uppercase tracking-wider mb-1">25–30 min · Migration + quote</div>
+          <div class="text-[15px] text-[#27272B] leading-snug">Custom pricing and a migration plan before you hang up. No follow-up games.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- TESTIMONIALS + STATS                         -->
+<!-- ============================================ -->
+<div class="border-t border-[#EDEFF2]">
+  <div class="max-w-[1100px] mx-auto px-6 py-20">
+
+    <!-- Stats row -->
+    <div class="grid grid-cols-3 gap-6 pb-14 mb-14 border-b border-[#EDEFF2]">
+      <div class="text-center">
+        <div class="text-[48px] font-semibold tracking-tight leading-none">1,400<span class="text-[var(--sticky-orange)]">+</span></div>
+        <div class="text-[13px] text-[#656971] mt-2">dispensaries running on Sticky</div>
+      </div>
+      <div class="text-center">
+        <div class="text-[48px] font-semibold tracking-tight leading-none">2.4<span class="text-[var(--sticky-orange)]">×</span></div>
+        <div class="text-[13px] text-[#656971] mt-2">avg. retention vs industry</div>
+      </div>
+      <div class="text-center">
+        <div class="text-[48px] font-semibold tracking-tight leading-none">&lt;9</div>
+        <div class="text-[13px] text-[#656971] mt-2">days to first campaign sent</div>
+      </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="text-center mb-10">
+      <div class="text-[11px] uppercase tracking-[0.12em] font-medium text-[#898D94] mb-3">From operators who've been on the call</div>
+      <h2 class="text-[32px] leading-[1.15] tracking-[-0.02em] font-medium" style="text-wrap:balance">
+        30 minutes that changed how they operate.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="bg-white rounded-2xl border border-[#E6E8EB] p-7">
+        <i data-lucide="quote" class="w-5 h-5 text-[var(--sticky-orange)] mb-3"></i>
+        <p class="text-[17px] text-[#27272B] leading-relaxed mb-5" style="text-wrap:pretty">
+          We booked a demo on a Tuesday. By Friday we were sending campaigns. The SpringBig migration was completely hands-off.
+        </p>
+        <div class="flex items-center gap-3 pt-4 border-t border-[#EDEFF2]">
+          <div class="w-9 h-9 rounded-full bg-[#E6E8EB] flex items-center justify-center text-[13px] font-semibold text-[#656971]">CC</div>
+          <div>
+            <div class="text-[13px] font-medium text-[#161518]">Ops Director</div>
+            <div class="text-[12px] text-[#898D94]">Canopy Crossroads · 6 locations, WA</div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-[#E6E8EB] p-7">
+        <i data-lucide="quote" class="w-5 h-5 text-[var(--sticky-orange)] mb-3"></i>
+        <p class="text-[17px] text-[#27272B] leading-relaxed mb-5" style="text-wrap:pretty">
+          The demo is 30 minutes and they come with actual numbers from stores like mine. Very easy yes.
+        </p>
+        <div class="flex items-center gap-3 pt-4 border-t border-[#EDEFF2]">
+          <div class="w-9 h-9 rounded-full bg-[#E6E8EB] flex items-center justify-center text-[13px] font-semibold text-[#656971]">TD</div>
+          <div>
+            <div class="text-[13px] font-medium text-[#161518]">Owner</div>
+            <div class="text-[12px] text-[#898D94]">Terpwell Dispensary · Portland, OR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- FINAL NUDGE                                  -->
+<!-- ============================================ -->
+<div class="bg-[#161518] text-white">
+  <div class="max-w-[1100px] mx-auto px-6 py-16 text-center">
+    <h2 class="text-[36px] leading-[1.1] tracking-[-0.02em] font-medium mb-4" style="text-wrap:balance">
+      Still scrolling? The calendar is right
+      <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[44px] pr-1">up there.</span>
+    </h2>
+    <p class="text-[17px] text-white/60 mb-8 max-w-[540px] mx-auto" style="text-wrap:pretty">
+      Average time from booking a demo to first campaign sent is 9 days. The next 30 minutes could be the best-spent of your quarter.
+    </p>
+    <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;"
+       class="inline-flex items-center gap-2 bg-[var(--sticky-orange)] hover:bg-[#d94f1f] transition-colors text-white font-medium px-6 py-3 rounded-full text-[15px]">
+      Jump to calendar
+      <i data-lucide="arrow-up" class="w-4 h-4"></i>
+    </a>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="border-t border-white/10 bg-[#161518] text-white/50">
+  <div class="max-w-[1240px] mx-auto px-6 py-6 flex items-center justify-between text-[12px] flex-wrap gap-3">
+    <span>© 2026 Sticky Technologies Inc.</span>
+    <div class="flex items-center gap-5">
+      <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#4ade80]"></i> SOC 2 aligned</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 text-[#4ade80]"></i> HIPAA-aware</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.lucide) window.lucide.createIcons();
+  });
+</script>
+</body>
+</html>

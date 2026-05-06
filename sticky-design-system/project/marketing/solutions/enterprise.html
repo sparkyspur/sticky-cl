@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Enterprise · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  html, body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: #0B0C0E;
+    color: #E7E9EC;
+    font-feature-settings: 'ss01','cv11';
+  }
+  ::selection { background: rgba(236,91,37,0.3); }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp .6s cubic-bezier(.22,1,.36,1) both; }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .13s; } .d3 { animation-delay: .21s; } .d4 { animation-delay: .29s; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .card-ent {
+    background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    transition: border-color .2s, transform .25s;
+  }
+  .card-ent:hover { border-color: rgba(236,91,37,0.4); }
+
+  .divider { height: 1px; background: linear-gradient(to right, transparent, rgba(255,255,255,0.12), transparent); }
+
+  /* Map continent dots */
+  .map-svg { filter: drop-shadow(0 0 20px rgba(236,91,37,0.25)); }
+
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.5; }
+    100% { transform: scale(2.6); opacity: 0; }
+  }
+  .ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid #EC5B25; animation: pulse-ring 2.4s cubic-bezier(.22,1,.36,1) infinite; }
+  .ring.delay { animation-delay: .8s; }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '../';</script>
+<script type="text/babel" src="../NavEmbed.jsx"></script>
+</head>
+<body data-screen-label="Solutions · Enterprise">
+
+<div id="mnav-root"></div>
+
+<!-- HERO -->
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 grid-bg pointer-events-none opacity-60"></div>
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(900px 500px at 70% 20%, rgba(236,91,37,0.18), transparent 60%), radial-gradient(600px 400px at 10% 80%, rgba(59,130,246,0.10), transparent 60%);"></div>
+  <div class="relative max-w-[1240px] mx-auto px-6 pt-24 pb-20 grid grid-cols-[1.15fr_1fr] gap-14 items-center">
+    <div class="flex flex-col gap-6">
+      <div class="fade-up d1 inline-flex items-center gap-2 text-[12px] font-medium text-white/80 bg-white/5 border border-white/10 rounded-full pl-2 pr-3.5 py-1 self-start">
+        <span class="px-1.5 py-0.5 text-[10px] uppercase tracking-wider bg-[var(--sticky-orange)] text-white rounded-full">10+ stores</span>
+        For operators running cannabis like infrastructure.
+      </div>
+
+      <h1 class="fade-up d2 text-[76px] leading-[0.98] tracking-[-0.035em] font-medium text-white" style="text-wrap:balance">
+        Marketing
+        <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[92px]">at the scale</span>
+        of your footprint.
+      </h1>
+
+      <p class="fade-up d3 text-[20px] leading-[1.5] text-white/65 max-w-[600px]" style="text-wrap:pretty">
+        SSO. Sandbox. Full API with per-key rate limits. Dedicated CSM. SOC 2 Type II. State-by-state compliance rails. Data residency in the regions that matter.
+      </p>
+
+      <div class="fade-up d4 flex items-center gap-3">
+        <a href="../book-demo.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium transition-colors gap-1.5 shadow-[0_1px_0_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.2)]">
+          Request access <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#platform-architecture" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-white/5 text-white border border-white/10 hover:bg-white/10 font-medium transition-colors gap-1.5">
+          Platform architecture
+        </a>
+      </div>
+
+      <div class="fade-up d4 flex items-center gap-6 text-[12px] text-white/50 pt-3 flex-wrap">
+        <div class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[var(--sticky-orange)]"></i> SOC 2 Type II</div>
+        <div class="flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 text-[var(--sticky-orange)]"></i> SSO + SCIM</div>
+        <div class="flex items-center gap-1.5"><i data-lucide="globe" class="w-3.5 h-3.5 text-[var(--sticky-orange)]"></i> US + Canada residency</div>
+        <div class="flex items-center gap-1.5"><i data-lucide="server" class="w-3.5 h-3.5 text-[var(--sticky-orange)]"></i> 99.95% uptime SLA</div>
+      </div>
+    </div>
+
+    <!-- Map of US with pulsing store dots -->
+    <div class="fade-up d3 relative aspect-square">
+      <svg viewBox="0 0 400 400" class="map-svg absolute inset-0 w-full h-full">
+        <!-- Stylized US outline -->
+        <path d="M70 150 L90 130 L130 120 L180 115 L230 118 L280 122 L320 135 L340 160 L345 185 L335 220 L325 250 L310 275 L280 290 L240 295 L200 298 L160 295 L125 285 L95 265 L75 230 L65 190 Z"
+              fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.15)" stroke-width="1.2" />
+        <!-- State hint lines -->
+        <path d="M130 180 L200 180 L270 180 M200 120 L200 280 M150 140 L150 280 M260 120 L260 280"
+              stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="3 3" />
+      </svg>
+      <!-- Store dots -->
+      <div class="absolute" style="left:19%; top:43%"><div class="relative w-3 h-3"><span class="ring"></span><span class="ring delay"></span><span class="block w-3 h-3 rounded-full bg-[#EC5B25] shadow-[0_0_12px_rgba(236,91,37,0.8)]"></span></div></div>
+      <div class="absolute" style="left:22%; top:55%"><span class="block w-2 h-2 rounded-full bg-[#EC5B25] shadow-[0_0_8px_rgba(236,91,37,0.7)]"></span></div>
+      <div class="absolute" style="left:28%; top:38%"><span class="block w-2 h-2 rounded-full bg-[#EC5B25] shadow-[0_0_8px_rgba(236,91,37,0.7)]"></span></div>
+      <div class="absolute" style="left:41%; top:50%"><span class="block w-2 h-2 rounded-full bg-[#EC5B25] shadow-[0_0_8px_rgba(236,91,37,0.7)]"></span></div>
+      <div class="absolute" style="left:55%; top:44%"><span class="block w-2 h-2 rounded-full bg-[#EC5B25] shadow-[0_0_8px_rgba(236,91,37,0.7)]"></span></div>
+      <div class="absolute" style="left:62%; top:38%"><div class="relative w-3 h-3"><span class="ring"></span><span class="block w-3 h-3 rounded-full bg-[#EC5B25] shadow-[0_0_12px_rgba(236,91,37,0.8)]"></span></div></div>
+      <div class="absolute" style="left:70%; top:35%"><span class="block w-2 h-2 rounded-full bg-[#EC5B25] shadow-[0_0_8px_rgba(236,91,37,0.7)]"></span></div>
+      <div class="absolute" style="left:75%; top:48%"><span class="block w-2 h-2 rounded-full bg-[#EC5B25] shadow-[0_0_8px_rgba(236,91,37,0.7)]"></span></div>
+      <div class="absolute" style="left:48%; top:65%"><span class="block w-2 h-2 rounded-full bg-[#EC5B25] shadow-[0_0_8px_rgba(236,91,37,0.7)]"></span></div>
+      <div class="absolute" style="left:38%; top:70%"><span class="block w-2 h-2 rounded-full bg-[#EC5B25] shadow-[0_0_8px_rgba(236,91,37,0.7)]"></span></div>
+      <div class="absolute" style="left:32%; top:60%"><span class="block w-2 h-2 rounded-full bg-[#EC5B25] shadow-[0_0_8px_rgba(236,91,37,0.7)]"></span></div>
+      <div class="absolute" style="left:58%; top:54%"><span class="block w-2 h-2 rounded-full bg-[#EC5B25] shadow-[0_0_8px_rgba(236,91,37,0.7)]"></span></div>
+
+      <!-- Floating data panel -->
+      <div class="absolute left-2 bottom-6 bg-[#0B0C0E] border border-white/10 rounded-xl p-4 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] w-[220px]">
+        <div class="flex items-center gap-1.5 text-[10px] mono text-white/50 mb-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#22C55E] animate-pulse"></span>
+          LIVE · Harvest Holdings
+        </div>
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[11px] text-white/60">Stores</span>
+          <span class="text-[13px] font-semibold tabular-nums">42</span>
+        </div>
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[11px] text-white/60">States</span>
+          <span class="text-[13px] font-semibold tabular-nums">7</span>
+        </div>
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[11px] text-white/60">Members</span>
+          <span class="text-[13px] font-semibold tabular-nums">412k</span>
+        </div>
+        <div class="flex items-center justify-between pt-2 mt-2 border-t border-white/5">
+          <span class="text-[11px] text-[var(--sticky-orange)] font-semibold">Q4 rev attr</span>
+          <span class="text-[14px] font-semibold tabular-nums text-[var(--sticky-orange)]">$2.1M</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO BAR (enterprise clients) -->
+<section class="py-14 border-y border-white/5 bg-white/[0.02]">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="text-[11px] uppercase tracking-[0.2em] text-white/40 text-center mb-8 mono">Trusted by multi-state operators</div>
+    <div class="grid grid-cols-6 gap-8 items-center">
+      <div class="text-center text-white/40 text-[17px] tracking-tight" style="font-family:'Margot',cursive;font-style:italic">Harvest Holdings</div>
+      <div class="text-center text-white/40 text-[16px] font-semibold tracking-tight">CURALEAF-</div>
+      <div class="text-center text-white/40 text-[17px] font-bold tracking-[0.1em]">TRULIEVE</div>
+      <div class="text-center text-white/40 text-[16px] font-light tracking-[0.2em]">GREEN THUMB</div>
+      <div class="text-center text-white/40 text-[17px] font-semibold italic tracking-tight">Cresco Labs</div>
+      <div class="text-center text-white/40 text-[16px] font-bold tracking-tight">VERANO◆</div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORM ARCHITECTURE DIAGRAM -->
+<section id="platform-architecture" class="py-24 relative">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex flex-col gap-4 max-w-[760px] mb-12 reveal">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        Platform architecture
+      </div>
+      <h2 class="text-[48px] leading-[1.02] tracking-[-0.025em] font-medium text-white" style="text-wrap:balance">
+        Built for the org chart you actually have.
+      </h2>
+      <p class="text-[17px] text-white/60 leading-[1.55]" style="text-wrap:pretty">
+        Most enterprises drag a DIY stack behind them: Segment, Braze, Twilio, a CDP, three dashboards. Sticky is one platform that already speaks cannabis, with the governance and API surface a 10+ store operation needs.
+      </p>
+    </div>
+
+    <!-- Architecture diagram -->
+    <div class="reveal rounded-[20px] card-ent p-10">
+      <div class="grid grid-cols-[1fr_auto_1fr_auto_1fr] gap-6 items-stretch">
+        <!-- Left: sources -->
+        <div class="flex flex-col gap-3">
+          <div class="text-[10px] uppercase tracking-[0.12em] mono text-white/40 mb-1">Data sources</div>
+          <div class="rounded-lg border border-white/8 bg-white/[0.03] p-3 flex items-center gap-2 text-[12px]">
+            <i data-lucide="database" class="w-3.5 h-3.5 text-white/60"></i>
+            <span class="text-white/80">Dutchie / Treez / Jane</span>
+          </div>
+          <div class="rounded-lg border border-white/8 bg-white/[0.03] p-3 flex items-center gap-2 text-[12px]">
+            <i data-lucide="credit-card" class="w-3.5 h-3.5 text-white/60"></i>
+            <span class="text-white/80">Flowhub / LeafLogix</span>
+          </div>
+          <div class="rounded-lg border border-white/8 bg-white/[0.03] p-3 flex items-center gap-2 text-[12px]">
+            <i data-lucide="globe" class="w-3.5 h-3.5 text-white/60"></i>
+            <span class="text-white/80">E-commerce · Leafly / I Heart Jane</span>
+          </div>
+          <div class="rounded-lg border border-white/8 bg-white/[0.03] p-3 flex items-center gap-2 text-[12px]">
+            <i data-lucide="box" class="w-3.5 h-3.5 text-white/60"></i>
+            <span class="text-white/80">Custom API / S3 / Snowflake</span>
+          </div>
+        </div>
+        <div class="flex items-center pt-10"><i data-lucide="arrow-right" class="w-4 h-4 text-white/30"></i></div>
+
+        <!-- Center: Sticky core -->
+        <div class="relative">
+          <div class="text-[10px] uppercase tracking-[0.12em] mono text-[var(--sticky-orange)] mb-1">Sticky enterprise core</div>
+          <div class="rounded-xl border-2 border-[var(--sticky-orange)] bg-gradient-to-br from-[rgba(236,91,37,0.12)] to-[rgba(236,91,37,0.04)] p-4 flex flex-col gap-2.5">
+            <div class="flex items-center gap-2 text-[12px] text-white font-semibold"><i data-lucide="layers" class="w-3.5 h-3.5 text-[var(--sticky-orange)]"></i>Unified customer graph</div>
+            <div class="flex items-center gap-2 text-[12px] text-white font-semibold"><i data-lucide="workflow" class="w-3.5 h-3.5 text-[var(--sticky-orange)]"></i>Journey engine + AI send-time</div>
+            <div class="flex items-center gap-2 text-[12px] text-white font-semibold"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[var(--sticky-orange)]"></i>State-by-state compliance</div>
+            <div class="flex items-center gap-2 text-[12px] text-white font-semibold"><i data-lucide="filter" class="w-3.5 h-3.5 text-[var(--sticky-orange)]"></i>Segments + smart audiences</div>
+            <div class="flex items-center gap-2 text-[12px] text-white font-semibold"><i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-[var(--sticky-orange)]"></i>Attribution warehouse</div>
+          </div>
+          <div class="mt-2 text-[10px] mono text-white/40 text-center">SOC 2 Type II · HIPAA-ready · encryption at rest + in transit</div>
+        </div>
+        <div class="flex items-center pt-10"><i data-lucide="arrow-right" class="w-4 h-4 text-white/30"></i></div>
+
+        <!-- Right: channels + destinations -->
+        <div class="flex flex-col gap-3">
+          <div class="text-[10px] uppercase tracking-[0.12em] mono text-white/40 mb-1">Channels & destinations</div>
+          <div class="rounded-lg border border-white/8 bg-white/[0.03] p-3 flex items-center gap-2 text-[12px]">
+            <i data-lucide="mail" class="w-3.5 h-3.5 text-white/60"></i>
+            <span class="text-white/80">Email · SMS · MMS · push</span>
+          </div>
+          <div class="rounded-lg border border-white/8 bg-white/[0.03] p-3 flex items-center gap-2 text-[12px]">
+            <i data-lucide="credit-card" class="w-3.5 h-3.5 text-white/60"></i>
+            <span class="text-white/80">Apple + Google Wallet passes</span>
+          </div>
+          <div class="rounded-lg border border-white/8 bg-white/[0.03] p-3 flex items-center gap-2 text-[12px]">
+            <i data-lucide="table" class="w-3.5 h-3.5 text-white/60"></i>
+            <span class="text-white/80">Snowflake / BigQuery reverse ETL</span>
+          </div>
+          <div class="rounded-lg border border-white/8 bg-white/[0.03] p-3 flex items-center gap-2 text-[12px]">
+            <i data-lucide="code" class="w-3.5 h-3.5 text-white/60"></i>
+            <span class="text-white/80">Webhooks + events API</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENTERPRISE-ONLY FEATURES GRID -->
+<section class="py-24 bg-[#0F1013] border-y border-white/5">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex items-end justify-between gap-8 mb-12 reveal">
+      <div>
+        <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)] mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+          Enterprise-only
+        </div>
+        <h2 class="text-[44px] leading-[1.02] tracking-[-0.025em] font-medium text-white" style="text-wrap:balance">
+          The controls your CISO, legal, and board actually want to see.
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-4">
+      <div class="reveal card-ent p-7">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center mb-4"><i data-lucide="key-round" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold text-white tracking-tight">SSO + SCIM provisioning</div>
+        <p class="text-[13px] text-white/60 leading-[1.55] mt-2">Okta, Azure AD, Google Workspace. Auto-provisioned on hire, auto-deprovisioned on termination. No more shared logins.</p>
+      </div>
+      <div class="reveal card-ent p-7">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center mb-4"><i data-lucide="box" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold text-white tracking-tight">Full production sandbox</div>
+        <p class="text-[13px] text-white/60 leading-[1.55] mt-2">A parallel tenant that mirrors your data. Test a new journey against 400k real customers without touching anyone.</p>
+      </div>
+      <div class="reveal card-ent p-7">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center mb-4"><i data-lucide="gauge" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold text-white tracking-tight">Per-key API rate limits</div>
+        <p class="text-[13px] text-white/60 leading-[1.55] mt-2">10k req/min per key, burstable. IP allowlists, rotatable secrets, full audit log of every call.</p>
+      </div>
+      <div class="reveal card-ent p-7">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center mb-4"><i data-lucide="map" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold text-white tracking-tight">State-scoped compliance</div>
+        <p class="text-[13px] text-white/60 leading-[1.55] mt-2">Rules for each jurisdiction you operate in. Massachusetts doesn't send Florida's offers. Ohio's opt-in language differs from California's.</p>
+      </div>
+      <div class="reveal card-ent p-7">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center mb-4"><i data-lucide="user-check" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold text-white tracking-tight">Dedicated CSM + launch team</div>
+        <p class="text-[13px] text-white/60 leading-[1.55] mt-2">A named account team. Weekly reviews. A launch specialist embedded in your Slack for the first 90 days.</p>
+      </div>
+      <div class="reveal card-ent p-7">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center mb-4"><i data-lucide="file-check" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold text-white tracking-tight">Audit log + eDiscovery</div>
+        <p class="text-[13px] text-white/60 leading-[1.55] mt-2">Every action, every send, every rule change, with actor, timestamp, and diff. Exportable to your SIEM.</p>
+      </div>
+      <div class="reveal card-ent p-7">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center mb-4"><i data-lucide="database" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold text-white tracking-tight">Snowflake + BigQuery sync</div>
+        <p class="text-[13px] text-white/60 leading-[1.55] mt-2">Every event replicated to your warehouse within 5 minutes. Your data team owns the source of truth.</p>
+      </div>
+      <div class="reveal card-ent p-7">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center mb-4"><i data-lucide="globe-lock" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold text-white tracking-tight">Data residency + HIPAA BAA</div>
+        <p class="text-[13px] text-white/60 leading-[1.55] mt-2">US and Canadian regions. BAA on request. Field-level encryption for medical program PII.</p>
+      </div>
+      <div class="reveal card-ent p-7">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center mb-4"><i data-lucide="handshake" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold text-white tracking-tight">Custom MSA + SLAs</div>
+        <p class="text-[13px] text-white/60 leading-[1.55] mt-2">99.95% uptime, 4-hour P1 response, quarterly business reviews. Negotiable DPA and security addendum.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- API PREVIEW -->
+<section class="py-24">
+  <div class="max-w-[1240px] mx-auto px-6 grid grid-cols-[1fr_1.2fr] gap-14 items-center">
+    <div class="reveal">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        Developer surface
+      </div>
+      <h2 class="text-[44px] leading-[1.04] tracking-[-0.025em] font-medium text-white mt-4" style="text-wrap:balance">
+        A first-class API for the data team you've already hired.
+      </h2>
+      <p class="text-[17px] text-white/65 leading-[1.55] mt-4" style="text-wrap:pretty">
+        REST + webhooks + event streams. Versioned, documented, rate-limited per key. Every Sticky surface you see in the UI is backed by the same public API.
+      </p>
+
+      <div class="flex flex-col gap-2.5 mt-7">
+        <div class="flex items-center gap-2 text-[13px] text-white/75"><i data-lucide="check" class="w-3.5 h-3.5 text-[var(--sticky-orange)]"></i>Members, segments, journeys, sends</div>
+        <div class="flex items-center gap-2 text-[13px] text-white/75"><i data-lucide="check" class="w-3.5 h-3.5 text-[var(--sticky-orange)]"></i>Webhooks on POS transactions, wallet events, unsubscribes</div>
+        <div class="flex items-center gap-2 text-[13px] text-white/75"><i data-lucide="check" class="w-3.5 h-3.5 text-[var(--sticky-orange)]"></i>Reverse-ETL to Snowflake, BigQuery, Databricks</div>
+        <div class="flex items-center gap-2 text-[13px] text-white/75"><i data-lucide="check" class="w-3.5 h-3.5 text-[var(--sticky-orange)]"></i>Typed SDKs · TypeScript, Python, Go</div>
+      </div>
+    </div>
+
+    <!-- Terminal mock -->
+    <div class="reveal rounded-[14px] overflow-hidden border border-white/8 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)]">
+      <div class="bg-[#0A0B0D] px-4 py-2.5 flex items-center gap-1.5 border-b border-white/5">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F57]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#28C840]"></span>
+        <span class="ml-3 text-[10px] text-white/40 mono">api.stickycannabis.com/v1</span>
+      </div>
+      <div class="bg-[#0A0B0D] p-5 mono text-[12px] leading-[1.7]">
+<pre class="whitespace-pre-wrap"><span class="text-white/40"># Trigger a journey for a customer</span>
+<span class="text-[#EC5B25]">POST</span> <span class="text-white">/v1/journeys/winback_60d/enroll</span>
+<span class="text-white/50">Authorization:</span> <span class="text-white">Bearer sk_live_...</span>
+<span class="text-white/50">Content-Type:</span> <span class="text-white">application/json</span>
+
+{
+  <span class="text-[#7CC5F0]">"member_id"</span>: <span class="text-[#D8D67A]">"m_0xF4b21e"</span>,
+  <span class="text-[#7CC5F0]">"store_id"</span>: <span class="text-[#D8D67A]">"st_oakland_grand"</span>,
+  <span class="text-[#7CC5F0]">"variables"</span>: {
+    <span class="text-[#7CC5F0]">"last_sku"</span>: <span class="text-[#D8D67A]">"blue_dream_8th"</span>,
+    <span class="text-[#7CC5F0]">"incentive_cents"</span>: <span class="text-[#C8B6FF]">1500</span>
+  }
+}
+
+<span class="text-white/40">→ 202 Accepted</span>
+{
+  <span class="text-[#7CC5F0]">"enrollment_id"</span>: <span class="text-[#D8D67A]">"enr_9kL2b"</span>,
+  <span class="text-[#7CC5F0]">"scheduled_first_send"</span>: <span class="text-[#D8D67A]">"2026-04-25T18:00:00Z"</span>
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ONBOARDING -->
+<section class="py-24 bg-[#0F1013] border-y border-white/5">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex flex-col gap-4 max-w-[760px] mb-12 reveal">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        Enterprise onboarding
+      </div>
+      <h2 class="text-[44px] leading-[1.04] tracking-[-0.025em] font-medium text-white" style="text-wrap:balance">
+        A 60-day rollout, not a quarter-long rip-and-replace.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-4 gap-4">
+      <div class="reveal card-ent p-6 flex flex-col gap-3">
+        <div class="text-[10px] mono uppercase tracking-[0.12em] text-[var(--sticky-orange)]">Week 1–2</div>
+        <div class="text-[16px] font-semibold text-white">Security &amp; procurement</div>
+        <p class="text-[12.5px] text-white/60 leading-[1.55]">SOC 2 report, pentest summary, DPA. Legal sign-off parallelizes with build.</p>
+      </div>
+      <div class="reveal card-ent p-6 flex flex-col gap-3">
+        <div class="text-[10px] mono uppercase tracking-[0.12em] text-[var(--sticky-orange)]">Week 3–5</div>
+        <div class="text-[16px] font-semibold text-white">POS + warehouse hookup</div>
+        <p class="text-[12.5px] text-white/60 leading-[1.55]">Every location's POS piped in. Snowflake/BigQuery reverse-ETL mirror. Identity-resolved customer graph.</p>
+      </div>
+      <div class="reveal card-ent p-6 flex flex-col gap-3">
+        <div class="text-[10px] mono uppercase tracking-[0.12em] text-[var(--sticky-orange)]">Week 5–7</div>
+        <div class="text-[16px] font-semibold text-white">Compliance calibration</div>
+        <p class="text-[12.5px] text-white/60 leading-[1.55]">State-by-state rule matrix. Quiet hours, opt-in language, age gate, banned terms, locked to your legal's standard.</p>
+      </div>
+      <div class="reveal card-ent p-6 flex flex-col gap-3">
+        <div class="text-[10px] mono uppercase tracking-[0.12em] text-[#22C55E]">Week 8–9</div>
+        <div class="text-[16px] font-semibold text-white">Go live · pilot region</div>
+        <p class="text-[12.5px] text-white/60 leading-[1.55]">One state first. Hit 95% data parity with your incumbent before rolling to the rest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE / CASE -->
+<section class="py-24">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="reveal rounded-[24px] card-ent p-12 grid grid-cols-[1.3fr_1fr] gap-10 items-center">
+      <div class="flex flex-col gap-6">
+        <div class="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.1em] uppercase text-[var(--sticky-orange)]">
+          <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
+          Customer story · Harvest Holdings
+        </div>
+        <blockquote class="text-[30px] leading-[1.2] tracking-[-0.02em] font-medium text-white" style="text-wrap:balance">
+          &ldquo;We replaced three vendors with Sticky. Legal reviewed the SOC 2 in an afternoon. The data team pointed at the warehouse sync and walked out happy. That never happens.&rdquo;
+        </blockquote>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-[var(--sticky-orange)] text-white font-semibold text-[15px] flex items-center justify-center">DT</div>
+          <div>
+            <div class="text-[14px] font-semibold text-white">David Takahashi</div>
+            <div class="text-[12px] text-white/60">CMO, Harvest Holdings · 42 stores, 7 states</div>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-2xl bg-[var(--sticky-orange)] text-white p-5">
+          <div class="text-[40px] font-semibold tabular-nums leading-none">$2.1M</div>
+          <div class="text-[11px] text-white/80 mt-2">Q4 attributed revenue</div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 text-white p-5">
+          <div class="text-[40px] font-semibold tabular-nums leading-none">3→1</div>
+          <div class="text-[11px] text-white/60 mt-2">Vendors consolidated</div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 text-white p-5 col-span-2">
+          <div class="text-[28px] font-semibold tabular-nums leading-none">60<span class="text-[14px] text-white/60 font-normal"> days</span></div>
+          <div class="text-[11px] text-white/60 mt-2">From MSA signature to full production across 42 stores</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLIANCE LOGO STRIP -->
+<section class="py-16 border-t border-white/5">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="text-[11px] uppercase tracking-[0.15em] mono text-white/40 mb-7 text-center">Security, compliance, and infrastructure</div>
+    <div class="grid grid-cols-6 gap-6 items-center">
+      <div class="flex items-center justify-center gap-2 rounded-lg border border-white/8 bg-white/[0.02] px-4 py-4">
+        <i data-lucide="shield-check" class="w-4 h-4 text-[var(--sticky-orange)]"></i>
+        <span class="text-[11px] text-white/70 font-semibold">SOC 2 Type II</span>
+      </div>
+      <div class="flex items-center justify-center gap-2 rounded-lg border border-white/8 bg-white/[0.02] px-4 py-4">
+        <i data-lucide="scroll-text" class="w-4 h-4 text-[var(--sticky-orange)]"></i>
+        <span class="text-[11px] text-white/70 font-semibold">HIPAA BAA</span>
+      </div>
+      <div class="flex items-center justify-center gap-2 rounded-lg border border-white/8 bg-white/[0.02] px-4 py-4">
+        <i data-lucide="user-check" class="w-4 h-4 text-[var(--sticky-orange)]"></i>
+        <span class="text-[11px] text-white/70 font-semibold">CCPA / CPRA</span>
+      </div>
+      <div class="flex items-center justify-center gap-2 rounded-lg border border-white/8 bg-white/[0.02] px-4 py-4">
+        <i data-lucide="globe-2" class="w-4 h-4 text-[var(--sticky-orange)]"></i>
+        <span class="text-[11px] text-white/70 font-semibold">GDPR DPA</span>
+      </div>
+      <div class="flex items-center justify-center gap-2 rounded-lg border border-white/8 bg-white/[0.02] px-4 py-4">
+        <i data-lucide="lock" class="w-4 h-4 text-[var(--sticky-orange)]"></i>
+        <span class="text-[11px] text-white/70 font-semibold">AES-256</span>
+      </div>
+      <div class="flex items-center justify-center gap-2 rounded-lg border border-white/8 bg-white/[0.02] px-4 py-4">
+        <i data-lucide="server" class="w-4 h-4 text-[var(--sticky-orange)]"></i>
+        <span class="text-[11px] text-white/70 font-semibold">99.95% SLA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-28 relative overflow-hidden">
+  <div class="absolute inset-0 grid-bg pointer-events-none opacity-50"></div>
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(900px 450px at 50% 0%, rgba(236,91,37,0.22), transparent 65%)"></div>
+  <div class="relative max-w-[1240px] mx-auto px-6 text-center flex flex-col items-center gap-6">
+    <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-white/60">
+      <span class="w-1.5 h-1.5 rounded-full bg-[var(--sticky-orange)]"></span>
+      Enterprise access
+    </div>
+    <h2 class="text-[64px] leading-[1.02] tracking-[-0.03em] font-medium text-white" style="text-wrap:balance">
+      One vendor. Every store.
+      <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[80px]">Every state.</span>
+    </h2>
+    <p class="text-[18px] leading-[1.5] text-white/60 max-w-[640px]" style="text-wrap:pretty">
+      Start with a scoped proof-of-concept in one region. Expand only once the data lines up against your incumbent, we share the spreadsheet.
+    </p>
+    <div class="flex items-center gap-3 mt-2">
+      <a href="../book-demo.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium transition-colors gap-1.5">
+        Request enterprise access <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+      <a href="../pricing.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-white/10 text-white hover:bg-white/15 font-medium transition-colors gap-1.5 border border-white/20">
+        See plan comparison
+      </a>
+    </div>
+    <div class="text-[11px] text-white/40 pt-3 mono">Custom pricing · MSA · SOC 2 on request · 60-day pilot</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#0B0C0E] border-t border-white/5">
+  <div class="max-w-[1240px] mx-auto px-6 py-12 flex flex-col gap-8">
+    <div class="flex flex-wrap items-start justify-between gap-8">
+      <div class="flex flex-col gap-3 max-w-[280px]">
+        <a href="../index.html" class="flex items-center gap-1.5">
+          <img src="../../assets/sticky-mark.png" class="h-6 w-auto" alt="" />
+          <span style="font-family:'Margot',cursive;font-style:italic" class="text-[26px] text-[var(--sticky-orange)] leading-none pb-0.5">sticky</span>
+        </a>
+        <p class="text-[13px] text-white/50 leading-[1.5]">The marketing platform dispensaries are switching to. Email, SMS, push, wallet loyalty, all one canvas.</p>
+      </div>
+      <div class="grid grid-cols-3 gap-x-12 gap-y-2 text-[13px]">
+        <a href="../email.html" class="text-white/70 hover:text-white">Email</a>
+        <a href="../sms.html" class="text-white/70 hover:text-white">SMS</a>
+        <a href="../wallet.html" class="text-white/70 hover:text-white">Wallet loyalty</a>
+        <a href="../playbooks.html" class="text-white/70 hover:text-white">Playbooks · AI</a>
+        <a href="single-location.html" class="text-white/70 hover:text-white">Single shop</a>
+        <a href="multi-location.html" class="text-white/70 hover:text-white">Multi-location</a>
+        <a href="enterprise.html" class="text-white/70 hover:text-white">Enterprise</a>
+      </div>
+    </div>
+    <div class="border-t border-white/5 pt-6 flex items-center justify-between text-[11.5px] text-white/40">
+      <span>© 2026 Sticky, Inc. · Made for cannabis operators.</span>
+      <div class="flex items-center gap-4">
+        <a href="../privacy.html" class="hover:text-white">Privacy</a>
+        <a href="../terms.html" class="hover:text-white">Terms</a>
+        <a href="../security.html" class="hover:text-white">Security</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  lucide.createIcons();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

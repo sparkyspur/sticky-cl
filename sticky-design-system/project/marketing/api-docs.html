@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>API Reference · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '';</script>
+<script type="text/babel" src="NavEmbed.jsx"></script>
+<style>
+  html, body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: #fff; color: #161518;
+    font-feature-settings: 'ss01','cv11';
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  ::selection { background: rgba(236,91,37,0.2); }
+  :root { --sticky-orange: #EC5B25; --sticky-orange-deep: #B84510; }
+
+  /* Sidebar */
+  .doc-sidebar { position: sticky; top: 88px; height: calc(100vh - 100px); overflow-y: auto; }
+  .doc-link { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 6px; color: #656971; font-size: 13px; transition: background .12s, color .12s; }
+  .doc-link:hover { background: #F4F5F7; color: #161518; }
+  .doc-link.active { background: #161518; color: #fff; }
+  .method-tag { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; padding: 2px 5px; border-radius: 4px; min-width: 38px; text-align: center; }
+  .m-get  { background: rgba(15,98,254,0.10); color: #0F62FE; }
+  .m-post { background: rgba(14,129,87,0.12); color: #0E8157; }
+  .m-del  { background: rgba(215,58,44,0.10); color: #D73A2C; }
+
+  /* Code blocks */
+  .code-shell { background: #0F1115; border: 1px solid #20232A; border-radius: 10px; overflow: hidden; }
+  .code-bar { background: linear-gradient(#181B21, #14161B); border-bottom: 1px solid #20232A; }
+  .code-body { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.65; padding: 16px 20px; color: #DDE2E8; overflow-x: auto; white-space: pre; }
+  .tok-key { color: #82AAFF; }
+  .tok-str { color: #B5E48C; }
+  .tok-num { color: #FFB570; }
+  .tok-com { color: #6E7681; font-style: italic; }
+  .tok-prop { color: #C9D1D9; }
+  .tok-meth { color: #EC5B25; }
+  .tok-punct { color: #768390; }
+
+  /* Tabs */
+  .lang-tab { padding: 6px 12px; font-size: 12px; font-family: 'JetBrains Mono', monospace; color: #768390; cursor: pointer; border-bottom: 2px solid transparent; }
+  .lang-tab.active { color: #fff; border-bottom-color: var(--sticky-orange); }
+
+  /* Endpoint card */
+  .endpoint { padding: 28px 0; border-top: 1px solid #EDEFF2; }
+  .endpoint:first-of-type { border-top: 0; padding-top: 0; }
+  .ep-title { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .ep-path { font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #161518; font-weight: 500; }
+  .param-row { display: grid; grid-template-columns: 180px 80px 1fr; gap: 16px; padding: 10px 0; border-top: 1px solid #EDEFF2; font-size: 13px; }
+  .param-row:first-of-type { border-top: 0; }
+  .param-name { font-family: 'JetBrains Mono', monospace; color: #161518; font-weight: 500; }
+  .param-type { color: #898D94; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+  .param-desc { color: #656971; line-height: 1.55; }
+
+  /* Locked overlay */
+  .locked-blur { filter: blur(5px); pointer-events: none; user-select: none; }
+  .lock-overlay {
+    position: fixed; inset: 0; z-index: 60;
+    background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.92) 30%, rgba(255,255,255,0.98) 100%);
+    backdrop-filter: blur(2px);
+    display: flex; align-items: flex-start; justify-content: center;
+    padding-top: 120px;
+  }
+
+  /* Demo controls */
+  .demo-bar { position: fixed; bottom: 16px; left: 16px; z-index: 70; }
+</style>
+</head>
+<body data-screen-label="API Reference">
+
+<div id="mnav-root"></div>
+
+<!-- ───────  PAGE WRAPPER (gets blurred when locked)  ─────── -->
+<div id="docsBody">
+
+<!-- Header strip -->
+<div class="border-b border-[#EDEFF2] bg-white">
+  <div class="max-w-[1300px] mx-auto px-6 h-12 flex items-center gap-4 text-[13px]">
+    <div class="flex items-center gap-2">
+      <i data-lucide="book-open" class="w-4 h-4 text-[var(--sticky-orange)]"></i>
+      <span class="font-medium">API Reference</span>
+      <span class="text-[#898D94]">v1</span>
+    </div>
+    <div class="ml-auto flex items-center gap-3">
+      <div id="authBadge" class="hidden items-center gap-2 px-2.5 py-1 rounded-md bg-[#F2FBF6] border border-[#0E8157]/30 text-[#0E8157] text-[12px] font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#0E8157]"></span> Sandbox key active
+      </div>
+      <a href="developers.html" class="text-[#656971] hover:text-[#161518]">Dev portal</a>
+      <a href="book-demo.html" class="text-[#656971] hover:text-[#161518]">Support</a>
+    </div>
+  </div>
+</div>
+
+<div class="max-w-[1300px] mx-auto px-6 grid grid-cols-12 gap-10 py-10">
+
+  <!-- Sidebar -->
+  <aside class="col-span-3 doc-sidebar">
+    <div class="space-y-6">
+      <div>
+        <div class="text-[10.5px] uppercase tracking-[0.14em] font-semibold text-[#898D94] mb-2 px-2">Getting started</div>
+        <div class="space-y-0.5">
+          <a href="#auth" class="doc-link"><i data-lucide="key-round" class="w-3.5 h-3.5"></i> Authentication</a>
+          <a href="#errors" class="doc-link"><i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> Errors &amp; rate limits</a>
+        </div>
+      </div>
+      <div>
+        <div class="text-[10.5px] uppercase tracking-[0.14em] font-semibold text-[#898D94] mb-2 px-2">Customers</div>
+        <div class="space-y-0.5">
+          <a href="#list-customers" class="doc-link"><span class="method-tag m-get">GET</span> List customers</a>
+          <a href="#create-customer" class="doc-link"><span class="method-tag m-post">POST</span> Create customer</a>
+          <a href="#get-customer" class="doc-link"><span class="method-tag m-get">GET</span> Retrieve customer</a>
+        </div>
+      </div>
+      <div>
+        <div class="text-[10.5px] uppercase tracking-[0.14em] font-semibold text-[#898D94] mb-2 px-2">Events</div>
+        <div class="space-y-0.5">
+          <a href="#create-event" class="doc-link"><span class="method-tag m-post">POST</span> Push event</a>
+        </div>
+      </div>
+      <div>
+        <div class="text-[10.5px] uppercase tracking-[0.14em] font-semibold text-[#898D94] mb-2 px-2">Wallet passes</div>
+        <div class="space-y-0.5">
+          <a href="#create-pass" class="doc-link"><span class="method-tag m-post">POST</span> Mint pass</a>
+          <a href="#push-pass" class="doc-link"><span class="method-tag m-post">POST</span> Push update</a>
+        </div>
+      </div>
+      <div>
+        <div class="text-[10.5px] uppercase tracking-[0.14em] font-semibold text-[#898D94] mb-2 px-2">Webhooks</div>
+        <div class="space-y-0.5">
+          <a href="#create-webhook" class="doc-link"><span class="method-tag m-post">POST</span> Subscribe</a>
+          <a href="#list-webhooks" class="doc-link"><span class="method-tag m-get">GET</span> List webhooks</a>
+          <a href="#del-webhook" class="doc-link"><span class="method-tag m-del">DEL</span> Delete</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="col-span-9 max-w-[860px]">
+
+    <!-- Auth -->
+    <section id="auth" class="endpoint">
+      <h1 class="text-[34px] tracking-[-0.02em] font-medium mb-2">Authentication</h1>
+      <p class="text-[15px] text-[#656971] leading-[1.6] mb-6">Every request requires a Bearer token. Sandbox keys are prefixed <span class="mono text-[13px]">sk_test_</span>; production keys with <span class="mono text-[13px]">sk_live_</span>. Keep them server-side, never ship a live key in client code.</p>
+
+      <div class="code-shell mb-4">
+        <div class="code-bar flex items-center px-4 py-2.5">
+          <span class="lang-tab active">cURL</span>
+          <span class="lang-tab">Node</span>
+          <span class="lang-tab">Python</span>
+        </div>
+        <pre class="code-body"><span class="tok-meth">curl</span> https://api.sticky.co/v1/customers \
+  <span class="tok-key">-H</span> <span class="tok-str">"Authorization: Bearer sk_test_8K2x...QpWb"</span> \
+  <span class="tok-key">-H</span> <span class="tok-str">"Sticky-Workspace: ws_canopy_crossroads"</span></pre>
+      </div>
+      <div class="rounded-lg border border-[#FBE6D6] bg-[#FFF7F1] p-4 text-[13px] text-[#7A3A14]">
+        <div class="font-medium mb-1 flex items-center gap-2"><i data-lucide="info" class="w-4 h-4"></i> Workspace header is required</div>
+        Multi-location accounts must specify which workspace each request targets.
+      </div>
+    </section>
+
+    <!-- Errors -->
+    <section id="errors" class="endpoint">
+      <h2 class="text-[26px] tracking-[-0.015em] font-medium mb-2">Errors &amp; rate limits</h2>
+      <p class="text-[15px] text-[#656971] leading-[1.6] mb-5">Standard HTTP codes. Errors come back as JSON with a <span class="mono text-[13px]">type</span>, <span class="mono text-[13px]">code</span>, and human-readable <span class="mono text-[13px]">message</span>. Default rate limit is 100 req/sec per workspace.</p>
+      <div class="grid grid-cols-2 gap-3 text-[13px]">
+        <div class="rounded-lg border border-[#E6E8EB] p-3"><span class="mono text-[12px] text-[#0F62FE]">200 OK</span><div class="text-[#656971] mt-0.5">Success.</div></div>
+        <div class="rounded-lg border border-[#E6E8EB] p-3"><span class="mono text-[12px] text-[#D73A2C]">400 Bad Request</span><div class="text-[#656971] mt-0.5">Validation failed.</div></div>
+        <div class="rounded-lg border border-[#E6E8EB] p-3"><span class="mono text-[12px] text-[#D73A2C]">401 Unauthorized</span><div class="text-[#656971] mt-0.5">Missing or invalid key.</div></div>
+        <div class="rounded-lg border border-[#E6E8EB] p-3"><span class="mono text-[12px] text-[#D73A2C]">429 Too Many Requests</span><div class="text-[#656971] mt-0.5">Slow down. Retry after header included.</div></div>
+      </div>
+    </section>
+
+    <!-- POST /v1/customers -->
+    <section id="create-customer" class="endpoint">
+      <div class="ep-title"><span class="method-tag m-post">POST</span><span class="ep-path">/v1/customers</span></div>
+      <h2 class="text-[24px] tracking-[-0.015em] font-medium mb-2">Create a customer</h2>
+      <p class="text-[14.5px] text-[#656971] leading-[1.6] mb-5">Creates a customer record. Phone is required (we de-dupe on it). Email is optional but enables email channels.</p>
+
+      <div class="text-[13px] font-medium mb-2 text-[#27272B]">Body parameters</div>
+      <div class="rounded-lg border border-[#E6E8EB] p-4 mb-5">
+        <div class="param-row"><div class="param-name">phone</div><div class="param-type">string</div><div class="param-desc"><span class="text-[var(--sticky-orange-deep)] font-medium">Required.</span> E.164 format, e.g. +13035551234.</div></div>
+        <div class="param-row"><div class="param-name">email</div><div class="param-type">string</div><div class="param-desc">Lowercased, RFC-5322 valid.</div></div>
+        <div class="param-row"><div class="param-name">first_name</div><div class="param-type">string</div><div class="param-desc">Optional.</div></div>
+        <div class="param-row"><div class="param-name">consent</div><div class="param-type">object</div><div class="param-desc">SMS/email opt-in flags + source. Required for SMS-eligible customers.</div></div>
+        <div class="param-row"><div class="param-name">metadata</div><div class="param-type">object</div><div class="param-desc">Up to 50 string→string pairs. Stored as-is.</div></div>
+      </div>
+
+      <div class="code-shell mb-3">
+        <div class="code-bar flex items-center px-4 py-2.5"><span class="lang-tab active">Request</span><span class="lang-tab">Response</span></div>
+        <pre class="code-body"><span class="tok-meth">POST</span> /v1/customers
+{
+  <span class="tok-prop">"phone"</span>: <span class="tok-str">"+13035551234"</span>,
+  <span class="tok-prop">"email"</span>: <span class="tok-str">"sam@example.com"</span>,
+  <span class="tok-prop">"first_name"</span>: <span class="tok-str">"Sam"</span>,
+  <span class="tok-prop">"consent"</span>: { <span class="tok-prop">"sms"</span>: <span class="tok-key">true</span>, <span class="tok-prop">"source"</span>: <span class="tok-str">"in-store-kiosk"</span> }
+}</pre>
+      </div>
+      <div class="code-shell">
+        <div class="code-bar flex items-center px-4 py-2.5"><span class="lang-tab">Request</span><span class="lang-tab active">Response</span></div>
+        <pre class="code-body">{
+  <span class="tok-prop">"id"</span>: <span class="tok-str">"cus_8K2xQp"</span>,
+  <span class="tok-prop">"created_at"</span>: <span class="tok-str">"2026-04-29T14:08:32Z"</span>,
+  <span class="tok-prop">"phone"</span>: <span class="tok-str">"+13035551234"</span>,
+  <span class="tok-prop">"tier"</span>: <span class="tok-str">"bronze"</span>,
+  <span class="tok-prop">"points_balance"</span>: <span class="tok-num">0</span>
+}</pre>
+      </div>
+    </section>
+
+    <!-- POST /v1/events -->
+    <section id="create-event" class="endpoint">
+      <div class="ep-title"><span class="method-tag m-post">POST</span><span class="ep-path">/v1/events</span></div>
+      <h2 class="text-[24px] tracking-[-0.015em] font-medium mb-2">Push a loyalty event</h2>
+      <p class="text-[14.5px] text-[#656971] leading-[1.6] mb-5">The most common write you'll do. Event type determines points awarded, tier evaluation, and journey triggers.</p>
+      <div class="rounded-lg border border-[#E6E8EB] p-4 mb-5">
+        <div class="param-row"><div class="param-name">type</div><div class="param-type">enum</div><div class="param-desc"><span class="text-[var(--sticky-orange-deep)] font-medium">Required.</span> One of <span class="mono text-[12px]">order.completed</span>, <span class="mono text-[12px]">order.refunded</span>, <span class="mono text-[12px]">visit</span>, <span class="mono text-[12px]">referral</span>.</div></div>
+        <div class="param-row"><div class="param-name">customer_id</div><div class="param-type">string</div><div class="param-desc"><span class="text-[var(--sticky-orange-deep)] font-medium">Required.</span> Sticky customer ID.</div></div>
+        <div class="param-row"><div class="param-name">amount_cents</div><div class="param-type">integer</div><div class="param-desc">Required for order events.</div></div>
+        <div class="param-row"><div class="param-name">items</div><div class="param-type">array</div><div class="param-desc">Line items with sku + qty for category-level analytics.</div></div>
+      </div>
+      <div class="code-shell">
+        <div class="code-bar flex items-center px-4 py-2.5"><span class="lang-tab active">Node</span><span class="lang-tab">Python</span><span class="lang-tab">cURL</span></div>
+        <pre class="code-body"><span class="tok-key">await</span> sticky.<span class="tok-meth">events</span>.<span class="tok-meth">create</span>({
+  <span class="tok-prop">type</span>: <span class="tok-str">'order.completed'</span>,
+  <span class="tok-prop">customer_id</span>: <span class="tok-str">'cus_8K2xQp'</span>,
+  <span class="tok-prop">amount_cents</span>: <span class="tok-num">14400</span>,
+  <span class="tok-prop">items</span>: [{ <span class="tok-prop">sku</span>: <span class="tok-str">'cd-pre-1g-1'</span>, <span class="tok-prop">qty</span>: <span class="tok-num">2</span> }]
+})</pre>
+      </div>
+    </section>
+
+    <!-- POST /v1/passes -->
+    <section id="create-pass" class="endpoint">
+      <div class="ep-title"><span class="method-tag m-post">POST</span><span class="ep-path">/v1/passes</span></div>
+      <h2 class="text-[24px] tracking-[-0.015em] font-medium mb-2">Mint a wallet pass</h2>
+      <p class="text-[14.5px] text-[#656971] leading-[1.6] mb-5">Returns a signed install URL for both Apple Wallet and Google Wallet. The URL is single-use and expires in 24 hours.</p>
+      <div class="code-shell">
+        <div class="code-bar flex items-center px-4 py-2.5"><span class="lang-tab active">Response</span></div>
+        <pre class="code-body">{
+  <span class="tok-prop">"id"</span>: <span class="tok-str">"pass_2VnQ4z"</span>,
+  <span class="tok-prop">"customer_id"</span>: <span class="tok-str">"cus_8K2xQp"</span>,
+  <span class="tok-prop">"install_url"</span>: <span class="tok-str">"https://wallet.sticky.co/i/2VnQ4z"</span>,
+  <span class="tok-prop">"apple_url"</span>: <span class="tok-str">"https://wallet.sticky.co/a/2VnQ4z.pkpass"</span>,
+  <span class="tok-prop">"google_url"</span>: <span class="tok-str">"https://pay.google.com/gp/v/save/eyJ..."</span>,
+  <span class="tok-prop">"expires_at"</span>: <span class="tok-str">"2026-04-30T14:08:32Z"</span>
+}</pre>
+      </div>
+    </section>
+
+    <!-- Webhooks -->
+    <section id="create-webhook" class="endpoint">
+      <div class="ep-title"><span class="method-tag m-post">POST</span><span class="ep-path">/v1/webhooks</span></div>
+      <h2 class="text-[24px] tracking-[-0.015em] font-medium mb-2">Subscribe to events</h2>
+      <p class="text-[14.5px] text-[#656971] leading-[1.6] mb-5">Sticky signs every webhook with HMAC-SHA256. Signature is in the <span class="mono text-[13px]">Sticky-Signature</span> header. Retries: 6 attempts over 24 hours with exponential backoff.</p>
+      <div class="code-shell">
+        <div class="code-bar flex items-center px-4 py-2.5"><span class="lang-tab active">Request</span></div>
+        <pre class="code-body">{
+  <span class="tok-prop">"url"</span>: <span class="tok-str">"https://api.yourbrand.com/sticky/webhook"</span>,
+  <span class="tok-prop">"events"</span>: [
+    <span class="tok-str">"customer.tier_changed"</span>,
+    <span class="tok-str">"pass.installed"</span>,
+    <span class="tok-str">"journey.entered"</span>
+  ]
+}</pre>
+      </div>
+    </section>
+
+    <div class="border-t border-[#EDEFF2] mt-10 pt-8 flex items-center justify-between text-[13px] text-[#656971]">
+      <span>Last updated &middot; April 2026</span>
+      <a href="developers.html" class="hover:text-[#161518]">Back to dev portal &rarr;</a>
+    </div>
+  </main>
+</div>
+
+</div><!-- /docsBody -->
+
+<!-- ───────  LOCKED OVERLAY  ─────── -->
+<div id="lockOverlay" class="lock-overlay hidden">
+  <div class="max-w-[520px] mx-auto bg-white rounded-2xl border border-[#E6E8EB] shadow-[0_30px_60px_-20px_rgba(17,24,28,0.25)] p-8">
+    <div class="w-12 h-12 rounded-xl bg-[rgba(236,91,37,0.10)] flex items-center justify-center mb-5">
+      <i data-lucide="lock-keyhole" class="w-5 h-5 text-[var(--sticky-orange)]"></i>
+    </div>
+    <div id="lockTitle" class="text-[28px] tracking-[-0.015em] font-medium leading-[1.15] mb-2" style="text-wrap:balance">
+      Endpoint reference is approval-gated.
+    </div>
+    <p id="lockSub" class="text-[15px] text-[#656971] leading-[1.55] mb-6" style="text-wrap:pretty">
+      The full API reference unlocks once we&rsquo;ve approved your developer application. Cannabis means
+      strict compliance, we approve every developer manually so we know what you&rsquo;re building.
+    </p>
+    <div class="flex flex-wrap gap-2">
+      <a id="lockCTA" href="developers.html#signup" class="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-[#161518] text-white text-[14px] font-medium hover:bg-[var(--sticky-orange)] transition-colors">
+        Request access <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+      <a href="developers.html" class="inline-flex items-center gap-2 h-11 px-5 rounded-lg border border-[#E6E8EB] text-[14px] font-medium hover:border-[#161518] transition-colors">
+        Back to dev portal
+      </a>
+    </div>
+    <div class="mt-6 pt-5 border-t border-[#EDEFF2] text-[12.5px] text-[#898D94] flex items-start gap-2">
+      <i data-lucide="info" class="w-4 h-4 mt-0.5 shrink-0"></i>
+      <span>You can preview the structure of the docs through the blur, but you'll get redacted body parameters and no example responses until approved.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────  DEMO CONTROLS  ─────── -->
+<div class="demo-bar bg-white border border-[#E6E8EB] rounded-xl shadow-lg p-2 flex items-center gap-1 text-[12px]">
+  <span class="px-2 text-[#898D94] font-medium">Demo state:</span>
+  <button data-set="" class="px-2.5 py-1 rounded-md hover:bg-[#F4F5F7]">Unsigned</button>
+  <button data-set="pending" class="px-2.5 py-1 rounded-md hover:bg-[#F4F5F7]">Pending</button>
+  <button data-set="approved" class="px-2.5 py-1 rounded-md hover:bg-[#F4F5F7]">Approved</button>
+</div>
+
+<script>
+  const refreshIcons = () => window.lucide?.createIcons();
+  refreshIcons();
+  setInterval(refreshIcons, 800);
+
+  const STATE_KEY = 'sticky_dev_status';
+  const docsBody = document.getElementById('docsBody');
+  const overlay = document.getElementById('lockOverlay');
+  const authBadge = document.getElementById('authBadge');
+  const lockTitle = document.getElementById('lockTitle');
+  const lockSub = document.getElementById('lockSub');
+  const lockCTA = document.getElementById('lockCTA');
+
+  function applyState() {
+    const s = localStorage.getItem(STATE_KEY); // null | pending | approved
+    docsBody.classList.toggle('locked-blur', s !== 'approved');
+    overlay.classList.toggle('hidden', s === 'approved');
+    authBadge.classList.toggle('hidden', s !== 'approved');
+    authBadge.classList.toggle('flex', s === 'approved');
+
+    if (s === 'pending') {
+      lockTitle.textContent = "You're on the list, review in progress.";
+      lockSub.innerHTML = "Your application is under review. We respond within 2 business days. Once approved, this whole reference unlocks plus you'll get sandbox keys to start building.";
+      lockCTA.innerHTML = '<i data-lucide="external-link" class="w-4 h-4"></i> Check application status';
+      lockCTA.href = 'developers.html#signup';
+    } else if (!s) {
+      lockTitle.textContent = "Endpoint reference is approval-gated.";
+      lockSub.innerHTML = "The full API reference unlocks once we've approved your developer application. Cannabis means strict compliance, we approve every developer manually so we know what you're building.";
+      lockCTA.innerHTML = 'Request access <i data-lucide="arrow-right" class="w-4 h-4"></i>';
+      lockCTA.href = 'developers.html#signup';
+    }
+    setTimeout(refreshIcons, 50);
+  }
+
+  document.querySelectorAll('[data-set]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const v = btn.dataset.set;
+      if (v) localStorage.setItem(STATE_KEY, v);
+      else localStorage.removeItem(STATE_KEY);
+      applyState();
+    });
+  });
+
+  applyState();
+
+  // Active sidebar link on scroll
+  const links = [...document.querySelectorAll('.doc-link[href^="#"]')];
+  const sections = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+  const so = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = '#' + e.target.id;
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => so.observe(s));
+</script>
+</body>
+</html>

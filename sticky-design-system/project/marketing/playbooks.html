@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Playbooks · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>window._navBase = '';</script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="NavEmbed.jsx"></script>
+<style>
+  html, body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: #0A0B0E;
+    color: #F5F2EC;
+    font-feature-settings: 'ss01','cv11';
+    overflow-x: hidden;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  ::selection { background: rgba(236,91,37,0.35); color: #fff; }
+  :root { --o: #EC5B25; --od: #B84510; --warm: #F5E9D7; --ember: #FBA94A; }
+
+  /* Hero "constellation" canvas backdrop */
+  .stars {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(800px 500px at 70% 25%, rgba(236,91,37,0.22), transparent 60%),
+      radial-gradient(600px 400px at 25% 75%, rgba(251,169,74,0.12), transparent 60%),
+      radial-gradient(900px 600px at 50% 110%, rgba(236,91,37,0.18), transparent 60%);
+    pointer-events: none;
+  }
+  .grain {
+    position: absolute; inset: 0; pointer-events: none; opacity: .35;
+    background-image:
+      radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+      radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 32px 32px, 80px 80px;
+    background-position: 0 0, 16px 24px;
+    mask-image: linear-gradient(180deg, black, transparent 90%);
+  }
+
+  /* Glowing orb (the "AI") */
+  @keyframes orbPulse {
+    0%, 100% { transform: scale(1); opacity: 0.95; }
+    50% { transform: scale(1.04); opacity: 1; }
+  }
+  .orb {
+    width: 240px; height: 240px; border-radius: 999px;
+    background: radial-gradient(circle at 35% 30%, #FFD7A8 0%, #EC5B25 35%, #6A1F00 70%, #1A0500 100%);
+    box-shadow:
+      0 0 80px rgba(236,91,37,0.55),
+      0 0 160px rgba(236,91,37,0.35),
+      inset 0 0 60px rgba(255,255,255,0.15);
+    animation: orbPulse 4.2s ease-in-out infinite;
+    filter: saturate(1.1);
+  }
+  .orb::after {
+    content: '';
+    position: absolute; inset: -40px;
+    border-radius: 999px;
+    border: 1px solid rgba(236,91,37,0.25);
+    animation: orbPulse 5s ease-in-out infinite;
+  }
+
+  /* Floating card */
+  @keyframes float-1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  @keyframes float-2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+  @keyframes float-3 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+  .float-1 { animation: float-1 6s ease-in-out infinite; }
+  .float-2 { animation: float-2 7.5s ease-in-out infinite; }
+  .float-3 { animation: float-3 8s ease-in-out infinite; }
+
+  /* Glass card on dark */
+  .glass {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.10);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .glass-warm {
+    background: linear-gradient(180deg, rgba(251,169,74,0.10) 0%, rgba(236,91,37,0.06) 100%);
+    border: 1px solid rgba(251,169,74,0.22);
+  }
+
+  /* Nav override on dark */
+  body[data-dark] #mnav-root .sticky {
+    background: rgba(10,11,14,0.7) !important;
+    border-bottom-color: rgba(255,255,255,0.08) !important;
+  }
+  body[data-dark] #mnav-root .sticky a span,
+  body[data-dark] #mnav-root .sticky button { color: #F5F2EC !important; }
+
+  /* Magic shimmer text */
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .shimmer {
+    background: linear-gradient(90deg, #F5F2EC 0%, #FBA94A 30%, #EC5B25 50%, #FBA94A 70%, #F5F2EC 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s ease-in-out infinite;
+  }
+
+  /* Ember dot */
+  @keyframes emberFloat {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-220px) translateX(var(--dx, 20px)); opacity: 0; }
+  }
+  .ember {
+    position: absolute; bottom: 0;
+    width: 4px; height: 4px; border-radius: 999px;
+    background: #FBA94A;
+    box-shadow: 0 0 8px #EC5B25;
+    animation: emberFloat 4s ease-out infinite;
+  }
+
+  /* Section labels */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase; letter-spacing: 0.16em; font-weight: 600;
+    color: var(--ember);
+  }
+  .eyebrow::before {
+    content: ''; width: 6px; height: 6px; border-radius: 999px;
+    background: var(--ember); box-shadow: 0 0 8px var(--ember);
+  }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal-d1 { transition-delay: .08s; }
+  .reveal-d2 { transition-delay: .16s; }
+  .reveal-d3 { transition-delay: .24s; }
+  .reveal-d4 { transition-delay: .32s; }
+
+  /* Type scale rules, body must remain readable on dark */
+  .t-display { font-size: clamp(56px, 9vw, 120px); line-height: 0.94; letter-spacing: -0.04em; font-weight: 500; }
+  .t-1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.04; letter-spacing: -0.025em; font-weight: 500; }
+  .t-2 { font-size: clamp(26px, 3.2vw, 40px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 500; }
+  .body-lg { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; color: rgba(245,242,236,0.72); }
+
+  /* Marquee */
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee { animation: marquee 60s linear infinite; }
+</style>
+</head>
+<body data-screen-label="Playbooks, AI marketing page" data-dark>
+
+<div id="mnav-root"></div>
+
+<div id="root"></div>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="Playbooks.jsx"></script>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "heroVariant": "orb",
+  "tone": "magical",
+  "showEmbers": true,
+  "accent": "#EC5B25"
+}/*EDITMODE-END*/;
+
+function App() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  React.useEffect(() => {
+    document.documentElement.style.setProperty('--o', t.accent);
+  }, [t.accent]);
+
+  React.useEffect(() => {
+    const refresh = () => window.lucide?.createIcons();
+    refresh();
+    const iv = setInterval(refresh, 600);
+    return () => clearInterval(iv);
+  }, []);
+
+  // Reveal observer
+  React.useEffect(() => {
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+    els.forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <Playbooks t={t} setTweak={setTweak} />
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Switching from SpringBig · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  html, body { font-family: 'Inter Tight', -apple-system, sans-serif; background: #fff; color: #161518; font-feature-settings: 'ss01','cv11'; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  ::selection { background: rgba(236,91,37,0.2); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .fade-up { animation: fadeUp .6s cubic-bezier(.22,1,.36,1) both; }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .13s; } .d3 { animation-delay: .21s; } .d4 { animation-delay: .29s; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .comp-row:hover .bar-sb { opacity: .85; }
+
+  /* Bar chart */
+  .bar {
+    position: relative;
+    height: 22px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition: opacity .2s;
+  }
+  .bar-sb { background: linear-gradient(90deg, #64748B, #475569); }
+  .bar-sk { background: linear-gradient(90deg, #EC5B25, #DA5B06); }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '../';</script>
+<script type="text/babel" src="../NavEmbed.jsx"></script>
+</head>
+<body data-screen-label="Solutions · Switching · SpringBig">
+
+<div id="mnav-root"></div>
+
+<!-- Sub-nav: switching family -->
+<div class="bg-[#FAFAFB] border-b border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6 h-12 flex items-center gap-1 text-[13px]">
+    <span class="text-[#898D94] mr-2">Switching from</span>
+    <a href="switching-springbig.html" class="px-3 h-8 rounded-md bg-white text-[#161518] border border-[#E6E8EB] flex items-center font-medium">SpringBig</a>
+    <a href="switching-alpine-iq.html" class="px-3 h-8 rounded-md text-[#656971] hover:bg-white hover:text-[#161518] flex items-center transition-colors">Alpine IQ</a>
+    <a href="switching-generic-esp.html" class="px-3 h-8 rounded-md text-[#656971] hover:bg-white hover:text-[#161518] flex items-center transition-colors">Klaviyo · Mailchimp · Attentive</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(900px 400px at 80% 0%, rgba(236,91,37,0.08), transparent 60%)"></div>
+  <div class="relative max-w-[1240px] mx-auto px-6 pt-20 pb-16 grid grid-cols-[1.1fr_1fr] gap-14 items-center">
+    <div class="flex flex-col gap-6">
+      <div class="fade-up d1 flex items-center gap-3 self-start">
+        <!-- SpringBig placeholder logo -->
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F4F4F6] text-[12px] font-semibold text-[#475569]">
+          <span class="w-4 h-4 rounded-full bg-[#22C55E] flex items-center justify-center text-white text-[9px] font-bold">s</span>
+          SpringBig
+        </div>
+        <i data-lucide="arrow-right" class="w-4 h-4 text-[#898D94]"></i>
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E6E8EB] text-[12px] font-semibold text-[#161518] shadow-[0_1px_2px_rgba(17,24,28,0.04)]">
+          <img src="../../assets/sticky-mark.png" class="h-3.5 w-auto" alt="" />
+          <span style="font-family:'Margot',cursive;font-style:italic" class="text-[16px] text-[var(--sticky-orange)] leading-none">sticky</span>
+        </div>
+      </div>
+
+      <h1 class="fade-up d2 text-[68px] leading-[0.98] tracking-[-0.035em] font-medium text-[#161518]" style="text-wrap:balance">
+        Already on SpringBig?
+        <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[84px]">We migrate you free.</span>
+      </h1>
+
+      <p class="fade-up d3 text-[19px] leading-[1.55] text-[#5F5F61] max-w-[560px]" style="text-wrap:pretty">
+        Your list, your loyalty point balances, your templates, your journeys. We move everything in under two weeks, and the math almost always wins.
+      </p>
+
+      <div class="fade-up d4 flex items-center gap-3">
+        <a href="../book-demo.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium transition-colors gap-1.5 shadow-[0_1px_0_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.2)]">
+          Get a switch quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#comparison" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-white text-[#161518] border border-[#E6E8EB] hover:bg-[#F8F9FA] font-medium transition-colors">
+          See the cost comparison
+        </a>
+      </div>
+
+      <div class="fade-up d4 flex items-center gap-6 text-[12px] text-[#656971] pt-1 flex-wrap">
+        <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> Loyalty balances preserved</div>
+        <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> 2-week rollout</div>
+        <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> We pay the overlap month</div>
+      </div>
+    </div>
+
+    <!-- Side-by-side invoice diff -->
+    <div class="fade-up d3 rounded-[20px] border border-[#E6E8EB] bg-[#FAFAFB] p-5 shadow-[0_30px_60px_-30px_rgba(17,24,28,0.3)]">
+      <div class="text-[11px] uppercase tracking-[0.12em] font-semibold text-[#898D94] mono mb-3">Typical 6-store operator · monthly</div>
+
+      <div class="bg-white rounded-xl border border-[#E6E8EB] p-4 mb-3">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-[#22C55E] flex items-center justify-center text-white text-[10px] font-bold">s</span>
+            <span class="text-[13px] font-semibold text-[#475569]">SpringBig Pro</span>
+          </div>
+          <span class="text-[10px] text-[#898D94] mono">billed annually</span>
+        </div>
+        <div class="flex flex-col gap-1.5 text-[11.5px]">
+          <div class="flex justify-between"><span class="text-[#656971]">Platform base</span><span class="tabular-nums text-[#27272B]">$1,200</span></div>
+          <div class="flex justify-between"><span class="text-[#656971]">Per-location (×6)</span><span class="tabular-nums text-[#27272B]">$600</span></div>
+          <div class="flex justify-between"><span class="text-[#656971]">SMS overages</span><span class="tabular-nums text-[#27272B]">$420</span></div>
+          <div class="flex justify-between"><span class="text-[#656971]">&ldquo;Premium&rdquo; loyalty</span><span class="tabular-nums text-[#27272B]">$180</span></div>
+          <div class="flex justify-between pt-2 border-t border-[#EDEFF2] mt-1">
+            <span class="font-semibold text-[#161518]">Monthly total</span>
+            <span class="tabular-nums font-semibold text-[#161518] text-[14px]">$2,400</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center my-2">
+        <div class="flex items-center gap-1.5 text-[11px] text-[var(--sticky-orange)] font-semibold">
+          <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i> switch
+        </div>
+      </div>
+
+      <div class="bg-[#FFF8F4] border-2 border-[var(--sticky-orange)] rounded-xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <img src="../../assets/sticky-mark.png" class="h-4 w-auto" alt="" />
+            <span class="text-[13px] font-semibold text-[#161518]">Sticky Scale</span>
+          </div>
+          <span class="text-[10px] text-[#898D94] mono">no annual lock-in</span>
+        </div>
+        <div class="flex flex-col gap-1.5 text-[11.5px]">
+          <div class="flex justify-between"><span class="text-[#656971]">Scale plan base</span><span class="tabular-nums text-[#27272B]">$999</span></div>
+          <div class="flex justify-between"><span class="text-[#656971]">All 6 stores included</span><span class="tabular-nums text-[#0E8157] font-semibold">$0</span></div>
+          <div class="flex justify-between"><span class="text-[#656971]">250k emails, 30k SMS</span><span class="tabular-nums text-[#0E8157] font-semibold">included</span></div>
+          <div class="flex justify-between"><span class="text-[#656971]">Wallet loyalty</span><span class="tabular-nums text-[#0E8157] font-semibold">included</span></div>
+          <div class="flex justify-between pt-2 border-t border-[rgba(236,91,37,0.2)] mt-1">
+            <span class="font-semibold text-[#161518]">Monthly total</span>
+            <span class="tabular-nums font-semibold text-[var(--sticky-orange)] text-[14px]">$999</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-3 rounded-lg bg-[#0E8157] text-white px-4 py-2.5 flex items-center justify-between">
+        <span class="text-[11px] font-semibold uppercase tracking-wider">You save</span>
+        <span class="text-[18px] font-bold tabular-nums">$16,812 / yr</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HEADLINE COMPARISON TABLE -->
+<section id="comparison" class="py-24 bg-[#FAFAFB] border-y border-[#EDEFF2]">
+  <div class="max-w-[1100px] mx-auto px-6">
+    <div class="flex flex-col gap-4 max-w-[720px] mb-12 reveal">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        Feature comparison
+      </div>
+      <h2 class="text-[44px] leading-[1.04] tracking-[-0.025em] font-medium text-[#161518]" style="text-wrap:balance">
+        What you get for half the price.
+      </h2>
+    </div>
+
+    <div class="reveal rounded-2xl border border-[#E6E8EB] bg-white overflow-hidden">
+      <!-- Header row -->
+      <div class="grid grid-cols-[1.5fr_1fr_1fr] border-b border-[#EDEFF2]">
+        <div class="p-5 text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94]">Feature</div>
+        <div class="p-5 text-center border-l border-[#EDEFF2]">
+          <div class="flex items-center justify-center gap-1.5 mb-1">
+            <span class="w-4 h-4 rounded-full bg-[#22C55E] flex items-center justify-center text-white text-[9px] font-bold">s</span>
+            <span class="text-[13px] font-semibold text-[#475569]">SpringBig</span>
+          </div>
+        </div>
+        <div class="p-5 text-center border-l border-[#EDEFF2] bg-[#FFF8F4]">
+          <div class="flex items-center justify-center gap-1 mb-1">
+            <img src="../../assets/sticky-mark.png" class="h-3.5 w-auto" alt="" />
+            <span style="font-family:'Margot',cursive;font-style:italic" class="text-[14px] text-[var(--sticky-orange)]">sticky</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rows -->
+      <div class="text-[13.5px]">
+        <div class="comp-row grid grid-cols-[1.5fr_1fr_1fr] border-b border-[#EDEFF2]">
+          <div class="p-5 text-[#161518] font-medium">Email + SMS included per month</div>
+          <div class="p-5 text-center border-l border-[#EDEFF2] text-[#656971] tabular-nums">25k email</div>
+          <div class="p-5 text-center border-l border-[#EDEFF2] bg-[#FAFAFB] tabular-nums font-semibold text-[#0E8157]">250k email + 30k SMS</div>
+        </div>
+        <div class="comp-row grid grid-cols-[1.5fr_1fr_1fr] border-b border-[#EDEFF2]">
+          <div class="p-5 text-[#161518] font-medium">Native Apple + Google Wallet passes</div>
+          <div class="p-5 text-center border-l border-[#EDEFF2] text-[#898D94]"><i data-lucide="x" class="w-4 h-4 inline text-[#DC2626]"></i> add-on</div>
+          <div class="p-5 text-center border-l border-[#EDEFF2] bg-[#FAFAFB]"><i data-lucide="check" class="w-4 h-4 inline text-[#0E8157]"></i></div>
+        </div>
+        <div class="comp-row grid grid-cols-[1.5fr_1fr_1fr] border-b border-[#EDEFF2]">
+          <div class="p-5 text-[#161518] font-medium">Visual journey builder (not just drip)</div>
+          <div class="p-5 text-center border-l border-[#EDEFF2] text-[#898D94]">limited</div>
+          <div class="p-5 text-center border-l border-[#EDEFF2] bg-[#FAFAFB]"><i data-lucide="check" class="w-4 h-4 inline text-[#0E8157]"></i></div>
+        </div>
+        <div class="comp-row grid grid-cols-[1.5fr_1fr_1fr] border-b border-[#EDEFF2]">
+          <div class="p-5 text-[#161518] font-medium">Smart segments (AI-built, auto-refreshing)</div>
+          <div class="p-5 text-center border-l border-[#EDEFF2] text-[#898D94]"><i data-lucide="x" class="w-4 h-4 inline text-[#DC2626]"></i></div>
+          <div class="p-5 text-center border-l border-[#EDEFF2] bg-[#FAFAFB] text-[#0E8157] font-semibold tabular-nums">18 prebuilt</div>
+        </div>
+        <div class="comp-row grid grid-cols-[1.5fr_1fr_1fr] border-b border-[#EDEFF2]">
+          <div class="p-5 text-[#161518] font-medium">POS revenue attribution per send</div>
+          <div class="p-5 text-center border-l border-[#EDEFF2] text-[#898D94]">clicks only</div>
+          <div class="p-5 text-center border-l border-[#EDEFF2] bg-[#FAFAFB] text-[#0E8157] font-semibold">SKU-level dollars</div>
+        </div>
+        <div class="comp-row grid grid-cols-[1.5fr_1fr_1fr] border-b border-[#EDEFF2]">
+          <div class="p-5 text-[#161518] font-medium">Per-location pricing</div>
+          <div class="p-5 text-center border-l border-[#EDEFF2] text-[#DC2626] font-semibold tabular-nums">$100/store</div>
+          <div class="p-5 text-center border-l border-[#EDEFF2] bg-[#FAFAFB] text-[#0E8157] font-semibold">All included</div>
+        </div>
+        <div class="comp-row grid grid-cols-[1.5fr_1fr_1fr] border-b border-[#EDEFF2]">
+          <div class="p-5 text-[#161518] font-medium">Annual contract required</div>
+          <div class="p-5 text-center border-l border-[#EDEFF2] text-[#DC2626] font-semibold">yes · 12 mo</div>
+          <div class="p-5 text-center border-l border-[#EDEFF2] bg-[#FAFAFB] text-[#0E8157] font-semibold">month-to-month</div>
+        </div>
+        <div class="comp-row grid grid-cols-[1.5fr_1fr_1fr] border-b border-[#EDEFF2]">
+          <div class="p-5 text-[#161518] font-medium">Migration cost</div>
+          <div class="p-5 text-center border-l border-[#EDEFF2] text-[#656971] tabular-nums">$2,500+</div>
+          <div class="p-5 text-center border-l border-[#EDEFF2] bg-[#FAFAFB] text-[#0E8157] font-semibold tabular-nums">$0</div>
+        </div>
+        <div class="comp-row grid grid-cols-[1.5fr_1fr_1fr]">
+          <div class="p-5 text-[#161518] font-medium">Avg. support response</div>
+          <div class="p-5 text-center border-l border-[#EDEFF2] text-[#898D94] tabular-nums">~24 hr</div>
+          <div class="p-5 text-center border-l border-[#EDEFF2] bg-[#FAFAFB] text-[#0E8157] font-semibold tabular-nums">8 min</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 text-[11px] text-[#898D94] text-right mono">Data based on public SpringBig pricing + 12 operator migrations in 2025.</div>
+  </div>
+</section>
+
+<!-- WHAT WE MOVE FOR YOU -->
+<section class="py-24 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex flex-col gap-4 max-w-[720px] mb-10 reveal">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        The migration package
+      </div>
+      <h2 class="text-[44px] leading-[1.04] tracking-[-0.025em] font-medium text-[#161518]" style="text-wrap:balance">
+        Everything that lived in SpringBig comes with you.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-3 gap-4">
+      <div class="reveal rounded-2xl border border-[#E6E8EB] p-6 hover:border-[var(--sticky-orange)] hover:shadow-[0_14px_40px_-20px_rgba(236,91,37,0.25)] transition-all">
+        <div class="w-10 h-10 rounded-lg bg-[#ECFDF5] text-[#0E8157] flex items-center justify-center mb-4"><i data-lucide="users" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold text-[#161518]">Full member list</div>
+        <p class="text-[13px] text-[#5F5F61] leading-[1.55] mt-2">Names, phones, emails, birthdays, dispensary-specific custom fields. Deduped across your stores on the way in.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] p-6 hover:border-[var(--sticky-orange)] hover:shadow-[0_14px_40px_-20px_rgba(236,91,37,0.25)] transition-all">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center mb-4"><i data-lucide="coins" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold text-[#161518]">Loyalty balances</div>
+        <p class="text-[13px] text-[#5F5F61] leading-[1.55] mt-2">Every point your customers earned. Tier status. Redemption history. Zero resets, zero angry regulars.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] p-6 hover:border-[var(--sticky-orange)] hover:shadow-[0_14px_40px_-20px_rgba(236,91,37,0.25)] transition-all">
+        <div class="w-10 h-10 rounded-lg bg-[#EEF2FF] text-[#3730A3] flex items-center justify-center mb-4"><i data-lucide="file-text" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold text-[#161518]">Email templates</div>
+        <p class="text-[13px] text-[#5F5F61] leading-[1.55] mt-2">Our team rebuilds your top 10 in Sticky's editor, cleaner code, better deliverability, your exact brand.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] p-6 hover:border-[var(--sticky-orange)] hover:shadow-[0_14px_40px_-20px_rgba(236,91,37,0.25)] transition-all">
+        <div class="w-10 h-10 rounded-lg bg-[#F5F3FF] text-[#7C3AED] flex items-center justify-center mb-4"><i data-lucide="workflow" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold text-[#161518]">Automations &amp; drips</div>
+        <p class="text-[13px] text-[#5F5F61] leading-[1.55] mt-2">Birthday sends, winback flows, welcome series, every SpringBig automation, ported to Sticky's Journey Builder.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] p-6 hover:border-[var(--sticky-orange)] hover:shadow-[0_14px_40px_-20px_rgba(236,91,37,0.25)] transition-all">
+        <div class="w-10 h-10 rounded-lg bg-[#FFF3EB] text-[#D97706] flex items-center justify-center mb-4"><i data-lucide="tag" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold text-[#161518]">Tags &amp; segments</div>
+        <p class="text-[13px] text-[#5F5F61] leading-[1.55] mt-2">Every tag and segment comes with its membership intact. Plus, we auto-suggest which ones can be replaced by Sticky's smart segments.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-[#E6E8EB] p-6 hover:border-[var(--sticky-orange)] hover:shadow-[0_14px_40px_-20px_rgba(236,91,37,0.25)] transition-all">
+        <div class="w-10 h-10 rounded-lg bg-[#FEF2F2] text-[#DC2626] flex items-center justify-center mb-4"><i data-lucide="phone" class="w-5 h-5"></i></div>
+        <div class="text-[16px] font-semibold text-[#161518]">SMS short code &amp; keywords</div>
+        <p class="text-[13px] text-[#5F5F61] leading-[1.55] mt-2">We coordinate with your carrier to port your short code and keywords. No signup-flow changes your customers will notice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14-DAY TIMELINE -->
+<section class="py-24 bg-[#FAFAFB] border-y border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex flex-col gap-4 max-w-[720px] mb-12 reveal">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        The 14-day plan
+      </div>
+      <h2 class="text-[44px] leading-[1.04] tracking-[-0.025em] font-medium text-[#161518]" style="text-wrap:balance">
+        Two weeks. We do the work.
+      </h2>
+    </div>
+
+    <div class="relative grid grid-cols-4 gap-0">
+      <div class="absolute top-5 left-[12%] right-[12%] h-[2px] bg-[#E6E8EB]"></div>
+      <div class="reveal flex flex-col items-center text-center px-4 relative">
+        <div class="w-10 h-10 rounded-full bg-[var(--sticky-orange)] text-white flex items-center justify-center text-[14px] font-bold relative z-10">1</div>
+        <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94] mt-3">Days 1–3</div>
+        <div class="text-[15px] font-semibold text-[#161518] mt-1">Data export + audit</div>
+        <p class="text-[12.5px] text-[#5F5F61] leading-[1.5] mt-2">We pull a full export from SpringBig, audit for duplicates, and show you what's coming over.</p>
+      </div>
+      <div class="reveal flex flex-col items-center text-center px-4 relative">
+        <div class="w-10 h-10 rounded-full bg-[var(--sticky-orange)] text-white flex items-center justify-center text-[14px] font-bold relative z-10">2</div>
+        <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94] mt-3">Days 4–7</div>
+        <div class="text-[15px] font-semibold text-[#161518] mt-1">POS reconnect</div>
+        <p class="text-[12.5px] text-[#5F5F61] leading-[1.5] mt-2">Sticky taps into your POS directly. Real-time transaction feed live before week's end.</p>
+      </div>
+      <div class="reveal flex flex-col items-center text-center px-4 relative">
+        <div class="w-10 h-10 rounded-full bg-[var(--sticky-orange)] text-white flex items-center justify-center text-[14px] font-bold relative z-10">3</div>
+        <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94] mt-3">Days 8–11</div>
+        <div class="text-[15px] font-semibold text-[#161518] mt-1">Templates + journeys</div>
+        <p class="text-[12.5px] text-[#5F5F61] leading-[1.5] mt-2">We rebuild your top 10 in Sticky, send test blasts, and tune deliverability.</p>
+      </div>
+      <div class="reveal flex flex-col items-center text-center px-4 relative">
+        <div class="w-10 h-10 rounded-full bg-[#0E8157] text-white flex items-center justify-center text-[14px] font-bold relative z-10">4</div>
+        <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[#0E8157] mt-3">Days 12–14</div>
+        <div class="text-[15px] font-semibold text-[#161518] mt-1">Go live. Cancel SpringBig.</div>
+        <p class="text-[12.5px] text-[#5F5F61] leading-[1.5] mt-2">First campaign sends. We send you the cancellation template for your SpringBig rep.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER STORY -->
+<section class="py-24 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="rounded-[24px] border border-[#E6E8EB] bg-[#FAFAFB] p-10 grid grid-cols-[1.4fr_1fr] gap-10 items-center">
+      <div class="flex flex-col gap-6">
+        <div class="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.1em] uppercase text-[var(--sticky-orange)]">
+          <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+          Switched · Canopy Crossroads
+        </div>
+        <blockquote class="text-[30px] leading-[1.2] tracking-[-0.02em] font-medium text-[#161518]" style="text-wrap:balance">
+          &ldquo;We went from $1,800 to $480 a month. Every point balance, every template, every automation came over. I lost sleep expecting disaster. It was the smoothest migration we've ever done.&rdquo;
+        </blockquote>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-[#3B82F6] text-white font-semibold text-[15px] flex items-center justify-center">RC</div>
+          <div>
+            <div class="text-[14px] font-semibold text-[#161518]">Reese Calloway</div>
+            <div class="text-[12px] text-[#656971]">Director of Marketing, Canopy Crossroads · 6 stores</div>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-2xl bg-[#0E8157] text-white p-5">
+          <div class="text-[40px] font-semibold tabular-nums leading-none">73%</div>
+          <div class="text-[11px] text-white/80 mt-2">Cost cut vs SpringBig</div>
+        </div>
+        <div class="rounded-2xl bg-[var(--sticky-orange)] text-white p-5">
+          <div class="text-[40px] font-semibold tabular-nums leading-none">12d</div>
+          <div class="text-[11px] text-white/80 mt-2">Start-to-go-live</div>
+        </div>
+        <div class="rounded-2xl bg-white border border-[#E6E8EB] text-[#161518] p-5 col-span-2">
+          <div class="text-[30px] font-semibold tabular-nums leading-none">0 <span class="text-[14px] text-[#898D94] font-normal">lost records</span></div>
+          <div class="text-[11px] text-[#656971] mt-2">84,210 members, 6 stores, all loyalty balances preserved.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-20 bg-[#FAFAFB] border-t border-[#EDEFF2]">
+  <div class="max-w-[920px] mx-auto px-6">
+    <h2 class="text-[40px] leading-[1.04] tracking-[-0.02em] font-medium text-[#161518] mb-8 reveal">Common questions about switching.</h2>
+    <div class="flex flex-col gap-3">
+      <details class="group rounded-xl border border-[#E6E8EB] bg-white p-5 open:border-[var(--sticky-orange)]">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="text-[16px] font-semibold text-[#161518]">I'm locked into a SpringBig annual contract. Can I still switch?</span>
+          <i data-lucide="plus" class="w-4 h-4 text-[#898D94] group-open:hidden"></i>
+          <i data-lucide="minus" class="w-4 h-4 text-[var(--sticky-orange)] hidden group-open:block"></i>
+        </summary>
+        <p class="text-[14px] text-[#5F5F61] leading-[1.6] mt-3">Yes. We've moved 47 operators off SpringBig contracts in 2025, including mid-term. You stay on SpringBig until your renewal date, Sticky runs in parallel free for the overlap, and you don't flip switches until your contract ends. We pay for the overlap month.</p>
+      </details>
+      <details class="group rounded-xl border border-[#E6E8EB] bg-white p-5">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="text-[16px] font-semibold text-[#161518]">Will my customers notice?</span>
+          <i data-lucide="plus" class="w-4 h-4 text-[#898D94] group-open:hidden"></i>
+          <i data-lucide="minus" class="w-4 h-4 text-[var(--sticky-orange)] hidden group-open:block"></i>
+        </summary>
+        <p class="text-[14px] text-[#5F5F61] leading-[1.6] mt-3">Only in a good way. Same short code. Same loyalty balances. Same sender name. Their wallet cards upgrade to Apple Wallet, which they actually use. The new templates are sharper. Opt-out is preserved byte-for-byte.</p>
+      </details>
+      <details class="group rounded-xl border border-[#E6E8EB] bg-white p-5">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="text-[16px] font-semibold text-[#161518]">How are loyalty balances preserved exactly?</span>
+          <i data-lucide="plus" class="w-4 h-4 text-[#898D94] group-open:hidden"></i>
+          <i data-lucide="minus" class="w-4 h-4 text-[var(--sticky-orange)] hidden group-open:block"></i>
+        </summary>
+        <p class="text-[14px] text-[#5F5F61] leading-[1.6] mt-3">We pull the SpringBig loyalty ledger (points, tier, lifetime spend) and import it into Sticky's member record. You pick your point-value mapping. We generate a before/after reconciliation report and share it with you before cutover.</p>
+      </details>
+      <details class="group rounded-xl border border-[#E6E8EB] bg-white p-5">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="text-[16px] font-semibold text-[#161518]">What if it goes badly? Can I go back?</span>
+          <i data-lucide="plus" class="w-4 h-4 text-[#898D94] group-open:hidden"></i>
+          <i data-lucide="minus" class="w-4 h-4 text-[var(--sticky-orange)] hidden group-open:block"></i>
+        </summary>
+        <p class="text-[14px] text-[#5F5F61] leading-[1.6] mt-3">Your first 60 days on Sticky are money-back guaranteed. We keep a full parallel data snapshot of your SpringBig state for 90 days post-migration, so reverting is literally one support ticket. It's never happened, but the option is there.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-28 bg-[#161518] text-white relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(800px 400px at 20% 0%, rgba(236,91,37,0.2), transparent 60%)"></div>
+  <div class="relative max-w-[1240px] mx-auto px-6 text-center flex flex-col items-center gap-6">
+    <h2 class="text-[60px] leading-[1.02] tracking-[-0.03em] font-medium" style="text-wrap:balance">
+      Off SpringBig in 14 days.
+      <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[76px]">We do the work.</span>
+    </h2>
+    <p class="text-[17px] text-white/70 max-w-[640px]" style="text-wrap:pretty">
+      Send us your SpringBig bill. We'll send back a migration plan, a savings number, and a go-live date.
+    </p>
+    <div class="flex items-center gap-3 mt-2">
+      <a href="../book-demo.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium transition-colors gap-1.5">
+        Get a switch quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+      <a href="../pricing.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-white/10 text-white hover:bg-white/15 font-medium transition-colors gap-1.5 border border-white/20">
+        See Sticky pricing
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-white border-t border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6 py-12">
+    <div class="border-t-0 flex items-center justify-between text-[11.5px] text-[#898D94] pb-0">
+      <span>© 2026 Sticky, Inc. · Made for cannabis operators.</span>
+      <div class="flex items-center gap-4">
+        <a href="../index.html" class="hover:text-[#161518]">Home</a>
+        <a href="../pricing.html" class="hover:text-[#161518]">Pricing</a>
+        <a href="../book-demo.html" class="hover:text-[#161518]">Book a demo</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  lucide.createIcons();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

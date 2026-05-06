@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Wallet Loyalty · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  html, body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: #fff;
+    color: #161518;
+    font-feature-settings: 'ss01','cv11';
+  }
+  ::selection { background: rgba(236,91,37,0.2); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-up { animation: fadeUp .6s cubic-bezier(.22,1,.36,1) both; }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .13s; } .d3 { animation-delay: .21s; } .d4 { animation-delay: .29s; } .d5 { animation-delay: .37s; }
+
+  /* Apple Wallet pass, stacked look */
+  .pass {
+    border-radius: 16px;
+    padding: 18px 20px;
+    color: white;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.15) inset,
+      0 30px 60px -24px rgba(17,24,28,0.45),
+      0 8px 24px -8px rgba(17,24,28,0.18);
+    position: relative;
+    overflow: hidden;
+  }
+  .pass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(400px 160px at 80% -20%, rgba(255,255,255,0.18), transparent 60%);
+    pointer-events: none;
+  }
+
+  /* Lock screen mock */
+  .lockscreen {
+    width: 320px;
+    background: linear-gradient(180deg, #2c2a30, #161518);
+    border-radius: 44px;
+    padding: 10px;
+    box-shadow:
+      0 30px 60px -20px rgba(17,24,28,0.4),
+      0 10px 24px -10px rgba(17,24,28,0.2),
+      inset 0 0 0 1px rgba(255,255,255,0.06);
+  }
+  .lockscreen-inner {
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.55)),
+      linear-gradient(135deg, #4a3a2a 0%, #2b2320 50%, #1a1618 100%);
+    border-radius: 36px;
+    min-height: 620px;
+    padding: 22px 16px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .lockscreen-notch {
+    position: absolute;
+    top: 18px; left: 50%; transform: translateX(-50%);
+    width: 96px; height: 26px;
+    background: #000;
+    border-radius: 999px;
+  }
+
+  .push-card {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 18px;
+    padding: 10px 12px;
+    color: #161518;
+    box-shadow: 0 12px 24px -8px rgba(0,0,0,0.4);
+  }
+
+  /* Channel compare bars */
+  .bar-track { height: 10px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transform-origin: left; animation: grow 1.2s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* Scan glow */
+  @keyframes scan-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(236,91,37,0.35); }
+    50% { box-shadow: 0 0 0 8px rgba(236,91,37,0); }
+  }
+  .scan-pulse { animation: scan-pulse 2s ease-in-out infinite; }
+</style>
+</head>
+<body data-screen-label="Wallet Loyalty feature page">
+
+<!-- Nav -->
+<div class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 border-b border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6 h-[64px] flex items-center">
+    <a href="index.html" class="flex items-center gap-1.5">
+      <img src="../assets/sticky-mark.png" class="h-6 w-auto" alt="" />
+      <span style="font-family:'Margot',cursive;font-style:italic" class="text-[28px] text-[var(--sticky-orange)] leading-none pb-0.5">sticky</span>
+    </a>
+    <nav class="ml-10 hidden md:flex items-center gap-1 text-[14px] text-[#656971]">
+      <a href="index.html" class="px-3 h-9 rounded-md hover:bg-[#F4F4F6] hover:text-[#161518] flex items-center">Platform</a>
+      <a href="email.html" class="px-3 h-9 rounded-md hover:bg-[#F4F4F6] hover:text-[#161518] flex items-center">Email</a>
+      <a href="sms.html" class="px-3 h-9 rounded-md hover:bg-[#F4F4F6] hover:text-[#161518] flex items-center">SMS</a>
+      <a href="wallet.html" class="px-3 h-9 rounded-md bg-[#F4F4F6] text-[#161518] flex items-center">Wallet loyalty</a>
+      <a href="#" class="px-3 h-9 rounded-md hover:bg-[#F4F4F6] hover:text-[#161518] flex items-center">Journey Builder</a>
+    </nav>
+    <div class="ml-auto flex items-center gap-2">
+      <a href="book-demo.html" class="inline-flex items-center justify-center h-9 px-3.5 text-[13px] rounded-md bg-white text-[#161518] border border-[#E6E8EB] hover:bg-[#F8F9FA] font-medium">Book a demo</a>
+      <a href="#" class="inline-flex items-center justify-center h-9 px-3.5 text-[13px] rounded-md bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium gap-1.5">Start free <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- HERO                                          -->
+<!-- ============================================ -->
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(1000px 500px at 80% -10%, rgba(236,91,37,0.1), transparent 60%)"></div>
+  <div class="relative max-w-[1240px] mx-auto px-6 pt-20 pb-16">
+    <div class="grid grid-cols-[1.1fr_1fr] gap-14 items-center">
+      <div class="flex flex-col gap-6">
+        <div class="fade-up d1 inline-flex items-center gap-2 text-[12px] font-medium text-[#27272B] bg-white border border-[#E6E8EB] rounded-full pl-2 pr-3.5 py-1 self-start shadow-[0_1px_2px_rgba(17,24,28,0.04)]">
+          <span class="px-1.5 py-0.5 text-[10px] uppercase tracking-wider bg-[var(--sticky-orange)] text-white rounded-full">Since 2022</span>
+          Cannabis's original wallet-loyalty platform.
+        </div>
+
+        <h1 class="fade-up d2 text-[72px] leading-[0.96] tracking-[-0.035em] font-medium" style="text-wrap:balance">
+          Loyalty that lives
+          <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[86px] pr-1">already</span>
+          on their phone.
+        </h1>
+
+        <p class="fade-up d3 text-[20px] leading-[1.5] text-[#5F5F61] max-w-[560px]" style="text-wrap:pretty">
+          No app to download. No punch-card to lose. No QR link to the web that pretends to be a wallet pass. Real Apple Wallet &amp; Google Wallet cards, and a PWA fallback so no smartphone is left behind.
+        </p>
+
+        <div class="fade-up d4 flex items-center gap-3">
+          <a href="book-demo.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium gap-1.5 shadow-[0_1px_0_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.2)]">
+            See it in action <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#push" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-white text-[#161518] border border-[#E6E8EB] hover:bg-[#F8F9FA] font-medium">
+            Free, unlimited push →
+          </a>
+        </div>
+
+        <div class="fade-up d5 flex items-center gap-6 text-[12px] text-[#656971] pt-2 flex-wrap">
+          <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> 1,400+ dispensaries</div>
+          <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> 4.2M active passes</div>
+          <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> 0.00001% install friction</div>
+        </div>
+      </div>
+
+      <!-- Stacked pass demo -->
+      <div class="relative flex items-center justify-center h-[540px]">
+        <!-- back card -->
+        <div class="pass absolute" style="width: 280px; top: 30px; right: 40px; background: linear-gradient(135deg, #1e3a2b, #0E8157); transform: rotate(-6deg);">
+          <div class="flex items-center justify-between mb-3">
+            <img src="../assets/sticky-mark.png" class="h-4 w-auto brightness-0 invert opacity-90" alt="" />
+            <span class="text-[9px] uppercase tracking-[0.12em] opacity-80">Stamp card</span>
+          </div>
+          <div class="text-[11px] opacity-75 mb-1">Canopy Crossroads</div>
+          <div class="text-[22px] font-medium leading-tight mb-3">Buy 9, 10th free</div>
+          <div class="flex items-center gap-1.5 mb-2">
+            <span class="w-5 h-5 rounded-full bg-white/95 flex items-center justify-center text-[#0E8157]"><i data-lucide="check" class="w-3 h-3"></i></span>
+            <span class="w-5 h-5 rounded-full bg-white/95 flex items-center justify-center text-[#0E8157]"><i data-lucide="check" class="w-3 h-3"></i></span>
+            <span class="w-5 h-5 rounded-full bg-white/95 flex items-center justify-center text-[#0E8157]"><i data-lucide="check" class="w-3 h-3"></i></span>
+            <span class="w-5 h-5 rounded-full bg-white/95 flex items-center justify-center text-[#0E8157]"><i data-lucide="check" class="w-3 h-3"></i></span>
+            <span class="w-5 h-5 rounded-full bg-white/25 border border-white/30"></span>
+            <span class="w-5 h-5 rounded-full bg-white/25 border border-white/30"></span>
+            <span class="w-5 h-5 rounded-full bg-white/25 border border-white/30"></span>
+            <span class="w-5 h-5 rounded-full bg-white/25 border border-white/30"></span>
+            <span class="w-5 h-5 rounded-full bg-white/25 border border-white/30"></span>
+          </div>
+        </div>
+
+        <!-- middle card -->
+        <div class="pass absolute" style="width: 290px; top: 110px; right: 10px; background: linear-gradient(135deg, #3b1e5a, #7C3AED); transform: rotate(-2deg);">
+          <div class="flex items-center justify-between mb-3">
+            <img src="../assets/sticky-mark.png" class="h-4 w-auto brightness-0 invert opacity-90" alt="" />
+            <span class="text-[9px] uppercase tracking-[0.12em] opacity-80">Cashback</span>
+          </div>
+          <div class="text-[11px] opacity-75 mb-1">Green Leaf Co.</div>
+          <div class="flex items-end gap-2 mb-3">
+            <div class="text-[40px] leading-none tabular-nums font-medium">$24.50</div>
+          </div>
+          <div class="text-[10px] opacity-70 mb-2">Available at next pickup</div>
+          <div class="flex items-center justify-between text-[10px] opacity-90">
+            <span>Member since Mar 2024</span>
+            <span>★★★★☆ Gold</span>
+          </div>
+        </div>
+
+        <!-- front card - the hero -->
+        <div class="pass relative" style="width: 300px; background: linear-gradient(135deg, #2a1a12, #EC5B25 120%); margin-top: 200px; margin-left: -40px; transform: rotate(1deg);">
+          <div class="flex items-center justify-between mb-3">
+            <img src="../assets/sticky-mark.png" class="h-4 w-auto brightness-0 invert opacity-90" alt="" />
+            <span class="text-[9px] uppercase tracking-[0.12em] opacity-80">Rewards</span>
+          </div>
+          <div class="text-[11px] opacity-75 mb-1">Green Leaf Co.</div>
+          <div style="font-family:'Margot',cursive;font-style:italic" class="text-[40px] leading-none mb-3">Mara</div>
+          <div class="flex items-end gap-4 mb-4">
+            <div>
+              <div class="text-[10px] opacity-70 uppercase tracking-wider">Points</div>
+              <div class="text-[28px] leading-none tabular-nums font-medium">2,140</div>
+            </div>
+            <div>
+              <div class="text-[10px] opacity-70 uppercase tracking-wider">Tier</div>
+              <div class="text-[20px] leading-none font-medium pt-1">Gold ★</div>
+            </div>
+            <div class="ml-auto w-14 h-14 bg-white rounded-md flex items-center justify-center scan-pulse">
+              <svg viewBox="0 0 60 60" class="w-10 h-10" fill="#161518">
+                <!-- QR-ish -->
+                <rect x="0" y="0" width="15" height="15"/>
+                <rect x="3" y="3" width="9" height="9" fill="#fff"/>
+                <rect x="6" y="6" width="3" height="3"/>
+                <rect x="45" y="0" width="15" height="15"/>
+                <rect x="48" y="3" width="9" height="9" fill="#fff"/>
+                <rect x="51" y="6" width="3" height="3"/>
+                <rect x="0" y="45" width="15" height="15"/>
+                <rect x="3" y="48" width="9" height="9" fill="#fff"/>
+                <rect x="6" y="51" width="3" height="3"/>
+                <rect x="20" y="5" width="3" height="3"/>
+                <rect x="25" y="5" width="3" height="3"/>
+                <rect x="30" y="5" width="3" height="3"/>
+                <rect x="20" y="20" width="3" height="3"/>
+                <rect x="25" y="20" width="3" height="3"/>
+                <rect x="35" y="20" width="3" height="3"/>
+                <rect x="40" y="20" width="3" height="3"/>
+                <rect x="20" y="30" width="3" height="3"/>
+                <rect x="30" y="30" width="3" height="3"/>
+                <rect x="40" y="30" width="3" height="3"/>
+                <rect x="25" y="40" width="3" height="3"/>
+                <rect x="35" y="40" width="3" height="3"/>
+                <rect x="40" y="40" width="3" height="3"/>
+                <rect x="45" y="45" width="3" height="3"/>
+                <rect x="50" y="50" width="3" height="3"/>
+              </svg>
+            </div>
+          </div>
+          <div class="h-1 bg-white/20 rounded-full overflow-hidden mb-1">
+            <div class="h-full bg-white" style="width: 71%;"></div>
+          </div>
+          <div class="text-[9.5px] opacity-80">860 pts to Platinum</div>
+        </div>
+
+        <!-- Floating "Add to Apple Wallet" pill -->
+        <div class="absolute -bottom-2 right-6 bg-black text-white rounded-lg px-4 py-2.5 flex items-center gap-2 shadow-xl">
+          <i data-lucide="apple" class="w-4 h-4"></i>
+          <div class="flex flex-col leading-none">
+            <span class="text-[8px] opacity-70 uppercase tracking-wider">Add to</span>
+            <span class="text-[13px] font-semibold">Apple Wallet</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- THE PIONEER SECTION                          -->
+<!-- ============================================ -->
+<section class="py-20 border-t border-[#EDEFF2] bg-[#FAFAFB]">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="grid grid-cols-[1.2fr_1fr] gap-14 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)] mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+          The original
+        </div>
+        <h2 class="text-[44px] leading-[1.05] tracking-[-0.025em] font-medium mb-5" style="text-wrap:balance">
+          We didn't invent wallet passes. We brought them to <em class="not-italic" style="font-family:'Margot',cursive;font-style:italic">cannabis.</em>
+        </h2>
+        <p class="text-[17px] leading-[1.5] text-[#656971] mb-5" style="text-wrap:pretty">
+          Apple and Google built the wallet frameworks. We were the first to bet the farm on them for dispensary loyalty, back in 2022, while every other vendor was still shipping React Native apps no one installed. We've spent four years tuning provisioning flows, push permission rates, tier-update latency, barcode rendering on every POS scanner.
+        </p>
+        <p class="text-[17px] leading-[1.5] text-[#656971]" style="text-wrap:pretty">
+          Our competitors followed. Most of them ship a <em>link to a web page that looks like a wallet pass</em>, not the real thing. Ours installs natively, updates in place, survives phone migrations, and sends push without an app icon.
+        </p>
+      </div>
+
+      <!-- Timeline -->
+      <div class="relative pl-8">
+        <div class="absolute left-[11px] top-2 bottom-2 w-px bg-[#E6E8EB]"></div>
+        <div class="relative mb-8">
+          <div class="absolute -left-8 top-1 w-5 h-5 rounded-full bg-[var(--sticky-orange)] border-4 border-[#FAFAFB]"></div>
+          <div class="text-[11px] uppercase tracking-wider text-[var(--sticky-orange)] font-semibold mb-1">Feb 2022</div>
+          <div class="text-[15px] font-medium mb-0.5">First cannabis wallet pass shipped.</div>
+          <div class="text-[13px] text-[#656971]">Single store in Portland, OR. 340 passes in week one.</div>
+        </div>
+        <div class="relative mb-8">
+          <div class="absolute -left-8 top-1 w-5 h-5 rounded-full bg-[var(--sticky-orange)] border-4 border-[#FAFAFB]"></div>
+          <div class="text-[11px] uppercase tracking-wider text-[var(--sticky-orange)] font-semibold mb-1">Q4 2022</div>
+          <div class="text-[15px] font-medium mb-0.5">Added Google Wallet parity.</div>
+          <div class="text-[13px] text-[#656971]">Same card, same push, same barcode, two ecosystems.</div>
+        </div>
+        <div class="relative mb-8">
+          <div class="absolute -left-8 top-1 w-5 h-5 rounded-full bg-[var(--sticky-orange)] border-4 border-[#FAFAFB]"></div>
+          <div class="text-[11px] uppercase tracking-wider text-[var(--sticky-orange)] font-semibold mb-1">2024</div>
+          <div class="text-[15px] font-medium mb-0.5">Competitors pivoted to "wallet."</div>
+          <div class="text-[13px] text-[#656971]">Most shipped web-link approximations. The market noticed.</div>
+        </div>
+        <div class="relative">
+          <div class="absolute -left-8 top-1 w-5 h-5 rounded-full bg-[#0E8157] border-4 border-[#FAFAFB] flex items-center justify-center"><i data-lucide="check" class="w-2.5 h-2.5 text-white"></i></div>
+          <div class="text-[11px] uppercase tracking-wider text-[#0E8157] font-semibold mb-1">Today</div>
+          <div class="text-[15px] font-medium mb-0.5">4.2M active passes. 1,400+ stores.</div>
+          <div class="text-[13px] text-[#656971]">The bar, not the follower.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- THE FIVE CARD TYPES                          -->
+<!-- ============================================ -->
+<section class="py-24">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="max-w-[760px] mb-14">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)] mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        Five card types, one wallet
+      </div>
+      <h2 class="text-[48px] leading-[1.02] tracking-[-0.025em] font-medium" style="text-wrap:balance">Every loyalty program you've ever wanted to run.</h2>
+      <p class="text-[17px] text-[#656971] mt-4 leading-[1.5]">Not all stores run points. Some run stamps. Some want cashback. Some want a membership tier. We ship every shape of loyalty, and you can issue more than one per customer.</p>
+    </div>
+
+    <div class="grid grid-cols-3 gap-5">
+      <!-- Rewards -->
+      <div class="rounded-2xl border border-[#EDEFF2] p-6 flex flex-col gap-5 hover:shadow-[0_12px_32px_-12px_rgba(17,24,28,0.1)] transition-all">
+        <div class="pass" style="background: linear-gradient(135deg, #2a1a12, #EC5B25);">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[9px] uppercase tracking-wider opacity-80">Rewards</span>
+            <i data-lucide="star" class="w-3.5 h-3.5 opacity-80"></i>
+          </div>
+          <div class="text-[9px] opacity-70 mb-1">Green Leaf</div>
+          <div class="text-[24px] font-medium leading-none mb-1 tabular-nums">2,140 pts</div>
+          <div class="text-[9px] opacity-70">Gold · 860 to Platinum</div>
+        </div>
+        <div>
+          <div class="text-[15px] font-semibold mb-1">Reward Cards (points)</div>
+          <div class="text-[13px] text-[#656971] leading-[1.5]">The classic. Customers earn points per dollar spent, redeem for product or discount tiers. Real-time balance updates on the pass after every POS swipe.</div>
+        </div>
+      </div>
+
+      <!-- Stamp -->
+      <div class="rounded-2xl border border-[#EDEFF2] p-6 flex flex-col gap-5 hover:shadow-[0_12px_32px_-12px_rgba(17,24,28,0.1)] transition-all">
+        <div class="pass" style="background: linear-gradient(135deg, #1e3a2b, #0E8157);">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[9px] uppercase tracking-wider opacity-80">Stamp card</span>
+            <i data-lucide="stamp" class="w-3.5 h-3.5 opacity-80"></i>
+          </div>
+          <div class="text-[9px] opacity-70 mb-1">Canopy Crossroads</div>
+          <div class="text-[13px] font-medium leading-tight mb-2">Buy 9, 10th free</div>
+          <div class="flex gap-1">
+            <span class="w-3 h-3 rounded-full bg-white"></span>
+            <span class="w-3 h-3 rounded-full bg-white"></span>
+            <span class="w-3 h-3 rounded-full bg-white"></span>
+            <span class="w-3 h-3 rounded-full bg-white"></span>
+            <span class="w-3 h-3 rounded-full bg-white/25"></span>
+            <span class="w-3 h-3 rounded-full bg-white/25"></span>
+            <span class="w-3 h-3 rounded-full bg-white/25"></span>
+          </div>
+        </div>
+        <div>
+          <div class="text-[15px] font-semibold mb-1">Stamp Cards</div>
+          <div class="text-[13px] text-[#656971] leading-[1.5]">The "buy 9, 10th free" coffee shop model, ported to pre-rolls, vapes, edibles. Visual, fun, satisfying to fill. Great for drip visits.</div>
+        </div>
+      </div>
+
+      <!-- Cashback -->
+      <div class="rounded-2xl border border-[#EDEFF2] p-6 flex flex-col gap-5 hover:shadow-[0_12px_32px_-12px_rgba(17,24,28,0.1)] transition-all">
+        <div class="pass" style="background: linear-gradient(135deg, #3b1e5a, #7C3AED);">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[9px] uppercase tracking-wider opacity-80">Cashback</span>
+            <i data-lucide="wallet" class="w-3.5 h-3.5 opacity-80"></i>
+          </div>
+          <div class="text-[9px] opacity-70 mb-1">Green Leaf Co.</div>
+          <div class="text-[26px] font-medium leading-none mb-1 tabular-nums">$24.50</div>
+          <div class="text-[9px] opacity-70">Available at next pickup</div>
+        </div>
+        <div>
+          <div class="text-[15px] font-semibold mb-1">Cashback Cards</div>
+          <div class="text-[13px] text-[#656971] leading-[1.5]">% back in real dollars, not funny-money points. Shows up on the lock screen. Customers understand it instantly. Redemption rates crush points-based.</div>
+        </div>
+      </div>
+
+      <!-- Membership -->
+      <div class="rounded-2xl border border-[#EDEFF2] p-6 flex flex-col gap-5 hover:shadow-[0_12px_32px_-12px_rgba(17,24,28,0.1)] transition-all">
+        <div class="pass" style="background: linear-gradient(135deg, #0a0a0a, #2a2a2a);">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[9px] uppercase tracking-wider opacity-80">Membership</span>
+            <i data-lucide="crown" class="w-3.5 h-3.5 opacity-80"></i>
+          </div>
+          <div class="text-[9px] opacity-70 mb-1">Sky High Club</div>
+          <div style="font-family:'Margot',cursive;font-style:italic" class="text-[22px] leading-none mb-2 text-[#EC5B25]">Platinum</div>
+          <div class="text-[9px] opacity-70">Member since 2023 · Exp 12/2026</div>
+        </div>
+        <div>
+          <div class="text-[15px] font-semibold mb-1">Membership Cards</div>
+          <div class="text-[13px] text-[#656971] leading-[1.5]">Paid or invite-only clubs. Annual dues, perks, early-access drops. The status object. Push VIP-only offers right to the card.</div>
+        </div>
+      </div>
+
+      <!-- Coupon -->
+      <div class="rounded-2xl border border-[#EDEFF2] p-6 flex flex-col gap-5 hover:shadow-[0_12px_32px_-12px_rgba(17,24,28,0.1)] transition-all">
+        <div class="pass" style="background: linear-gradient(135deg, #5a3a0a, #D97706);">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[9px] uppercase tracking-wider opacity-80">Coupon</span>
+            <i data-lucide="ticket-percent" class="w-3.5 h-3.5 opacity-80"></i>
+          </div>
+          <div class="text-[9px] opacity-70 mb-1">4/20 Drop</div>
+          <div class="text-[22px] font-medium leading-none mb-1">30% OFF</div>
+          <div class="text-[9px] opacity-70">Expires Apr 20 · one-time</div>
+        </div>
+        <div>
+          <div class="text-[15px] font-semibold mb-1">Coupon Cards</div>
+          <div class="text-[13px] text-[#656971] leading-[1.5]">One-time or multi-use. Auto-expires. Great campaign vehicle, text a link, they add it to Wallet, it sits there until they walk in.</div>
+        </div>
+      </div>
+
+      <!-- Mix & match -->
+      <div class="rounded-2xl border border-[#EDEFF2] bg-[#FAFAFB] p-6 flex flex-col gap-4 justify-center">
+        <div class="w-10 h-10 rounded-lg bg-white border border-[#E6E8EB] flex items-center justify-center"><i data-lucide="layers" class="w-5 h-5 text-[var(--sticky-orange)]"></i></div>
+        <div>
+          <div class="text-[16px] font-semibold mb-1">Mix. Match. Issue many per customer.</div>
+          <div class="text-[13.5px] text-[#656971] leading-[1.5]">A Gold member can hold their Rewards card <em>and</em> a 4/20 coupon <em>and</em> a stamp card for pre-rolls. All live, all pushed to, all tracked.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- APPLE WALLET FOCUS                           -->
+<!-- ============================================ -->
+<section class="py-24 bg-[#FAFAFB] border-y border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="grid grid-cols-[1.05fr_1fr] gap-14 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)] mb-4">
+          <i data-lucide="apple" class="w-3.5 h-3.5"></i>
+          Apple Wallet
+        </div>
+        <h2 class="text-[48px] leading-[1.02] tracking-[-0.025em] font-medium mb-5" style="text-wrap:balance">
+          No one wants another app. <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[56px]">Everyone</span> already has Wallet.
+        </h2>
+        <p class="text-[17px] leading-[1.5] text-[#656971] mb-8" style="text-wrap:pretty">
+          You don't fight for home-screen real estate. You don't fight the App Store review. You don't pay for installs. The pass is already there, in a folder Apple built and polished, right next to their boarding passes and Starbucks card.
+        </p>
+
+        <div class="flex flex-col gap-5">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-[var(--sticky-orange)]/10 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="zap" class="w-4 h-4 text-[var(--sticky-orange)]"></i></div>
+            <div>
+              <div class="text-[15.5px] font-semibold mb-1">5-second install, no store, no password.</div>
+              <div class="text-[14px] text-[#656971] leading-[1.5]">Tap "Add to Wallet." Done. No email verification, no birthday re-entry, no "also download our app to see your points."</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-[var(--sticky-orange)]/10 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="refresh-cw" class="w-4 h-4 text-[var(--sticky-orange)]"></i></div>
+            <div>
+              <div class="text-[15.5px] font-semibold mb-1">Live updates, in place.</div>
+              <div class="text-[14px] text-[#656971] leading-[1.5]">They spend $40 at Store 2. By the time they're at the counter, the pass shows the new point total. No refresh, no app reopen.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-[var(--sticky-orange)]/10 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="map-pin" class="w-4 h-4 text-[var(--sticky-orange)]"></i></div>
+            <div>
+              <div class="text-[15.5px] font-semibold mb-1">Location-triggered lock-screen.</div>
+              <div class="text-[14px] text-[#656971] leading-[1.5]">Customer walks into the mall. The pass surfaces itself on their lock screen with their barcode ready. Bud-tender just scans.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-[var(--sticky-orange)]/10 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="brush" class="w-4 h-4 text-[var(--sticky-orange)]"></i></div>
+            <div>
+              <div class="text-[15.5px] font-semibold mb-1">Your brand, not Apple's.</div>
+              <div class="text-[14px] text-[#656971] leading-[1.5]">Custom gradient. Logo. Typeface. Barcode type. Back-of-card fields. Field labels. We give you a real designer's kit, not a template with five color swatches.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-[var(--sticky-orange)]/10 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="scan-line" class="w-4 h-4 text-[var(--sticky-orange)]"></i></div>
+            <div>
+              <div class="text-[15.5px] font-semibold mb-1">Every POS scanner works.</div>
+              <div class="text-[14px] text-[#656971] leading-[1.5]">Dutchie, Treez, Jane, Flowhub, BioTrack, Leaflogix, we render the right barcode type for each. No integrations to babysit.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Apple wallet stack -->
+      <div class="flex justify-center">
+        <div style="width: 330px;">
+          <div class="text-[11px] uppercase tracking-[0.15em] text-[#898D94] font-semibold mb-2 pl-1">Wallet</div>
+          <div class="relative" style="height: 460px;">
+            <div class="absolute top-0 left-0 right-0 pass" style="background: linear-gradient(135deg, #005a87, #007aac);">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[9px] uppercase tracking-wider opacity-80">Boarding pass</span>
+                <span class="text-[11px] font-semibold">UA 2415</span>
+              </div>
+              <div class="text-[18px] font-semibold">SFO → PDX</div>
+            </div>
+            <div class="absolute top-[52px] left-0 right-0 pass" style="background: linear-gradient(135deg, #006241, #00754A);">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[9px] uppercase tracking-wider opacity-80">Starbucks</span>
+                <span class="text-[11px] font-semibold">$14.80</span>
+              </div>
+              <div class="text-[18px] font-semibold">★ 221 stars</div>
+            </div>
+            <!-- featured: our card -->
+            <div class="absolute top-[104px] left-0 right-0 pass" style="background: linear-gradient(135deg, #2a1a12, #EC5B25); padding: 20px; transform: scale(1.02);">
+              <div class="flex items-center justify-between mb-3">
+                <img src="../assets/sticky-mark.png" class="h-4 w-auto brightness-0 invert opacity-90" alt="" />
+                <span class="text-[9px] uppercase tracking-[0.12em] opacity-80">Rewards</span>
+              </div>
+              <div class="text-[11px] opacity-75 mb-1">Green Leaf Co.</div>
+              <div style="font-family:'Margot',cursive;font-style:italic" class="text-[32px] leading-none mb-3">Mara</div>
+              <div class="flex items-end gap-6 mb-4">
+                <div>
+                  <div class="text-[9px] opacity-70 uppercase tracking-wider">Points</div>
+                  <div class="text-[26px] leading-none tabular-nums font-medium">2,140</div>
+                </div>
+                <div>
+                  <div class="text-[9px] opacity-70 uppercase tracking-wider">Tier</div>
+                  <div class="text-[18px] leading-none font-medium pt-1">Gold ★</div>
+                </div>
+                <div class="ml-auto w-14 h-14 bg-white rounded-md flex items-center justify-center">
+                  <svg viewBox="0 0 60 60" class="w-10 h-10" fill="#161518">
+                    <rect x="0" y="0" width="15" height="15"/><rect x="3" y="3" width="9" height="9" fill="#fff"/><rect x="6" y="6" width="3" height="3"/>
+                    <rect x="45" y="0" width="15" height="15"/><rect x="48" y="3" width="9" height="9" fill="#fff"/><rect x="51" y="6" width="3" height="3"/>
+                    <rect x="0" y="45" width="15" height="15"/><rect x="3" y="48" width="9" height="9" fill="#fff"/><rect x="6" y="51" width="3" height="3"/>
+                    <rect x="20" y="5" width="3" height="3"/><rect x="25" y="5" width="3" height="3"/><rect x="30" y="5" width="3" height="3"/>
+                    <rect x="20" y="20" width="3" height="3"/><rect x="25" y="20" width="3" height="3"/><rect x="35" y="20" width="3" height="3"/>
+                    <rect x="20" y="30" width="3" height="3"/><rect x="30" y="30" width="3" height="3"/><rect x="40" y="30" width="3" height="3"/>
+                    <rect x="25" y="40" width="3" height="3"/><rect x="35" y="40" width="3" height="3"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="h-1 bg-white/20 rounded-full overflow-hidden mb-1">
+                <div class="h-full bg-white" style="width: 71%;"></div>
+              </div>
+              <div class="text-[9.5px] opacity-80">860 pts to Platinum</div>
+            </div>
+            <!-- stack below -->
+            <div class="absolute top-[332px] left-0 right-0 pass" style="background: linear-gradient(135deg, #1e3a2b, #0E8157);">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[9px] uppercase tracking-wider opacity-80">Stamp card</span>
+                <i data-lucide="stamp" class="w-3 h-3 opacity-80"></i>
+              </div>
+              <div class="text-[13px] font-medium">Canopy · 4/10 stamps</div>
+            </div>
+            <div class="absolute top-[384px] left-0 right-0 pass" style="background: linear-gradient(135deg, #5a3a0a, #D97706);">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[9px] uppercase tracking-wider opacity-80">Coupon</span>
+                <i data-lucide="ticket-percent" class="w-3 h-3 opacity-80"></i>
+              </div>
+              <div class="text-[13px] font-medium">30% off, 4/20 drop</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PUSH = THE UNSUNG HERO                       -->
+<!-- ============================================ -->
+<section id="push" class="py-24 bg-[#161518] text-white relative overflow-hidden">
+  <div class="absolute -top-40 -right-20 w-[600px] h-[600px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(236,91,37,0.22), transparent 70%)"></div>
+  <div class="relative max-w-[1240px] mx-auto px-6">
+    <div class="grid grid-cols-[1fr_1.05fr] gap-14 items-start">
+      <div class="flex flex-col gap-6">
+        <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)] self-start">
+          <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+          Push notifications · free forever
+        </div>
+        <h2 class="text-[56px] leading-[1] tracking-[-0.03em] font-medium" style="text-wrap:balance">
+          The channel you can say <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[64px]">anything</span> on.
+        </h2>
+        <p class="text-[18px] leading-[1.55] text-white/75 max-w-[520px]" style="text-wrap:pretty">
+          SMS is filtered by carriers. Email is filtered by Gmail. Facebook won't even let you run an ad. Then there's push, unbranded, unfiltered, uncensored, direct from your wallet pass to the customer's lock screen. No asterisks, no code words, no "that product we can't name."
+        </p>
+
+        <div class="mt-2 bg-white/5 border border-white/10 rounded-xl p-5">
+          <div class="text-[11px] uppercase tracking-wider text-white/50 font-semibold mb-2">Want to say this?</div>
+          <div class="text-[18px] font-medium mb-3 leading-[1.35]">"$50 OZ Flower + 5 Vapes for $100, Now."</div>
+          <div class="grid grid-cols-3 gap-3 text-[11px]">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-1 text-[#ef4444]"><i data-lucide="x" class="w-3 h-3"></i> SMS</div>
+              <div class="text-white/50 leading-[1.45]">Blocked, flagged, or sanitized by T-Mobile filters.</div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-1 text-[#ef4444]"><i data-lucide="x" class="w-3 h-3"></i> Email</div>
+              <div class="text-white/50 leading-[1.45]">"$" + "OZ" = promo tab at best, spam at worst.</div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-1 text-[#22c55e]"><i data-lucide="check" class="w-3 h-3"></i> Push</div>
+              <div class="text-white/50 leading-[1.45]">Sent as-is. Straight to the lock screen. No middle-man.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-5 mt-4">
+          <div>
+            <div class="text-[36px] leading-none font-medium tabular-nums mb-1">$0</div>
+            <div class="text-[13px] text-white/60">Per push. Unlimited. Always has been. Included on every Sticky plan.</div>
+          </div>
+          <div>
+            <div class="text-[36px] leading-none font-medium tabular-nums mb-1">68%</div>
+            <div class="text-[13px] text-white/60">Of our customers have cut their SMS spend in half since switching push on.</div>
+          </div>
+          <div>
+            <div class="text-[36px] leading-none font-medium tabular-nums mb-1">3&nbsp;s</div>
+            <div class="text-[13px] text-white/60">Send latency from Sticky to lock screen. Near-instant.</div>
+          </div>
+          <div>
+            <div class="text-[36px] leading-none font-medium tabular-nums mb-1">94%</div>
+            <div class="text-[13px] text-white/60">Of installs keep push on, because the pass <em>is</em> the app.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lock screen phone -->
+      <div class="flex items-center justify-center">
+        <div class="lockscreen">
+          <div class="lockscreen-inner">
+            <div class="lockscreen-notch"></div>
+            <!-- time -->
+            <div class="text-center text-white mt-10 mb-8">
+              <div class="text-[14px] font-medium opacity-90 mb-1">Friday, April 19</div>
+              <div class="text-[78px] leading-none font-light tracking-tight">4:20</div>
+            </div>
+
+            <!-- push stack -->
+            <div class="flex flex-col gap-2">
+              <div class="push-card">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="w-6 h-6 rounded-md flex items-center justify-center text-white" style="background: linear-gradient(135deg, #EC5B25, #DA5B06);">
+                    <img src="../assets/sticky-mark.png" class="h-3 w-auto brightness-0 invert" alt="" />
+                  </div>
+                  <span class="text-[11px] font-semibold flex-1">GREEN LEAF</span>
+                  <span class="text-[10px] text-[#898D94]">now</span>
+                </div>
+                <div class="text-[13px] leading-[1.35] font-medium mb-0.5">$50 OZ Flower + 5 Vapes for $100, now 🔥</div>
+                <div class="text-[11.5px] text-[#656971] leading-[1.35]">Gold members get first pick. Your 2,140 points + cashback applies at checkout.</div>
+              </div>
+
+              <div class="push-card" style="opacity: 0.92;">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="w-6 h-6 rounded-md flex items-center justify-center text-white" style="background: linear-gradient(135deg, #EC5B25, #DA5B06);">
+                    <img src="../assets/sticky-mark.png" class="h-3 w-auto brightness-0 invert" alt="" />
+                  </div>
+                  <span class="text-[11px] font-semibold flex-1">GREEN LEAF</span>
+                  <span class="text-[10px] text-[#898D94]">2h ago</span>
+                </div>
+                <div class="text-[13px] leading-[1.35] font-medium mb-0.5">Your Wedding Cake pickup is ready 🌿</div>
+                <div class="text-[11.5px] text-[#656971] leading-[1.35]">Tap your wallet card at the counter. Hold til 9pm.</div>
+              </div>
+
+              <div class="push-card" style="opacity: 0.75;">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="w-6 h-6 rounded-md flex items-center justify-center text-white" style="background: linear-gradient(135deg, #EC5B25, #DA5B06);">
+                    <img src="../assets/sticky-mark.png" class="h-3 w-auto brightness-0 invert" alt="" />
+                  </div>
+                  <span class="text-[11px] font-semibold flex-1">GREEN LEAF</span>
+                  <span class="text-[10px] text-[#898D94]">Yesterday</span>
+                </div>
+                <div class="text-[13px] leading-[1.35] font-medium mb-0.5">You hit Gold. Pass updated ✨</div>
+                <div class="text-[11.5px] text-[#656971] leading-[1.35]">+2× points on every visit, starting now.</div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><i data-lucide="flashlight" class="w-4 h-4 text-white/60"></i></div>
+              <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><i data-lucide="camera" class="w-4 h-4 text-white/60"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Channel comparison -->
+    <div class="mt-16 bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <div class="text-[11px] uppercase tracking-wider text-white/60 font-semibold mb-1">Amplifier stacking</div>
+          <div class="text-[22px] font-medium">What the full channel mix looks like on drop day.</div>
+        </div>
+        <div class="text-[11px] text-white/50">Source: Sticky cohort · n=412 stores</div>
+      </div>
+      <div class="grid grid-cols-4 gap-5">
+        <div>
+          <div class="text-[11px] text-white/60 mb-2 flex items-center gap-1.5"><i data-lucide="mail" class="w-3 h-3"></i> Email</div>
+          <div class="bar-track mb-2"><div class="bar-fill" style="width: 24%; background: #656971; animation-delay: .15s"></div></div>
+          <div class="text-[13px] tabular-nums font-medium">22% open</div>
+          <div class="text-[10.5px] text-white/50 mt-0.5">Sets the stage. Launches the story.</div>
+        </div>
+        <div>
+          <div class="text-[11px] text-white/60 mb-2 flex items-center gap-1.5"><i data-lucide="message-square" class="w-3 h-3"></i> SMS</div>
+          <div class="bar-track mb-2"><div class="bar-fill" style="width: 46%; background: #898D94; animation-delay: .3s"></div></div>
+          <div class="text-[13px] tabular-nums font-medium">31% CTR</div>
+          <div class="text-[10.5px] text-white/50 mt-0.5">Urgent nudge. Coded copy. $0.012/send.</div>
+        </div>
+        <div>
+          <div class="text-[11px] text-[var(--sticky-orange)] mb-2 flex items-center gap-1.5"><i data-lucide="bell" class="w-3 h-3"></i> Push (wallet)</div>
+          <div class="bar-track mb-2"><div class="bar-fill" style="width: 68%; background: linear-gradient(90deg, #EC5B25, #F59E0B); animation-delay: .45s"></div></div>
+          <div class="text-[13px] tabular-nums font-medium">47% open</div>
+          <div class="text-[10.5px] text-white/50 mt-0.5">Uncensored copy. Branded. <strong class="text-white">Free.</strong></div>
+        </div>
+        <div>
+          <div class="text-[11px] text-white mb-2 flex items-center gap-1.5"><i data-lucide="layers" class="w-3 h-3"></i> All three, orchestrated</div>
+          <div class="bar-track mb-2"><div class="bar-fill" style="width: 100%; background: linear-gradient(90deg, #EC5B25, #F59E0B, #EC5B25); animation-delay: .6s"></div></div>
+          <div class="text-[13px] tabular-nums font-medium">+3.8× revenue</div>
+          <div class="text-[10.5px] text-white/50 mt-0.5">Amplifier compounding. Journey Builder driven.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- GOOGLE WALLET + PWA                          -->
+<!-- ============================================ -->
+<section class="py-24">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="max-w-[760px] mb-14">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)] mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        No smartphone left behind
+      </div>
+      <h2 class="text-[48px] leading-[1.02] tracking-[-0.025em] font-medium" style="text-wrap:balance">iOS · Android · Flip phone with a browser. We've got them.</h2>
+      <p class="text-[17px] text-[#656971] mt-4 leading-[1.5]">Apple Wallet is the main act. Google Wallet is the full-parity encore. And for the 3% of customers on an ancient device or who won't install either, a PWA card that works in any browser, offline-capable, with push.</p>
+    </div>
+
+    <div class="grid grid-cols-3 gap-5">
+      <!-- Apple (primary, darker) -->
+      <div class="relative rounded-2xl bg-gradient-to-br from-[#161518] to-[#2c2a30] text-white p-7 overflow-hidden">
+        <div class="absolute top-4 right-4 text-[10px] uppercase tracking-wider bg-[var(--sticky-orange)] text-white px-2 py-0.5 rounded-full font-semibold">Primary</div>
+        <div class="flex items-center gap-2 mb-4">
+          <i data-lucide="apple" class="w-5 h-5"></i>
+          <span class="text-[13px] font-semibold">Apple Wallet</span>
+        </div>
+        <div class="text-[28px] leading-[1.1] font-medium tracking-tight mb-3">iOS, 54% of your base.</div>
+        <div class="text-[13.5px] text-white/70 leading-[1.5] mb-5">Full native PassKit. Push. Lock-screen location surfacing. Back-of-card links. Tier badges. Every hook Apple exposes, we use.</div>
+        <ul class="flex flex-col gap-2 text-[13px] text-white/80">
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 mt-1 text-[var(--sticky-orange)] shrink-0"></i>Native Wallet UI, not a web mimic</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 mt-1 text-[var(--sticky-orange)] shrink-0"></i>Push alerts without an app</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 mt-1 text-[var(--sticky-orange)] shrink-0"></i>Geo-locked lock-screen surfacing</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 mt-1 text-[var(--sticky-orange)] shrink-0"></i>Live in-place balance updates</li>
+        </ul>
+      </div>
+
+      <!-- Google -->
+      <div class="rounded-2xl border border-[#EDEFF2] bg-white p-7">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-5 h-5 rounded-full flex items-center justify-center">
+            <svg viewBox="0 0 48 48" class="w-5 h-5"><path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#34A853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          </div>
+          <span class="text-[13px] font-semibold">Google Wallet</span>
+        </div>
+        <div class="text-[28px] leading-[1.1] font-medium tracking-tight mb-3">Android, 43% of your base.</div>
+        <div class="text-[13.5px] text-[#656971] leading-[1.5] mb-5">One pass schema, rendered natively on both ecosystems. Customer on Pixel, customer on iPhone, identical functionality, identical update flow, one admin panel.</div>
+        <ul class="flex flex-col gap-2 text-[13px] text-[#27272B]">
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 mt-1 text-[#0E8157] shrink-0"></i>Full parity with Apple Wallet flow</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 mt-1 text-[#0E8157] shrink-0"></i>Push via Google's notification service</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 mt-1 text-[#0E8157] shrink-0"></i>NFC-tap at POS (where supported)</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 mt-1 text-[#0E8157] shrink-0"></i>Same barcode, same balance, same copy</li>
+        </ul>
+      </div>
+
+      <!-- PWA fallback -->
+      <div class="rounded-2xl border border-[#EDEFF2] bg-white p-7">
+        <div class="flex items-center gap-2 mb-4">
+          <i data-lucide="globe" class="w-5 h-5 text-[#656971]"></i>
+          <span class="text-[13px] font-semibold">PWA fallback</span>
+        </div>
+        <div class="text-[28px] leading-[1.1] font-medium tracking-tight mb-3">Everyone else, the last 3%.</div>
+        <div class="text-[13.5px] text-[#656971] leading-[1.5] mb-5">Old Android without Google Wallet. Iran/China Apple IDs without PassKit. Privacy-weary customers who won't install either. They get a progressive web app card, same brand, same barcode, same balance, push included.</div>
+        <ul class="flex flex-col gap-2 text-[13px] text-[#27272B]">
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 mt-1 text-[#0E8157] shrink-0"></i>Works in any mobile browser</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 mt-1 text-[#0E8157] shrink-0"></i>"Add to Home Screen" in one tap</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 mt-1 text-[#0E8157] shrink-0"></i>Web push still works (Chrome, Firefox)</li>
+          <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 mt-1 text-[#0E8157] shrink-0"></i>Offline-capable. Balance cached.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Coverage bar -->
+    <div class="mt-12 rounded-2xl bg-[#FAFAFB] border border-[#EDEFF2] p-6">
+      <div class="flex items-center justify-between mb-3">
+        <div class="text-[13px] font-semibold">Your customer base · coverage</div>
+        <div class="text-[11px] text-[#898D94]">Nothing falls through the cracks</div>
+      </div>
+      <div class="flex h-9 rounded-md overflow-hidden border border-[#E6E8EB]">
+        <div class="bg-[var(--sticky-orange)] text-white text-[11px] font-semibold flex items-center justify-center gap-1.5" style="width: 54%"><i data-lucide="apple" class="w-3 h-3"></i> Apple Wallet · 54%</div>
+        <div class="text-white text-[11px] font-semibold flex items-center justify-center gap-1.5" style="width: 43%; background: #4285F4"><div class="w-2.5 h-2.5 rounded-full bg-white"></div>Google Wallet · 43%</div>
+        <div class="bg-[#656971] text-white text-[11px] font-semibold flex items-center justify-center gap-1" style="width: 3%">PWA</div>
+      </div>
+      <div class="text-[11px] text-[#898D94] mt-2">100% of smartphones. One dashboard. One journey. One pass schema maintained.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- WHY OURS IS BETTER                           -->
+<!-- ============================================ -->
+<section class="py-24 bg-[#FAFAFB] border-y border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="max-w-[760px] mb-12">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)] mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        "They have a wallet pass too", sure
+      </div>
+      <h2 class="text-[44px] leading-[1.05] tracking-[-0.025em] font-medium" style="text-wrap:balance">
+        Most competitors' "wallet" is a <em style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)]">link</em> to a web page.
+      </h2>
+      <p class="text-[16px] text-[#656971] mt-3 leading-[1.5]">We've been asked to tear down most of them. Here's how real native wallet (ours) differs from "web page that looks like a card" (theirs).</p>
+    </div>
+
+    <div class="rounded-2xl bg-white border border-[#EDEFF2] overflow-hidden">
+      <div class="grid grid-cols-[1.3fr_1fr_1fr] border-b border-[#EDEFF2]">
+        <div class="p-5 text-[12px] uppercase tracking-wider text-[#898D94] font-semibold">Feature</div>
+        <div class="p-5 text-[13px] font-semibold flex items-center gap-2 border-l border-[#EDEFF2] bg-[rgba(236,91,37,0.04)]">
+          <img src="../assets/sticky-mark.png" class="h-4 w-auto" alt="" />
+          <span>Sticky (real native)</span>
+        </div>
+        <div class="p-5 text-[13px] font-medium text-[#656971] border-l border-[#EDEFF2]">
+          Others ("wallet-ish")
+        </div>
+      </div>
+
+      <!-- rows -->
+      <div class="grid grid-cols-[1.3fr_1fr_1fr] border-b border-[#EDEFF2]">
+        <div class="p-5 text-[13.5px]">Installs via Apple's native Wallet sheet</div>
+        <div class="p-5 text-[13px] border-l border-[#EDEFF2] bg-[rgba(236,91,37,0.02)] flex items-center gap-1.5 text-[#0E8157] font-medium"><i data-lucide="check" class="w-4 h-4"></i> Yes</div>
+        <div class="p-5 text-[13px] border-l border-[#EDEFF2] flex items-center gap-1.5 text-[#656971]"><i data-lucide="x" class="w-4 h-4 text-[#ef4444]"></i> Browser tab</div>
+      </div>
+      <div class="grid grid-cols-[1.3fr_1fr_1fr] border-b border-[#EDEFF2]">
+        <div class="p-5 text-[13.5px]">Push notifications without an app</div>
+        <div class="p-5 text-[13px] border-l border-[#EDEFF2] bg-[rgba(236,91,37,0.02)] flex items-center gap-1.5 text-[#0E8157] font-medium"><i data-lucide="check" class="w-4 h-4"></i> Included, unlimited, free</div>
+        <div class="p-5 text-[13px] border-l border-[#EDEFF2] flex items-center gap-1.5 text-[#656971]"><i data-lucide="x" class="w-4 h-4 text-[#ef4444]"></i> Forces SMS</div>
+      </div>
+      <div class="grid grid-cols-[1.3fr_1fr_1fr] border-b border-[#EDEFF2]">
+        <div class="p-5 text-[13.5px]">Live in-place balance updates</div>
+        <div class="p-5 text-[13px] border-l border-[#EDEFF2] bg-[rgba(236,91,37,0.02)] flex items-center gap-1.5 text-[#0E8157] font-medium"><i data-lucide="check" class="w-4 h-4"></i> &lt;3s from POS</div>
+        <div class="p-5 text-[13px] border-l border-[#EDEFF2] flex items-center gap-1.5 text-[#656971]"><i data-lucide="x" class="w-4 h-4 text-[#ef4444]"></i> Stale until refresh</div>
+      </div>
+      <div class="grid grid-cols-[1.3fr_1fr_1fr] border-b border-[#EDEFF2]">
+        <div class="p-5 text-[13.5px]">Lock-screen geo-fenced surfacing</div>
+        <div class="p-5 text-[13px] border-l border-[#EDEFF2] bg-[rgba(236,91,37,0.02)] flex items-center gap-1.5 text-[#0E8157] font-medium"><i data-lucide="check" class="w-4 h-4"></i> Up to 10 locations</div>
+        <div class="p-5 text-[13px] border-l border-[#EDEFF2] flex items-center gap-1.5 text-[#656971]"><i data-lucide="x" class="w-4 h-4 text-[#ef4444]"></i> Not possible</div>
+      </div>
+      <div class="grid grid-cols-[1.3fr_1fr_1fr] border-b border-[#EDEFF2]">
+        <div class="p-5 text-[13.5px]">Barcode renders on every POS scanner</div>
+        <div class="p-5 text-[13px] border-l border-[#EDEFF2] bg-[rgba(236,91,37,0.02)] flex items-center gap-1.5 text-[#0E8157] font-medium"><i data-lucide="check" class="w-4 h-4"></i> 12 formats supported</div>
+        <div class="p-5 text-[13px] border-l border-[#EDEFF2] flex items-center gap-1.5 text-[#656971]"><i data-lucide="alert-triangle" class="w-4 h-4 text-[#D97706]"></i> QR only</div>
+      </div>
+      <div class="grid grid-cols-[1.3fr_1fr_1fr] border-b border-[#EDEFF2]">
+        <div class="p-5 text-[13.5px]">Survives phone migration</div>
+        <div class="p-5 text-[13px] border-l border-[#EDEFF2] bg-[rgba(236,91,37,0.02)] flex items-center gap-1.5 text-[#0E8157] font-medium"><i data-lucide="check" class="w-4 h-4"></i> iCloud sync</div>
+        <div class="p-5 text-[13px] border-l border-[#EDEFF2] flex items-center gap-1.5 text-[#656971]"><i data-lucide="x" class="w-4 h-4 text-[#ef4444]"></i> Re-enroll</div>
+      </div>
+      <div class="grid grid-cols-[1.3fr_1fr_1fr]">
+        <div class="p-5 text-[13.5px]">Multiple cards per customer</div>
+        <div class="p-5 text-[13px] border-l border-[#EDEFF2] bg-[rgba(236,91,37,0.02)] flex items-center gap-1.5 text-[#0E8157] font-medium"><i data-lucide="check" class="w-4 h-4"></i> Rewards + stamps + coupons</div>
+        <div class="p-5 text-[13px] border-l border-[#EDEFF2] flex items-center gap-1.5 text-[#656971]"><i data-lucide="x" class="w-4 h-4 text-[#ef4444]"></i> One card only</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- CTA                                          -->
+<!-- ============================================ -->
+<section class="py-24">
+  <div class="max-w-[920px] mx-auto px-6 text-center">
+    <h2 class="text-[56px] leading-[1.02] tracking-[-0.025em] font-medium mb-4" style="text-wrap:balance">
+      Ship your loyalty program as a
+      <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] text-[66px] pr-1">real</span>
+      wallet pass.
+    </h2>
+    <p class="text-[18px] text-[#656971] mb-10 max-w-[640px] mx-auto" style="text-wrap:pretty">
+      30-minute demo. We'll design a pass for your brand on the call, provision it, and send the first push to your phone before we hang up.
+    </p>
+    <div class="flex items-center justify-center gap-3">
+      <a href="book-demo.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium gap-1.5 shadow-[0_1px_0_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.2)]">
+        Book a demo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+      <a href="sms.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-white text-[#161518] border border-[#E6E8EB] hover:bg-[#F8F9FA] font-medium">
+        See SMS
+      </a>
+      <a href="index.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg text-[#161518] hover:bg-[#F4F4F6] font-medium">
+        Back to platform
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<div class="border-t border-[#EDEFF2] bg-[#FAFAFB]">
+  <div class="max-w-[1240px] mx-auto px-6 py-8 flex items-center justify-between text-[12px] text-[#898D94] flex-wrap gap-3">
+    <span>© 2026 Sticky Technologies Inc.</span>
+    <div class="flex items-center gap-5">
+      <span class="flex items-center gap-1.5"><i data-lucide="apple" class="w-3.5 h-3.5"></i> Apple Wallet certified</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#0E8157]"></i> SOC 2</span>
+      <a href="index.html" class="hover:text-[#161518]">← Back to home</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => { if (window.lucide) window.lucide.createIcons(); });
+</script>
+</body>
+</html>

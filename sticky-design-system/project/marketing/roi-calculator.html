@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>ROI Calculator · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '';</script>
+<script type="text/babel" src="NavEmbed.jsx"></script>
+<style>
+  html, body { font-family: 'Inter Tight', -apple-system, sans-serif; background: #FAFAFB; color: #161518; font-feature-settings: 'ss01','cv11'; }
+  .display { font-family: 'Inter Tight', sans-serif; font-weight: 300; letter-spacing: -0.025em; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  ::selection { background: rgba(236,91,37,0.2); }
+  :root { --sticky-orange: #EC5B25; --sticky-orange-deep: #B84510; --ink: #161518; }
+
+  /* Range slider */
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    height: 4px; background: #E6E8EB; border-radius: 999px; outline: none; width: 100%;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #fff; border: 2px solid var(--sticky-orange);
+    cursor: grab; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform .1s;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.1); }
+  input[type="range"]::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.15); }
+  input[type="range"]::-moz-range-thumb {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #fff; border: 2px solid var(--sticky-orange); cursor: grab;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  /* Numeric inputs */
+  .num-input {
+    width: 100%; padding: 11px 14px; border: 1px solid #E6E8EB; border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 500;
+    background: #fff; transition: border-color .1s;
+  }
+  .num-input:focus { outline: none; border-color: var(--sticky-orange); box-shadow: 0 0 0 3px rgba(236,91,37,0.12); }
+
+  .seg-btn {
+    flex: 1; padding: 9px 6px; border: 1px solid #E6E8EB; background: #fff;
+    font-size: 13px; font-weight: 500; cursor: pointer; transition: all .12s;
+    color: #27272B;
+  }
+  .seg-btn:first-child { border-radius: 8px 0 0 8px; }
+  .seg-btn:last-child { border-radius: 0 8px 8px 0; }
+  .seg-btn:not(:first-child) { border-left: 0; }
+  .seg-btn:hover { background: #F7F8FA; }
+  .seg-btn.active { background: #161518; color: #fff; border-color: #161518; }
+  .seg-btn.active + .seg-btn { border-left: 1px solid #161518; }
+
+  .tick { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #898D94; letter-spacing: 0.02em; }
+
+  /* Number flip, use tabular nums so digit-changes don't jiggle width */
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  .ring-label { font-size: 11px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: #898D94; }
+
+  /* Subtle hatching for the pre-Sticky bar */
+  .hatch {
+    background-image: repeating-linear-gradient(45deg, #C9CDD3 0 6px, #DEE1E6 6px 12px);
+  }
+</style>
+</head>
+<body data-screen-label="ROI Calculator">
+
+<div id="mnav-root"></div>
+
+<!-- ───────  HERO  ─────── -->
+<section class="bg-white border-b border-[#EDEFF2]">
+  <div class="max-w-[1180px] mx-auto px-6 pt-14 pb-10">
+    <div class="flex items-center gap-2.5 mb-7 text-[13px]">
+      <a href="index.html" class="text-[#898D94] hover:text-[#161518]">Sticky</a>
+      <i data-lucide="chevron-right" class="w-3 h-3 text-[#C9CDD3]"></i>
+      <span class="text-[#161518]">ROI calculator</span>
+    </div>
+    <div class="max-w-[820px]">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#FBE6D6] text-[#7A3A14] text-[11px] mono uppercase tracking-[0.14em] font-semibold mb-5">
+        <i data-lucide="calculator" class="w-3 h-3"></i> Switching cost calculator
+      </div>
+      <h1 class="display text-[44px] md:text-[60px] leading-[1.02] mb-5" style="text-wrap:balance">
+        See how much you'd make, and save, with Sticky.
+      </h1>
+      <p class="text-[19px] text-[#27272B] leading-[1.5] font-light max-w-[680px]" style="text-wrap:pretty">
+        Built for cannabis operators. Plug in your numbers; get a 12-month projection based on the
+        median lift our customers see in their first year. Math is shown.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────  CALCULATOR  ─────── -->
+<div id="calc-root"></div>
+
+<!-- ───────  TRUST + FOOTER CTA  ─────── -->
+<section class="bg-white border-t border-[#EDEFF2] py-14">
+  <div class="max-w-[1180px] mx-auto px-6">
+    <div class="text-center max-w-[640px] mx-auto">
+      <div class="ring-label mb-3 text-[var(--sticky-orange)]">How we calculate</div>
+      <h3 class="display text-[28px] mb-4" style="text-wrap:balance">All numbers are based on actual customer data.</h3>
+      <p class="text-[15px] text-[#656971] leading-[1.6]" style="text-wrap:pretty">
+        Lift figures come from a 6-month rolling cohort of 412 Sticky customers (Q3 2025, Q1 2026).
+        Tool-cost benchmarks are list prices for SpringBig, Alpine IQ, and Klaviyo+Attentive published
+        on each vendor's site as of April 2026.
+      </p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 mt-12 max-w-[920px] mx-auto">
+      <div class="text-center">
+        <div class="display text-[44px] tabular leading-none">412</div>
+        <div class="text-[13px] text-[#656971] mt-2">Operators in benchmark cohort</div>
+      </div>
+      <div class="text-center">
+        <div class="display text-[44px] tabular leading-none">2.1<span class="text-[var(--sticky-orange)]">&times;</span></div>
+        <div class="text-[13px] text-[#656971] mt-2">Median 12-month repurchase lift</div>
+      </div>
+      <div class="text-center">
+        <div class="display text-[44px] tabular leading-none">$0</div>
+        <div class="text-[13px] text-[#656971] mt-2">Migration cost to switch to Sticky</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 bg-[#161518] text-white relative overflow-hidden">
+  <div class="absolute inset-0 opacity-40 pointer-events-none" style="background:radial-gradient(800px 400px at 80% 100%, rgba(236,91,37,0.5), transparent 60%)"></div>
+  <div class="max-w-[820px] mx-auto px-6 text-center relative">
+    <div class="text-[11px] mono uppercase tracking-[0.16em] font-semibold text-[var(--sticky-orange)] mb-4">Get the numbers in writing</div>
+    <h2 class="display text-[44px] md:text-[52px] leading-[1.05] mb-5" style="text-wrap:balance">
+      Want a custom projection for your store?
+    </h2>
+    <p class="text-[16px] text-white/70 leading-[1.6] mb-7 max-w-[560px] mx-auto" style="text-wrap:pretty">
+      We'll pull your last 90 days of POS data, run the model on your actual customer file,
+      and walk you through what the first 12 months would look like. Free, 30 minutes.
+    </p>
+    <a href="book-demo.html" class="inline-flex items-center gap-2 h-12 px-7 rounded-lg bg-[var(--sticky-orange)] text-white text-[14.5px] font-medium hover:bg-[var(--sticky-orange-deep)] transition-colors">
+      Book a custom projection <i data-lucide="arrow-right" class="w-4 h-4"></i>
+    </a>
+  </div>
+</section>
+
+<footer class="bg-white py-8 border-t border-[#EDEFF2]">
+  <div class="max-w-[1180px] mx-auto px-6 flex flex-wrap items-center justify-between gap-4 text-[13px] text-[#656971]">
+    <div class="flex items-center gap-2">
+      <span class="display text-[20px] text-[#161518]">Sticky</span>
+      <span class="text-[#C9CDD3]">·</span>
+      <span>ROI Calculator</span>
+    </div>
+    <div class="flex items-center gap-5">
+      <a href="blog/index.html" class="hover:text-[#161518]">Blog</a>
+      <a href="help-center.html" class="hover:text-[#161518]">Help Center</a>
+      <a href="developers.html" class="hover:text-[#161518]">Developers</a>
+      <a href="contact-support.html" class="hover:text-[#161518]">Support</a>
+    </div>
+  </div>
+</footer>
+
+<script type="text/babel">
+  const { useState, useMemo, useEffect } = React;
+
+  // ─── Pricing benchmarks (monthly, list prices as of Apr 2026) ───
+  const STACK_COSTS = {
+    'springbig':    { label: 'SpringBig',                base: 599,  perStore: 250, perKContacts: 0,    detail: 'Loyalty + SMS, single platform' },
+    'alpineiq':     { label: 'Alpine IQ',                base: 749,  perStore: 300, perKContacts: 0,    detail: 'mPlatform + SMS bundle' },
+    'klaviyoplus':  { label: 'Klaviyo + Attentive + Loyalty', base: 545,  perStore: 0,   perKContacts: 30, detail: 'Klaviyo $150 + Attentive $345 + Smile.io $50' },
+    'patchwork':    { label: 'In-house / spreadsheets',  base: 0,    perStore: 0,   perKContacts: 0,    detail: 'No tooling cost, but no automation' },
+    'nothing':      { label: 'Nothing yet',              base: 0,    perStore: 0,   perKContacts: 0,    detail: 'Greenfield' },
+  };
+
+  const STICKY_PRICING = {
+    base: 199, // Operator tier
+    perStore: 99,
+    perKContacts: 0, // unlimited contacts on op+
+    label: 'Sticky · Operator',
+  };
+
+  // Median lift: 12-month repurchase rate × order frequency
+  // Based on cohort: 22% pre → 47% post repurchase = 2.1× lift
+  // Translated: monthly retention revenue lift = monthlyOrders × (newRetentionRate − oldRetentionRate) × AOV
+  // We model retained revenue (the slice of revenue from repeat orders).
+  const fmtUSD = (n, decimals = 0) => {
+    const sign = n < 0 ? '-' : '';
+    const abs = Math.abs(n);
+    if (abs >= 1_000_000) return sign + '$' + (abs/1_000_000).toFixed(2).replace(/\.?0+$/, '') + 'M';
+    if (abs >= 1_000)     return sign + '$' + Math.round(abs).toLocaleString();
+    return sign + '$' + abs.toFixed(decimals);
+  };
+  const fmtNum = (n) => Math.round(n).toLocaleString();
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+  // ── Animated counter ──
+  function useAnimated(target, duration = 600) {
+    const [val, setVal] = useState(target);
+    useEffect(() => {
+      const start = val;
+      const t0 = performance.now();
+      let raf;
+      const tick = (t) => {
+        const p = clamp((t - t0) / duration, 0, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        setVal(start + (target - start) * eased);
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      return () => cancelAnimationFrame(raf);
+    }, [target]);
+    return val;
+  }
+
+  // ── Slider with numeric input ──
+  function SliderInput({ label, sublabel, value, onChange, min, max, step = 1, prefix = '', suffix = '', ticks }) {
+    return (
+      <div>
+        <div className="flex items-baseline justify-between mb-2.5">
+          <div>
+            <label className="text-[14px] font-medium text-[#161518]">{label}</label>
+            {sublabel && <div className="text-[12px] text-[#898D94] mt-0.5">{sublabel}</div>}
+          </div>
+          <div className="flex items-center gap-1 mono tabular text-[15px] font-semibold text-[#161518]">
+            {prefix && <span className="text-[#898D94]">{prefix}</span>}
+            <input
+              type="number"
+              value={value}
+              min={min}
+              max={max}
+              step={step}
+              onChange={(e) => onChange(clamp(Number(e.target.value) || 0, min, max))}
+              className="w-[88px] text-right bg-transparent border-b border-transparent hover:border-[#E6E8EB] focus:border-[var(--sticky-orange)] focus:outline-none mono"
+            />
+            {suffix && <span className="text-[#898D94] text-[12px]">{suffix}</span>}
+          </div>
+        </div>
+        <input
+          type="range"
+          min={min}
+          max={max}
+          step={step}
+          value={value}
+          onChange={(e) => onChange(Number(e.target.value))}
+        />
+        {ticks && (
+          <div className="flex justify-between mt-2 px-0.5">
+            {ticks.map(t => <span key={t} className="tick">{t}</span>)}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // ── Segmented control ──
+  function Segmented({ value, onChange, options }) {
+    return (
+      <div className="flex">
+        {options.map(o => (
+          <button
+            key={o.value}
+            onClick={() => onChange(o.value)}
+            className={'seg-btn' + (value === o.value ? ' active' : '')}
+          >
+            {o.label}
+          </button>
+        ))}
+      </div>
+    );
+  }
+
+  // ── ROI Calculator main component ──
+  function Calculator() {
+    const [stores, setStores]               = useState(1);
+    const [monthlyOrders, setMonthlyOrders] = useState(1500);
+    const [aov, setAov]                     = useState(60);
+    const [contacts, setContacts]           = useState(8000);
+    const [currentStack, setCurrentStack]   = useState('klaviyoplus');
+    const [aggressiveness, setAggressiveness] = useState('typical'); // conservative | typical | strong
+
+    // Lift model, % uplift in repurchase revenue, by aggressiveness
+    const liftPct = { conservative: 0.62, typical: 1.10, strong: 1.62 }[aggressiveness];
+    // Monthly revenue (current)
+    const monthlyRev = monthlyOrders * aov;
+    // Of that, ~30% is from repeat customers in current state (cohort avg)
+    const baseRetentionRev = monthlyRev * 0.30;
+    // Sticky lifts retention revenue by liftPct
+    const newRetentionRev = baseRetentionRev * (1 + liftPct);
+    const monthlyLift = newRetentionRev - baseRetentionRev;
+    const annualLift = monthlyLift * 12;
+
+    // Tool cost comparison
+    const cur = STACK_COSTS[currentStack];
+    const currentMonthly =
+      cur.base
+      + cur.perStore * stores
+      + cur.perKContacts * (contacts / 1000);
+    const stickyMonthly =
+      STICKY_PRICING.base
+      + STICKY_PRICING.perStore * stores;
+    const monthlyToolSavings = currentMonthly - stickyMonthly;
+    const annualToolSavings = monthlyToolSavings * 12;
+
+    const totalAnnualImpact = annualLift + Math.max(annualToolSavings, 0);
+    const paybackDays = stickyMonthly > 0 ? Math.max(1, Math.round((stickyMonthly / Math.max(monthlyLift, 1)) * 30)) : 0;
+    const roiPct = stickyMonthly > 0 ? Math.round((monthlyLift / stickyMonthly) * 100) : 0;
+
+    // Animate the headline number
+    const animatedTotal = useAnimated(totalAnnualImpact);
+    const animatedLift = useAnimated(monthlyLift);
+    const animatedSavings = useAnimated(annualToolSavings);
+    const animatedRoi = useAnimated(roiPct);
+
+    return (
+      <section className="py-12 md:py-16">
+        <div className="max-w-[1180px] mx-auto px-6">
+          <div className="grid lg:grid-cols-[1.05fr_1fr] gap-7 lg:gap-9 items-start">
+
+            {/* ─── LEFT: INPUTS ─── */}
+            <div className="bg-white rounded-2xl border border-[#EDEFF2] p-7 md:p-9 shadow-sm">
+              <div className="flex items-center gap-2 mb-6 pb-5 border-b border-[#EDEFF2]">
+                <div className="w-7 h-7 rounded-lg bg-[#FBE6D6] flex items-center justify-center">
+                  <i data-lucide="sliders-horizontal" className="w-3.5 h-3.5 text-[var(--sticky-orange-deep)]"></i>
+                </div>
+                <div>
+                  <div className="ring-label">Step 01</div>
+                  <div className="text-[15px] font-semibold">Tell us about your business</div>
+                </div>
+              </div>
+
+              <div className="space-y-7">
+                {/* Stores */}
+                <div>
+                  <div className="flex items-baseline justify-between mb-2.5">
+                    <label className="text-[14px] font-medium">Number of stores</label>
+                    <span className="mono tabular text-[15px] font-semibold">{stores}</span>
+                  </div>
+                  <Segmented
+                    value={stores}
+                    onChange={setStores}
+                    options={[
+                      { value: 1,  label: '1' },
+                      { value: 2,  label: '2' },
+                      { value: 4,  label: '3–5' },
+                      { value: 8,  label: '6–10' },
+                      { value: 15, label: '11+' },
+                    ]}
+                  />
+                </div>
+
+                {/* Monthly orders */}
+                <SliderInput
+                  label="Monthly orders (across all stores)"
+                  sublabel="From your POS, total transactions, not just repeat"
+                  value={monthlyOrders}
+                  onChange={setMonthlyOrders}
+                  min={100}
+                  max={20000}
+                  step={100}
+                  ticks={['100', '5K', '10K', '15K', '20K']}
+                />
+
+                {/* AOV */}
+                <SliderInput
+                  label="Average cart value"
+                  sublabel={`Most cannabis operators land between $25 and $200`}
+                  value={aov}
+                  onChange={setAov}
+                  min={25}
+                  max={200}
+                  step={5}
+                  prefix="$"
+                  ticks={['$25', '$60', '$100', '$150', '$200']}
+                />
+
+                {/* Contacts */}
+                <SliderInput
+                  label="Marketable contacts"
+                  sublabel="Email + SMS subscribers, deduped"
+                  value={contacts}
+                  onChange={setContacts}
+                  min={500}
+                  max={100000}
+                  step={500}
+                  ticks={['500', '25K', '50K', '75K', '100K']}
+                />
+
+                {/* Current stack */}
+                <div className="pt-2">
+                  <label className="text-[14px] font-medium block mb-3">What are you using today?</label>
+                  <div className="grid grid-cols-1 gap-2">
+                    {Object.entries(STACK_COSTS).map(([key, s]) => (
+                      <button
+                        key={key}
+                        onClick={() => setCurrentStack(key)}
+                        className={'flex items-center justify-between text-left px-4 py-3 rounded-lg border transition-all ' +
+                          (currentStack === key
+                            ? 'border-[var(--sticky-orange)] bg-[#FFF5EE] shadow-[0_0_0_3px_rgba(236,91,37,0.08)]'
+                            : 'border-[#E6E8EB] bg-white hover:border-[#161518]')}
+                      >
+                        <div>
+                          <div className="text-[14px] font-medium text-[#161518]">{s.label}</div>
+                          <div className="text-[12px] text-[#656971] mt-0.5">{s.detail}</div>
+                        </div>
+                        <div className="mono text-[12px] text-[#656971] tabular text-right">
+                          {s.base > 0 || s.perKContacts > 0 ? (
+                            <>~{fmtUSD(s.base + s.perStore*stores + s.perKContacts*(contacts/1000))}<span className="text-[#898D94]">/mo</span></>
+                          ) : '-'}
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Aggressiveness */}
+                <div className="pt-2">
+                  <label className="text-[14px] font-medium block mb-1">Projection scenario</label>
+                  <div className="text-[12px] text-[#898D94] mb-3">Where do you expect to land in our customer cohort?</div>
+                  <Segmented
+                    value={aggressiveness}
+                    onChange={setAggressiveness}
+                    options={[
+                      { value: 'conservative', label: 'Conservative' },
+                      { value: 'typical',      label: 'Typical (P50)' },
+                      { value: 'strong',       label: 'Strong (P75)' },
+                    ]}
+                  />
+                  <div className="text-[11.5px] text-[#656971] mt-3 leading-[1.5]">
+                    {aggressiveness === 'conservative' && '+62% retention-revenue lift. Bottom quartile of our cohort.'}
+                    {aggressiveness === 'typical'      && '+110% retention-revenue lift. Median across 412 operators.'}
+                    {aggressiveness === 'strong'       && '+162% retention-revenue lift. Operators who fully adopt journeys + wallet.'}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* ─── RIGHT: RESULTS ─── */}
+            <div className="lg:sticky lg:top-24 space-y-5">
+
+              {/* Headline */}
+              <div className="rounded-2xl bg-[#161518] text-white p-7 md:p-8 relative overflow-hidden">
+                <div className="absolute inset-0 opacity-50 pointer-events-none" style={{background:'radial-gradient(500px 250px at 100% 0%, rgba(236,91,37,0.5), transparent 60%)'}}></div>
+                <div className="relative">
+                  <div className="ring-label text-[var(--sticky-orange)] mb-2">12-month impact</div>
+                  <div className="display text-[64px] md:text-[80px] leading-[0.95] tabular mb-1">
+                    {fmtUSD(animatedTotal)}
+                  </div>
+                  <div className="text-[14px] text-white/60 leading-[1.5] max-w-[380px]">
+                    Combined retention revenue lift + tool cost savings, in your first year on Sticky.
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4 mt-7 pt-6 border-t border-white/10">
+                    <div>
+                      <div className="ring-label text-white/40 mb-1">Monthly lift</div>
+                      <div className="display text-[26px] tabular text-[var(--sticky-orange)]">+{fmtUSD(animatedLift)}</div>
+                    </div>
+                    <div>
+                      <div className="ring-label text-white/40 mb-1">ROI on subscription</div>
+                      <div className="display text-[26px] tabular text-white">{fmtNum(animatedRoi)}%</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Comparison */}
+              <div className="rounded-2xl bg-white border border-[#EDEFF2] p-6 md:p-7">
+                <div className="flex items-center justify-between mb-5">
+                  <div className="ring-label">Side-by-side</div>
+                  <span className="text-[11px] mono text-[#898D94]">monthly tool cost</span>
+                </div>
+
+                {/* Current */}
+                <div className="mb-5">
+                  <div className="flex items-baseline justify-between mb-2">
+                    <span className="text-[13.5px] font-medium text-[#27272B]">{cur.label}</span>
+                    <span className="mono tabular text-[15px] font-semibold text-[#161518]">{currentMonthly > 0 ? fmtUSD(currentMonthly) : '-'}</span>
+                  </div>
+                  <div className="h-7 hatch rounded-md relative">
+                    <div className="absolute inset-y-0 left-2 flex items-center text-[10px] mono text-[#161518]/50">
+                      {cur.base > 0 ? `$${cur.base} base` : 'no platform cost'}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Sticky */}
+                <div className="mb-6">
+                  <div className="flex items-baseline justify-between mb-2">
+                    <span className="text-[13.5px] font-medium text-[var(--sticky-orange-deep)] flex items-center gap-1.5">
+                      Sticky · Operator
+                      <span className="text-[10px] mono uppercase tracking-wide bg-[#FBE6D6] text-[#7A3A14] px-1.5 py-0.5 rounded">recommended</span>
+                    </span>
+                    <span className="mono tabular text-[15px] font-semibold text-[var(--sticky-orange-deep)]">{fmtUSD(stickyMonthly)}</span>
+                  </div>
+                  <div className="h-7 rounded-md relative overflow-hidden" style={{background:'linear-gradient(90deg, #EC5B25, #B84510)', width: currentMonthly > 0 ? `${clamp((stickyMonthly/currentMonthly)*100, 8, 100)}%` : '40%'}}>
+                    <div className="absolute inset-y-0 left-2 flex items-center text-[10px] mono text-white/90">
+                      ${STICKY_PRICING.base} base + ${STICKY_PRICING.perStore}/store
+                    </div>
+                  </div>
+                </div>
+
+                {monthlyToolSavings > 0 && (
+                  <div className="flex items-center justify-between p-3.5 rounded-lg bg-[#F0FAF3] border border-[#D1EFDB]">
+                    <div className="flex items-center gap-2">
+                      <i data-lucide="trending-down" className="w-4 h-4 text-[#1F8542]"></i>
+                      <span className="text-[13px] font-medium text-[#1F4D2E]">Annual tool savings</span>
+                    </div>
+                    <span className="mono tabular font-semibold text-[15px] text-[#1F8542]">+{fmtUSD(animatedSavings)}</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Math breakdown */}
+              <div className="rounded-2xl bg-white border border-[#EDEFF2] p-6 md:p-7">
+                <button className="ring-label mb-4 flex items-center gap-1.5 text-[#656971]">
+                  <i data-lucide="function-square" className="w-3.5 h-3.5"></i>
+                  Show the math
+                </button>
+                <div className="space-y-2.5 text-[12.5px] mono tabular">
+                  <div className="flex justify-between text-[#656971]">
+                    <span>Monthly revenue</span>
+                    <span>{fmtNum(monthlyOrders)} × ${aov} = <span className="text-[#161518] font-semibold">{fmtUSD(monthlyRev)}</span></span>
+                  </div>
+                  <div className="flex justify-between text-[#656971]">
+                    <span>Today's repeat-customer revenue (~30%)</span>
+                    <span className="text-[#161518] font-semibold">{fmtUSD(baseRetentionRev)}</span>
+                  </div>
+                  <div className="flex justify-between text-[#656971]">
+                    <span>After Sticky (+{Math.round(liftPct*100)}%)</span>
+                    <span className="text-[#161518] font-semibold">{fmtUSD(newRetentionRev)}</span>
+                  </div>
+                  <div className="border-t border-[#EDEFF2] my-2"></div>
+                  <div className="flex justify-between">
+                    <span className="text-[#161518] font-semibold">Monthly lift</span>
+                    <span className="text-[var(--sticky-orange-deep)] font-semibold">+{fmtUSD(monthlyLift)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-[#161518] font-semibold">Annual lift</span>
+                    <span className="text-[var(--sticky-orange-deep)] font-semibold">+{fmtUSD(annualLift)}</span>
+                  </div>
+                  {paybackDays > 0 && (
+                    <div className="flex justify-between text-[#656971] pt-1">
+                      <span>Payback period</span>
+                      <span className="text-[#161518] font-semibold">~{paybackDays} days</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <a href="book-demo.html" className="block w-full text-center px-6 py-4 rounded-xl bg-[var(--sticky-orange)] text-white text-[15px] font-medium hover:bg-[var(--sticky-orange-deep)] transition-colors">
+                Get this projection on your real data &rarr;
+              </a>
+
+              <div className="text-[11.5px] text-[#898D94] text-center leading-relaxed px-2">
+                Estimates only. Your results will depend on category mix, store density, and how aggressively you adopt journeys + wallet. We'll model your actual numbers in a 30-min call.
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('calc-root')).render(<Calculator />);
+</script>
+
+<script>
+  const refresh = () => window.lucide?.createIcons();
+  refresh();
+  setInterval(refresh, 800);
+</script>
+</body>
+</html>

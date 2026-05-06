@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Contact Support · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '';</script>
+<script type="text/babel" src="NavEmbed.jsx"></script>
+<style>
+  html, body { font-family: 'Inter Tight', -apple-system, sans-serif; background: #fff; color: #161518; font-feature-settings: 'ss01','cv11'; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  ::selection { background: rgba(236,91,37,0.2); }
+  :root { --sticky-orange: #EC5B25; --sticky-orange-deep: #B84510; --ink: #161518; }
+
+  /* Hero */
+  .hero-bg {
+    background-image:
+      radial-gradient(900px 400px at 20% 0%, rgba(236,91,37,0.06), transparent 70%),
+      linear-gradient(to right, rgba(22,21,24,0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(22,21,24,0.04) 1px, transparent 1px);
+    background-size: auto, 56px 56px, 56px 56px;
+  }
+
+  /* Status pill animation */
+  @keyframes pingDot { 0%,100% { box-shadow: 0 0 0 0 rgba(14,129,87,0.6); } 50% { box-shadow: 0 0 0 6px rgba(14,129,87,0); } }
+  .status-dot { animation: pingDot 2s ease-out infinite; }
+
+  /* Tabs */
+  .ch-tab { padding: 14px 20px; border-radius: 12px; cursor: pointer; transition: all .18s; border: 1px solid transparent; display: flex; align-items: flex-start; gap: 12px; text-align: left; }
+  .ch-tab:hover { background: #FAFAFB; }
+  .ch-tab.active { background: #fff; border-color: #161518; box-shadow: 0 8px 24px -12px rgba(17,24,28,0.18); }
+  .ch-tab.active .ch-icon { background: #161518; color: #fff; }
+  .ch-icon { width: 36px; height: 36px; border-radius: 9px; background: #F4F5F7; color: #27272B; display: flex; align-items: center; justify-content: center; transition: all .18s; flex-shrink: 0; }
+
+  /* Form */
+  .field input, .field textarea, .field select {
+    width: 100%; padding: 11px 14px; font-size: 14px;
+    border: 1px solid #E6E8EB; border-radius: 9px; background: #fff;
+    transition: border-color .15s, box-shadow .15s;
+    font-family: inherit;
+  }
+  .field textarea { resize: vertical; min-height: 130px; }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    outline: none; border-color: var(--sticky-orange);
+    box-shadow: 0 0 0 3px rgba(236,91,37,0.15);
+  }
+  .field label { display:block; font-size: 12.5px; font-weight: 500; color: #27272B; margin-bottom: 5px; }
+  .field .hint { font-size: 11.5px; color: #898D94; margin-top: 4px; }
+
+  .priority-card {
+    border: 1px solid #E6E8EB; border-radius: 10px; padding: 12px 14px;
+    cursor: pointer; transition: all .15s; background: #fff;
+  }
+  .priority-card:has(input:checked) { border-color: var(--sticky-orange); background: rgba(236,91,37,0.04); }
+  .priority-card:has(input:checked) .pri-label { color: var(--sticky-orange-deep); }
+
+  /* Lift card */
+  .lift { transition: transform .2s, box-shadow .2s, border-color .2s; }
+  .lift:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -16px rgba(17,24,28,0.16); border-color: #161518; }
+
+  .clickup-embed { border-radius: 12px; }
+</style>
+</head>
+<body data-screen-label="Contact Support">
+
+<div id="mnav-root"></div>
+
+<!-- ───────  HERO  ─────── -->
+<section class="hero-bg border-b border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6 pt-16 pb-12">
+    <div class="flex items-center gap-3 mb-6 flex-wrap">
+      <a href="index.html" class="text-[13px] text-[#898D94] hover:text-[#161518]">Home</a>
+      <i data-lucide="chevron-right" class="w-3 h-3 text-[#C9CDD3]"></i>
+      <a href="help-center.html" class="text-[13px] text-[#898D94] hover:text-[#161518]">Help Center</a>
+      <i data-lucide="chevron-right" class="w-3 h-3 text-[#C9CDD3]"></i>
+      <span class="text-[13px] text-[#161518] font-medium">Contact Support</span>
+    </div>
+
+    <div class="grid md:grid-cols-[1.4fr_1fr] gap-10 items-end">
+      <div>
+        <div class="text-[12px] uppercase tracking-[0.14em] font-semibold text-[var(--sticky-orange)] mb-3">Support</div>
+        <h1 class="text-[56px] md:text-[72px] tracking-[-0.03em] font-medium leading-[0.98] mb-5" style="text-wrap:balance">
+          Talk to a real human<br />who knows cannabis.
+        </h1>
+        <p class="text-[18px] text-[#27272B] leading-[1.55] max-w-[580px]" style="text-wrap:pretty">
+          No bots. No "we'll get back to you within 5 business days." Submit a ticket below and someone
+          on the Sticky team responds, usually within minutes during business hours.
+        </p>
+      </div>
+
+      <!-- Status panel -->
+      <div class="bg-white border border-[#EDEFF2] rounded-2xl p-5 shadow-[0_18px_40px_-20px_rgba(17,24,28,0.10)]">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="w-2 h-2 rounded-full bg-[#0E8157] status-dot"></span>
+          <span class="text-[12px] uppercase tracking-[0.12em] font-semibold text-[#0E8157]">Support is online</span>
+        </div>
+        <div class="grid grid-cols-2 gap-x-4 gap-y-3.5">
+          <div>
+            <div class="text-[10.5px] uppercase tracking-[0.12em] text-[#898D94] font-semibold mb-1">First response</div>
+            <div class="text-[20px] tracking-[-0.01em] font-medium">~ 8 min</div>
+          </div>
+          <div>
+            <div class="text-[10.5px] uppercase tracking-[0.12em] text-[#898D94] font-semibold mb-1">Coverage</div>
+            <div class="text-[14px] font-medium">Mon–Fri, 6a–6p PT</div>
+          </div>
+          <div>
+            <div class="text-[10.5px] uppercase tracking-[0.12em] text-[#898D94] font-semibold mb-1">Same-day resolve</div>
+            <div class="text-[20px] tracking-[-0.01em] font-medium">87%</div>
+          </div>
+          <div>
+            <div class="text-[10.5px] uppercase tracking-[0.12em] text-[#898D94] font-semibold mb-1">CSAT (90d)</div>
+            <div class="text-[20px] tracking-[-0.01em] font-medium">4.9 / 5</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────  CHANNEL PICKER + FORM/EMBED  ─────── -->
+<section class="py-16 border-b border-[#EDEFF2] bg-[#FAFAFB]">
+  <div class="max-w-[1240px] mx-auto px-6 grid md:grid-cols-[300px_1fr] gap-8">
+
+    <!-- LEFT: channel tabs -->
+    <aside class="space-y-2">
+      <div class="text-[10.5px] uppercase tracking-[0.14em] font-semibold text-[#898D94] mb-2 px-2">How would you like to reach us?</div>
+
+      <button data-tab="ticket" class="ch-tab active w-full">
+        <div class="ch-icon"><i data-lucide="life-buoy" class="w-4 h-4"></i></div>
+        <div>
+          <div class="text-[14.5px] font-medium leading-tight">Submit a ticket</div>
+          <div class="text-[12px] text-[#656971] mt-0.5">Routed to the right team. Best for everything.</div>
+        </div>
+      </button>
+
+      <button data-tab="email" class="ch-tab w-full">
+        <div class="ch-icon"><i data-lucide="mail" class="w-4 h-4"></i></div>
+        <div>
+          <div class="text-[14.5px] font-medium leading-tight">Email us</div>
+          <div class="text-[12px] text-[#656971] mt-0.5">support@stickycards.co</div>
+        </div>
+      </button>
+
+      <button data-tab="urgent" class="ch-tab w-full">
+        <div class="ch-icon"><i data-lucide="zap" class="w-4 h-4"></i></div>
+        <div>
+          <div class="text-[14.5px] font-medium leading-tight">Urgent / store down?</div>
+          <div class="text-[12px] text-[#656971] mt-0.5">Priority queue + on-call paging.</div>
+        </div>
+      </button>
+
+      <div class="pt-4 mt-4 border-t border-[#EDEFF2] space-y-2">
+        <div class="text-[10.5px] uppercase tracking-[0.14em] font-semibold text-[#898D94] mb-2 px-2">Self-serve faster</div>
+        <a href="help-center.html" class="ch-tab w-full">
+          <div class="ch-icon"><i data-lucide="play-circle" class="w-4 h-4"></i></div>
+          <div>
+            <div class="text-[14.5px] font-medium leading-tight">Help Center</div>
+            <div class="text-[12px] text-[#656971] mt-0.5">17 product walk-throughs.</div>
+          </div>
+        </a>
+        <a href="developers.html" class="ch-tab w-full">
+          <div class="ch-icon"><i data-lucide="code" class="w-4 h-4"></i></div>
+          <div>
+            <div class="text-[14.5px] font-medium leading-tight">Developer portal</div>
+            <div class="text-[12px] text-[#656971] mt-0.5">API + webhook docs.</div>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- RIGHT: panels -->
+    <div>
+
+      <!-- TICKET (ClickUp embed) -->
+      <div data-panel="ticket" class="bg-white rounded-2xl border border-[#EDEFF2] p-6 md:p-8 shadow-[0_18px_50px_-25px_rgba(17,24,28,0.12)]">
+        <div class="flex items-start justify-between gap-4 mb-5 flex-wrap">
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.14em] font-semibold text-[var(--sticky-orange)] mb-1.5">Submit a ticket</div>
+            <h2 class="text-[28px] tracking-[-0.02em] font-medium leading-[1.15] mb-2" style="text-wrap:balance">Tell us what's going on.</h2>
+            <p class="text-[14px] text-[#656971] leading-[1.55] max-w-[520px]" style="text-wrap:pretty">Most useful: which dispensary, which screen, what you tried, and a screenshot if you have one. We auto-route to the right engineer.</p>
+          </div>
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F2FBF6] border border-[#0E8157]/30 text-[12px] text-[#0E8157] font-medium shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#0E8157] status-dot"></span> Avg first reply: 8 min
+          </div>
+        </div>
+
+        <!-- ClickUp form embed -->
+        <div class="rounded-xl overflow-hidden border border-[#E6E8EB] bg-[#FAFAFB]" style="height: 920px;">
+          <iframe class="clickup-embed clickup-dynamic-height"
+                  src="https://forms.clickup.com/2365671/f/28677-52731/36UHACK93TBF170BTD"
+                  onwheel=""
+                  width="100%" height="100%"
+                  style="background: transparent; border: 0;"
+                  title="Sticky support ticket form"></iframe>
+        </div>
+
+        <div class="mt-5 pt-5 border-t border-[#EDEFF2] flex items-start gap-3 text-[12.5px] text-[#656971]">
+          <i data-lucide="shield-check" class="w-4 h-4 mt-0.5 text-[#0E8157] shrink-0"></i>
+          <span>Form data is delivered straight to our support team in ClickUp. We never share, sell, or resell your support content. Read the <a href="pricing.html" class="text-[#161518] underline hover:text-[var(--sticky-orange)]">privacy policy</a>.</span>
+        </div>
+      </div>
+
+      <!-- EMAIL FORM -->
+      <div data-panel="email" class="hidden bg-white rounded-2xl border border-[#EDEFF2] p-6 md:p-8 shadow-[0_18px_50px_-25px_rgba(17,24,28,0.12)]">
+        <div class="mb-6">
+          <div class="text-[11px] uppercase tracking-[0.14em] font-semibold text-[var(--sticky-orange)] mb-1.5">Email a ticket</div>
+          <h2 class="text-[28px] tracking-[-0.02em] font-medium leading-[1.15] mb-2" style="text-wrap:balance">Send us an email instead.</h2>
+          <p class="text-[14px] text-[#656971] leading-[1.55] max-w-[560px]" style="text-wrap:pretty">Fill this in and we'll open it in your mail client, addressed to <a href="mailto:support@stickycards.co" class="font-medium text-[#161518] underline hover:text-[var(--sticky-orange)]">support@stickycards.co</a>. Or just email us directly, either works.</p>
+        </div>
+
+        <form id="emailForm" class="space-y-5">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="field"><label>Your name</label><input type="text" id="ef-name" required placeholder="Sam Garcia" /></div>
+            <div class="field"><label>Your email</label><input type="email" id="ef-email" required placeholder="sam@yourdispensary.com" /></div>
+          </div>
+          <div class="field"><label>Dispensary / company</label><input type="text" id="ef-company" placeholder="Canopy Crossroads · MI Store #4" /></div>
+
+          <div>
+            <label class="block text-[12.5px] font-medium text-[#27272B] mb-2.5">Priority</label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="priority-card">
+                <input type="radio" name="ef-priority" value="Low" class="hidden" />
+                <div class="flex items-center gap-2"><i data-lucide="circle" class="w-3.5 h-3.5 text-[#898D94]"></i><div class="pri-label text-[13px] font-medium">Low</div></div>
+                <div class="text-[11px] text-[#656971] mt-0.5">A question, no rush.</div>
+              </label>
+              <label class="priority-card">
+                <input type="radio" name="ef-priority" value="Normal" class="hidden" checked />
+                <div class="flex items-center gap-2"><i data-lucide="circle-dot" class="w-3.5 h-3.5 text-[#0F62FE]"></i><div class="pri-label text-[13px] font-medium">Normal</div></div>
+                <div class="text-[11px] text-[#656971] mt-0.5">Affects my workflow.</div>
+              </label>
+              <label class="priority-card">
+                <input type="radio" name="ef-priority" value="Urgent" class="hidden" />
+                <div class="flex items-center gap-2"><i data-lucide="zap" class="w-3.5 h-3.5 text-[var(--sticky-orange)]"></i><div class="pri-label text-[13px] font-medium">Urgent</div></div>
+                <div class="text-[11px] text-[#656971] mt-0.5">Customers blocked.</div>
+              </label>
+            </div>
+          </div>
+
+          <div class="field"><label>Subject</label><input type="text" id="ef-subject" required placeholder="SMS not delivering to opted-in customers" /></div>
+          <div class="field">
+            <label>Describe what's happening</label>
+            <textarea id="ef-body" required placeholder="Walk us through what you saw, what you expected, and any error messages. Drop in a screenshot link if you have one."></textarea>
+            <div class="hint">When did it start? Which store? Which campaign or customer ID, if you know it?</div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="submit" class="inline-flex items-center gap-2 h-12 px-6 rounded-lg bg-[#161518] text-white text-[14.5px] font-medium hover:bg-[var(--sticky-orange)] transition-colors">
+              <i data-lucide="mail" class="w-4 h-4"></i> Open in mail client
+            </button>
+            <a href="mailto:support@stickycards.co" class="inline-flex items-center gap-2 h-12 px-5 rounded-lg border border-[#E6E8EB] text-[14.5px] font-medium hover:border-[#161518] transition-colors">
+              Or email blank: support@stickycards.co
+            </a>
+          </div>
+        </form>
+      </div>
+
+      <!-- URGENT -->
+      <div data-panel="urgent" class="hidden bg-white rounded-2xl border border-[#EDEFF2] p-6 md:p-8 shadow-[0_18px_50px_-25px_rgba(17,24,28,0.12)]">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-9 h-9 rounded-lg bg-[var(--sticky-orange)]/15 flex items-center justify-center"><i data-lucide="zap" class="w-4 h-4 text-[var(--sticky-orange-deep)]"></i></div>
+          <div class="text-[11px] uppercase tracking-[0.14em] font-semibold text-[var(--sticky-orange-deep)]">Priority queue</div>
+        </div>
+        <h2 class="text-[28px] tracking-[-0.02em] font-medium leading-[1.15] mb-3" style="text-wrap:balance">Store down, sends blocked, or messages going to the wrong customers?</h2>
+        <p class="text-[15px] text-[#656971] leading-[1.6] mb-7" style="text-wrap:pretty">Submit a ticket and tag it <strong class="text-[#161518]">Urgent</strong>, that flips on PagerDuty for our on-call. After hours we still respond, just slower (typically 30 min).</p>
+
+        <div class="grid md:grid-cols-3 gap-3 mb-7">
+          <div class="rounded-xl border border-[#E6E8EB] p-4">
+            <div class="text-[11px] uppercase tracking-[0.12em] text-[#898D94] font-semibold mb-1">Business hours</div>
+            <div class="text-[18px] tracking-[-0.01em] font-medium mb-0.5">&lt; 8 minutes</div>
+            <div class="text-[12px] text-[#656971]">Mon–Fri, 6a–6p PT</div>
+          </div>
+          <div class="rounded-xl border border-[#E6E8EB] p-4">
+            <div class="text-[11px] uppercase tracking-[0.12em] text-[#898D94] font-semibold mb-1">Evenings &amp; weekends</div>
+            <div class="text-[18px] tracking-[-0.01em] font-medium mb-0.5">&lt; 30 minutes</div>
+            <div class="text-[12px] text-[#656971]">On-call rotation</div>
+          </div>
+          <div class="rounded-xl border border-[#E6E8EB] p-4">
+            <div class="text-[11px] uppercase tracking-[0.12em] text-[#898D94] font-semibold mb-1">Phone (Enterprise)</div>
+            <div class="text-[18px] tracking-[-0.01em] font-medium mb-0.5 mono">+1 (415) 555-0179</div>
+            <div class="text-[12px] text-[#656971]">Dedicated CSM line</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button data-tab-jump="ticket" class="inline-flex items-center gap-2 h-12 px-6 rounded-lg bg-[var(--sticky-orange)] text-white text-[14.5px] font-medium hover:bg-[var(--sticky-orange-deep)] transition-colors">
+            <i data-lucide="life-buoy" class="w-4 h-4"></i> Submit urgent ticket
+          </button>
+          <a href="mailto:support@stickycards.co?subject=URGENT%20-%20" class="inline-flex items-center gap-2 h-12 px-5 rounded-lg border border-[#E6E8EB] text-[14.5px] font-medium hover:border-[#161518] transition-colors">
+            <i data-lucide="mail" class="w-4 h-4"></i> Email URGENT line
+          </a>
+        </div>
+
+        <div class="mt-7 pt-6 border-t border-[#EDEFF2] flex items-start gap-3 text-[13px] text-[#656971]">
+          <i data-lucide="info" class="w-4 h-4 mt-0.5 text-[#0F62FE] shrink-0"></i>
+          <span>Real outage? Check <a href="#" class="text-[#161518] underline hover:text-[var(--sticky-orange)]">status.sticky.co</a> first, if there's already an incident posted, you don't need to file. We're already on it.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ───────  ALTERNATIVE PATHS  ─────── -->
+<section class="py-20 border-b border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="max-w-[640px] mb-10">
+      <div class="text-[12px] uppercase tracking-[0.14em] font-semibold text-[var(--sticky-orange)] mb-3">Before you wait</div>
+      <h2 class="text-[36px] md:text-[44px] tracking-[-0.025em] font-medium leading-[1.05]" style="text-wrap:balance">Many things resolve in a 90-second video.</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4">
+      <a href="help-center.html" class="lift block rounded-2xl border border-[#E6E8EB] p-6 bg-white">
+        <div class="w-10 h-10 rounded-lg bg-[#161518] flex items-center justify-center mb-4"><i data-lucide="play-circle" class="w-5 h-5 text-white"></i></div>
+        <div class="text-[18px] font-medium mb-1.5">Help Center walk-throughs</div>
+        <p class="text-[13.5px] text-[#656971] leading-[1.55] mb-4">17 short videos covering setup, journeys, segments, wallet passes, and SMS compliance.</p>
+        <span class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--sticky-orange)]">Browse Help Center <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+      </a>
+      <a href="developers.html" class="lift block rounded-2xl border border-[#E6E8EB] p-6 bg-white">
+        <div class="w-10 h-10 rounded-lg bg-[#161518] flex items-center justify-center mb-4"><i data-lucide="code" class="w-5 h-5 text-white"></i></div>
+        <div class="text-[18px] font-medium mb-1.5">Developer docs</div>
+        <p class="text-[13.5px] text-[#656971] leading-[1.55] mb-4">API endpoints, webhook signatures, idempotency keys, SDKs for Node/Python/Ruby/Go.</p>
+        <span class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--sticky-orange)]">Open dev portal <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+      </a>
+      <a href="#" class="lift block rounded-2xl border border-[#E6E8EB] p-6 bg-white">
+        <div class="w-10 h-10 rounded-lg bg-[#161518] flex items-center justify-center mb-4"><i data-lucide="users-round" class="w-5 h-5 text-white"></i></div>
+        <div class="text-[18px] font-medium mb-1.5">Operator community</div>
+        <p class="text-[13.5px] text-[#656971] leading-[1.55] mb-4">Private Slack with 600+ cannabis marketers. Faster than support for "how does anyone else handle X?"</p>
+        <span class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--sticky-orange)]">Request invite <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ───────  FOOTER  ─────── -->
+<footer class="bg-white py-10 border-t border-[#EDEFF2]">
+  <div class="max-w-[1240px] mx-auto px-6 flex flex-wrap items-center justify-between gap-4 text-[13px] text-[#656971]">
+    <div class="flex items-center gap-2">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#0E8157] status-dot"></span>
+      <a href="#" class="hover:text-[#161518]">status.sticky.co</a>
+      <span class="text-[#C9CDD3]">·</span>
+      <span>All systems operational</span>
+    </div>
+    <div class="flex items-center gap-5">
+      <a href="help-center.html" class="hover:text-[#161518]">Help Center</a>
+      <a href="developers.html" class="hover:text-[#161518]">Developers</a>
+      <a href="mailto:support@stickycards.co" class="hover:text-[#161518]">support@stickycards.co</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const refresh = () => window.lucide?.createIcons();
+  refresh(); setInterval(refresh, 1000);
+
+  const tabs = document.querySelectorAll('[data-tab]');
+  const panels = document.querySelectorAll('[data-panel]');
+  function activate(name) {
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+    panels.forEach(p => p.classList.toggle('hidden', p.dataset.panel !== name));
+    refresh();
+  }
+  tabs.forEach(t => t.addEventListener('click', () => activate(t.dataset.tab)));
+  document.querySelectorAll('[data-tab-jump]').forEach(b => b.addEventListener('click', () => {
+    activate(b.dataset.tabJump);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+
+  // Email form -> mailto
+  const ef = document.getElementById('emailForm');
+  ef?.addEventListener('submit', e => {
+    e.preventDefault();
+    const get = id => document.getElementById(id).value.trim();
+    const priority = document.querySelector('input[name="ef-priority"]:checked')?.value || 'Normal';
+    const subject = `[${priority}] ${get('ef-subject')}`;
+    const body = [
+      `Name: ${get('ef-name')}`,
+      `Email: ${get('ef-email')}`,
+      `Company: ${get('ef-company')}`,
+      `Priority: ${priority}`,
+      ``,
+      get('ef-body'),
+    ].join('\n');
+    window.location.href = `mailto:support@stickycards.co?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+
+<!-- ClickUp embed loader -->
+<script async src="https://app-cdn.clickup.com/assets/js/forms-embed/v1.js"></script>
+</body>
+</html>

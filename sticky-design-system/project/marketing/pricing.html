@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Pricing · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<link rel="icon" href="../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root {
+    --gutter: clamp(16px, 4vw, 24px);
+    --section-y: clamp(56px, 9vw, 112px);
+    --section-y-sm: clamp(44px, 6vw, 80px);
+    --container-max: 1240px;
+  }
+  html, body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: #fff;
+    color: #161518;
+    font-feature-settings: 'ss01','cv11';
+    overflow-x: clip;
+  }
+  ::selection { background: rgba(236,91,37,0.2); }
+
+  /* Foundation responsive utilities */
+  .container-page { max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter); }
+  .section-y      { padding-block: var(--section-y); }
+  .section-y-sm   { padding-block: var(--section-y-sm); }
+
+  @media (hover: none) and (pointer: coarse) {
+    a, button, summary, [role="button"] { min-height: 44px; }
+    input, textarea, select { font-size: 16px; min-height: 44px; }
+  }
+  input, textarea, select { font-size: max(16px, 1em); }
+
+  .t-display-xl { font-size: clamp(40px, 8vw + 8px, 84px); line-height: 0.98; letter-spacing: -0.035em; font-weight: 500; }
+  .t-display-lg { font-size: clamp(34px, 6vw + 8px, 64px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 500; }
+  .t-display-md { font-size: clamp(28px, 4vw + 8px, 48px); line-height: 1.05; letter-spacing: -0.025em; font-weight: 500; }
+  .t-display-sm { font-size: clamp(24px, 3vw + 8px, 40px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 500; }
+  .t-margot-xl  { font-size: clamp(48px, 10vw + 8px, 112px); line-height: 0.9; }
+  .t-margot-lg  { font-size: clamp(38px, 7vw + 8px, 88px); line-height: 0.9; }
+  .t-lead       { font-size: clamp(15px, 1.2vw + 10px, 20px); line-height: 1.5; }
+  .t-body       { font-size: clamp(14px, 0.4vw + 12px, 16px); line-height: 1.55; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp .6s cubic-bezier(.22,1,.36,1) both; }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .13s; } .d3 { animation-delay: .21s; } .d4 { animation-delay: .29s; }
+
+  /* Currency toggle */
+  .cur-btn {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #656971;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all .2s;
+    cursor: pointer;
+  }
+  .cur-btn[data-active="true"] {
+    background: #fff;
+    color: #161518;
+    box-shadow: 0 1px 2px rgba(17,24,28,0.08), 0 0 0 1px rgba(17,24,28,0.04);
+  }
+
+  /* Plan card */
+  .plan-card {
+    border: 1px solid #E6E8EB;
+    border-radius: 16px;
+    background: #fff;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .plan-card.featured {
+    border-color: #EC5B25;
+    box-shadow: 0 20px 40px -20px rgba(236,91,37,0.25), 0 0 0 3px rgba(236,91,37,0.08);
+  }
+  .plan-card.dark {
+    background: #161518;
+    border-color: #27272B;
+    color: #fff;
+  }
+
+  /* Credit slider */
+  .credit-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: #EDEFF2;
+    border-radius: 999px;
+    outline: none;
+  }
+  .credit-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    background: #EC5B25;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(17,24,28,0.18);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .credit-range::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    background: #EC5B25;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(17,24,28,0.18);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  /* Shimmer on AIQ callout */
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .shimmer {
+    background: linear-gradient(90deg, rgba(236,91,37,0) 0%, rgba(236,91,37,0.15) 50%, rgba(236,91,37,0) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+
+  /* Checkmark rows */
+  .check-row { display: grid; grid-template-columns: 16px 1fr; gap: 10px; align-items: start; font-size: 13.5px; line-height: 1.5; color: #27272B; }
+  .check-row .ic { width: 16px; height: 16px; color: #0E8157; margin-top: 2px; }
+  .plan-card.dark .check-row { color: #D6D8DA; }
+  .plan-card.dark .check-row .ic { color: #4ADE80; }
+
+  /* Compare table */
+  .compare-row:nth-child(odd) { background: #FAFAFB; }
+
+  /* Responsive plan grid */
+  #plan-grid { grid-template-columns: 1fr; }
+  @media (min-width: 768px) {
+    #plan-grid[data-plans="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #plan-grid[data-plans="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    #plan-grid[data-plans="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '';</script>
+<script type="text/babel" src="NavEmbed.jsx"></script>
+</head>
+<body data-screen-label="Pricing page">
+
+<div id="mnav-root"></div>
+
+<!-- HERO -->
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(1200px 500px at 50% -10%, rgba(236,91,37,0.12), transparent 60%)"></div>
+  <div class="relative container-page pt-12 md:pt-20 pb-10 md:pb-12">
+    <div class="flex flex-col items-center text-center gap-5 md:gap-6 max-w-[920px] mx-auto">
+      <div class="fade-up d1 inline-flex items-center gap-2 text-[12px] font-medium text-[#27272B] bg-white border border-[#E6E8EB] rounded-full pl-2 pr-3.5 py-1 shadow-[0_1px_2px_rgba(17,24,28,0.04)]">
+        <span class="px-1.5 py-0.5 text-[10px] uppercase tracking-wider bg-[var(--sticky-orange)] text-white rounded-full">Pricing</span>
+        One subscription. 50,000 emails included. Credits never expire.
+      </div>
+
+      <h1 class="fade-up d2 t-display-xl text-[#161518]" style="text-wrap:balance">
+        Priced so you can actually
+        <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] t-margot-lg pr-2 align-middle">send.</span>
+      </h1>
+
+      <p class="fade-up d3 t-lead text-[#5F5F61] max-w-[760px]" style="text-wrap:pretty">
+        Pick a base plan. Everything you need is in it. If you outgrow the included emails, buy credits, <span class="font-semibold text-[#161518]">3× more email per credit than Alpine IQ</span>, and they never expire.
+      </p>
+
+      <!-- Currency toggle -->
+      <div id="cur-toggle" class="fade-up d4 inline-flex items-center gap-1 p-1 rounded-xl bg-[#F4F4F6] border border-[#EDEFF2]">
+        <button class="cur-btn" data-cur="USD" data-active="true">
+          <span class="text-[15px]">🇺🇸</span> USD
+          <span class="text-[10px] uppercase tracking-wider bg-[var(--sticky-orange)] text-white rounded px-1.5 py-0.5 ml-1">Primary</span>
+        </button>
+        <button class="cur-btn" data-cur="CAD" data-active="false">
+          <span class="text-[15px]">🇨🇦</span> CAD
+        </button>
+      </div>
+
+      <div class="fade-up d4 flex items-center gap-x-5 gap-y-2 text-[12px] text-[#656971] pt-2 flex-wrap justify-center">
+        <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> 50,000 emails included</div>
+        <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> Credits never expire</div>
+        <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> Free migration</div>
+        <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#0E8157]"></i> No setup fee</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section id="plans" class="pb-16 md:pb-20">
+  <div class="container-page">
+    <!-- USD: 2 plans (Growth, Scale). CAD: 3 plans (Essentials, Growth, Scale) -->
+    <div id="plan-grid" class="grid gap-5" data-plans="2">
+
+      <!-- ESSENTIALS (CAD only) -->
+      <div class="plan-card" data-plan="essentials" data-cur-only="CAD" style="display:none">
+        <div>
+          <div class="flex items-center gap-2">
+            <div class="w-9 h-9 rounded-lg bg-[#EEF2FF] text-[#3730A3] flex items-center justify-center"><i data-lucide="sparkle" class="w-4.5 h-4.5"></i></div>
+            <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[#3730A3]">Essentials</div>
+            <span class="ml-auto text-[10px] uppercase tracking-wider bg-[#EEF2FF] text-[#3730A3] rounded px-1.5 py-0.5 font-semibold">CA only</span>
+          </div>
+          <div class="mt-4 flex items-baseline gap-2">
+            <span class="text-[11px] text-[#898D94]" data-sym>C$</span>
+            <span class="text-[52px] font-semibold tracking-tight leading-none tabular-nums" data-price-ess>399</span>
+            <span class="text-[14px] text-[#656971]">/ mo</span>
+          </div>
+          <p class="text-[13px] text-[#5F5F61] mt-2">Single-location shops getting started with email + SMS basics.</p>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94] mb-1">What's included</div>
+          <div class="check-row"><i data-lucide="check" class="ic"></i><span><span class="font-semibold text-[#161518]">50,000 emails</span> included every month</span></div>
+          <div class="check-row"><i data-lucide="check" class="ic"></i><span>Up to <span class="font-semibold">10,000</span> contacts</span></div>
+          <div class="check-row"><i data-lucide="check" class="ic"></i><span>Email + SMS sending (buy credits for MMS)</span></div>
+          <div class="check-row"><i data-lucide="check" class="ic"></i><span>Segments &amp; audiences</span></div>
+          <div class="check-row"><i data-lucide="check" class="ic"></i><span>Wallet loyalty (Apple + Google)</span></div>
+          <div class="check-row"><i data-lucide="x" class="ic" style="color:#C6CED6"></i><span class="text-[#898D94]">Journey Builder (available on Growth)</span></div>
+          <div class="check-row"><i data-lucide="x" class="ic" style="color:#C6CED6"></i><span class="text-[#898D94]">Multi-store (available on Growth)</span></div>
+        </div>
+
+        <a href="book-demo.html" class="mt-auto inline-flex items-center justify-center h-11 rounded-lg bg-white text-[#161518] border border-[#E6E8EB] hover:bg-[#F8F9FA] font-medium text-[14px] transition-colors">Start 14-day free trial</a>
+      </div>
+
+      <!-- GROWTH (featured) -->
+      <div class="plan-card featured" data-plan="growth">
+        <div class="absolute -top-3 left-6 px-2.5 py-1 bg-[var(--sticky-orange)] text-white text-[10px] font-semibold uppercase tracking-wider rounded-full">Most popular</div>
+        <div>
+          <div class="flex items-center gap-2">
+            <div class="w-9 h-9 rounded-lg bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center"><i data-lucide="zap" class="w-4.5 h-4.5"></i></div>
+            <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[var(--sticky-orange)]">Growth</div>
+          </div>
+          <div class="mt-4 flex items-baseline gap-2">
+            <span class="text-[11px] text-[#898D94]" data-sym>$</span>
+            <span class="text-[52px] font-semibold tracking-tight leading-none tabular-nums" data-price-growth>599</span>
+            <span class="text-[14px] text-[#656971]">/ mo</span>
+          </div>
+          <p class="text-[13px] text-[#5F5F61] mt-2">For dispensaries ready to automate retention across every channel.</p>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94] mb-1">Everything in Essentials, plus</div>
+          <div class="check-row"><i data-lucide="check" class="ic"></i><span><span class="font-semibold text-[#161518]">50,000 emails</span> + <span class="font-semibold text-[#161518]">1,000 SMS credits</span> included / mo</span></div>
+          <div class="check-row"><i data-lucide="check" class="ic"></i><span>Up to <span class="font-semibold">50,000</span> contacts</span></div>
+          <div class="check-row"><i data-lucide="check" class="ic"></i><span><span class="font-semibold text-[#161518]">Journey Builder</span>, triggers, branches, A/B</span></div>
+          <div class="check-row"><i data-lucide="check" class="ic"></i><span>Up to <span class="font-semibold">3 store locations</span></span></div>
+          <div class="check-row"><i data-lucide="check" class="ic"></i><span>18 smart segments + unlimited custom</span></div>
+          <div class="check-row"><i data-lucide="check" class="ic"></i><span>POS revenue attribution</span></div>
+          <div class="check-row"><i data-lucide="check" class="ic"></i><span>Live chat support, &lt; 30 min response</span></div>
+        </div>
+
+        <a href="book-demo.html" class="mt-auto inline-flex items-center justify-center h-11 rounded-lg bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium text-[14px] transition-colors gap-1.5">Start 14-day free trial <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+      </div>
+
+      <!-- SCALE -->
+      <div class="plan-card dark" data-plan="scale">
+        <div>
+          <div class="flex items-center gap-2">
+            <div class="w-9 h-9 rounded-lg bg-[rgba(255,255,255,0.08)] text-white flex items-center justify-center"><i data-lucide="rocket" class="w-4.5 h-4.5"></i></div>
+            <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-white/70">Scale</div>
+          </div>
+          <div class="mt-4 flex items-baseline gap-2">
+            <span class="text-[11px] text-white/60" data-sym>$</span>
+            <span class="text-[52px] font-semibold tracking-tight leading-none tabular-nums text-white" data-price-scale>999</span>
+            <span class="text-[14px] text-white/60">/ mo</span>
+          </div>
+          <p class="text-[13px] text-white/60 mt-2">For multi-location operators with serious send volume and team workflows.</p>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-white/50 mb-1">Everything in Growth, plus</div>
+          <div class="check-row"><i data-lucide="check" class="ic"></i><span><span class="font-semibold text-white">150,000 emails</span> + <span class="font-semibold text-white">5,000 SMS credits</span> included / mo</span></div>
+          <div class="check-row"><i data-lucide="check" class="ic"></i><span><span class="font-semibold text-white">Unlimited</span> contacts</span></div>
+          <div class="check-row"><i data-lucide="check" class="ic"></i><span><span class="font-semibold text-white">Unlimited</span> store locations</span></div>
+          <div class="check-row"><i data-lucide="check" class="ic"></i><span>Role-based access + audit logs</span></div>
+          <div class="check-row"><i data-lucide="check" class="ic"></i><span>Priority support + named CSM</span></div>
+          <div class="check-row"><i data-lucide="check" class="ic"></i><span>Sandbox environment for testing</span></div>
+          <div class="check-row"><i data-lucide="check" class="ic"></i><span>SSO (SAML + SCIM)</span></div>
+        </div>
+
+        <a href="book-demo.html" class="mt-auto inline-flex items-center justify-center h-11 rounded-lg bg-white text-[#161518] hover:bg-[#F4F4F6] font-medium text-[14px] transition-colors gap-1.5">Talk to sales <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+      </div>
+
+    </div>
+
+    <!-- Enterprise row -->
+    <div class="mt-6 rounded-2xl border border-[#E6E8EB] bg-[#FAFAFB] p-5 md:p-6 flex items-start md:items-center gap-4 md:gap-6 flex-wrap">
+      <div class="w-11 h-11 rounded-lg bg-white border border-[#E6E8EB] text-[#161518] flex items-center justify-center"><i data-lucide="crown" class="w-5 h-5"></i></div>
+      <div class="flex-1 min-w-[280px]">
+        <div class="text-[16px] font-semibold text-[#161518]">Enterprise</div>
+        <div class="text-[13.5px] text-[#5F5F61]">10+ locations, custom volumes, SLAs, dedicated infrastructure, and a fixed annual credit pool.</div>
+      </div>
+      <a href="book-demo.html" class="inline-flex items-center justify-center h-11 px-4 text-[13.5px] rounded-lg bg-[#161518] text-white hover:bg-black font-medium transition-colors gap-1.5 w-full md:w-auto">Get a custom quote <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- CREDITS EXPLAINER -->
+<section id="credits" class="section-y bg-[#FAFAFB] border-y border-[#EDEFF2]">
+  <div class="container-page">
+    <div class="flex flex-col items-center text-center gap-3 md:gap-4 max-w-[820px] mx-auto">
+      <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-[var(--sticky-orange)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        One currency · one wallet
+      </div>
+      <h2 class="t-display-md text-[#161518]" style="text-wrap:balance">
+        Credits, without the asterisks.
+      </h2>
+      <p class="t-lead text-[#656971]" style="text-wrap:pretty">
+        Every channel draws from a single pool. Buy once. Send anywhere. Roll over forever.
+      </p>
+    </div>
+
+    <!-- Credit conversion cards -->
+    <div class="mt-10 md:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+      <div class="bg-white rounded-2xl border border-[#E6E8EB] p-6 flex flex-col gap-4">
+        <div class="w-10 h-10 rounded-lg bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center"><i data-lucide="mail" class="w-5 h-5"></i></div>
+        <div>
+          <div class="text-[16px] font-semibold text-[#161518]">Email</div>
+          <div class="text-[13px] text-[#5F5F61] mt-0.5">Branded, A/B-tested, reviewed.</div>
+        </div>
+        <div class="pt-4 border-t border-[#EDEFF2]">
+          <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94]">Conversion</div>
+          <div class="flex items-baseline gap-1.5 mt-1">
+            <span class="text-[32px] font-semibold tabular-nums text-[#161518]">1</span>
+            <span class="text-[13px] text-[#656971]">credit</span>
+            <span class="text-[20px] text-[#898D94] mx-1">=</span>
+            <span class="text-[32px] font-semibold tabular-nums text-[var(--sticky-orange)]">15</span>
+            <span class="text-[13px] text-[#656971]">emails</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E6E8EB] p-6 flex flex-col gap-4">
+        <div class="w-10 h-10 rounded-lg bg-[#FFF3EB] text-[#D97706] flex items-center justify-center"><i data-lucide="message-square" class="w-5 h-5"></i></div>
+        <div>
+          <div class="text-[16px] font-semibold text-[#161518]">SMS</div>
+          <div class="text-[13px] text-[#5F5F61] mt-0.5">US + CA carriers. TCR registered.</div>
+        </div>
+        <div class="pt-4 border-t border-[#EDEFF2]">
+          <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94]">Conversion</div>
+          <div class="flex items-baseline gap-1.5 mt-1">
+            <span class="text-[32px] font-semibold tabular-nums text-[#161518]">1</span>
+            <span class="text-[13px] text-[#656971]">credit</span>
+            <span class="text-[20px] text-[#898D94] mx-1">=</span>
+            <span class="text-[32px] font-semibold tabular-nums text-[#D97706]">1</span>
+            <span class="text-[13px] text-[#656971]">SMS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E6E8EB] p-6 flex flex-col gap-4">
+        <div class="w-10 h-10 rounded-lg bg-[#F5F3FF] text-[#7C3AED] flex items-center justify-center"><i data-lucide="image" class="w-5 h-5"></i></div>
+        <div>
+          <div class="text-[16px] font-semibold text-[#161518]">MMS</div>
+          <div class="text-[13px] text-[#5F5F61] mt-0.5">Image + long-form SMS, 1,600 chars.</div>
+        </div>
+        <div class="pt-4 border-t border-[#EDEFF2]">
+          <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94]">Conversion</div>
+          <div class="flex items-baseline gap-1.5 mt-1">
+            <span class="text-[32px] font-semibold tabular-nums text-[#161518]">2</span>
+            <span class="text-[13px] text-[#656971]">credits</span>
+            <span class="text-[20px] text-[#898D94] mx-1">=</span>
+            <span class="text-[32px] font-semibold tabular-nums text-[#7C3AED]">1</span>
+            <span class="text-[13px] text-[#656971]">MMS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E6E8EB] p-6 flex flex-col gap-4 relative overflow-hidden">
+        <span class="absolute top-3 right-3 text-[10px] uppercase tracking-wider bg-[#ECFDF5] text-[#0E8157] rounded-full px-2 py-0.5 font-semibold">Coming soon</span>
+        <div class="w-10 h-10 rounded-lg bg-[#ECFDF5] text-[#0E8157] flex items-center justify-center"><i data-lucide="bell" class="w-5 h-5"></i></div>
+        <div>
+          <div class="text-[16px] font-semibold text-[#161518]">Push</div>
+          <div class="text-[13px] text-[#5F5F61] mt-0.5">Wallet push + geo-fence alerts.</div>
+        </div>
+        <div class="pt-4 border-t border-[#EDEFF2]">
+          <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94]">Conversion</div>
+          <div class="flex items-baseline gap-1.5 mt-1">
+            <span class="text-[32px] font-semibold tabular-nums text-[#0E8157]">Free</span>
+            <span class="text-[13px] text-[#656971]">· unlimited</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AIQ comparison callout -->
+    <div class="mt-10 rounded-2xl border-2 border-[var(--sticky-orange)] bg-white p-6 md:p-8 flex flex-col lg:flex-row lg:items-stretch gap-6 md:gap-8 relative overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none shimmer"></div>
+      <div class="relative flex-1 flex flex-col gap-2">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-md bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center shrink-0"><i data-lucide="trending-up" class="w-4 h-4"></i></div>
+          <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[var(--sticky-orange)]">3× more email · same credit</div>
+        </div>
+        <div class="font-semibold tracking-tight text-[#161518]" style="text-wrap:balance; font-size:clamp(20px, 2.6vw, 26px); line-height:1.15">Your credits go <span class="text-[var(--sticky-orange)]">3× further</span> on email than Alpine IQ.</div>
+        <p class="text-[14px] text-[#5F5F61] leading-[1.6]">Their pool converts to 5 emails per credit. Ours converts to 15. On 10,000 credits that's the difference between <span class="font-semibold text-[#161518]">50,000 sends</span> and <span class="font-semibold text-[#161518]">150,000 sends</span>, without changing your budget.</p>
+      </div>
+      <div class="relative shrink-0 w-full lg:w-[360px] flex flex-col gap-2.5">
+        <div class="flex items-center gap-3">
+          <div class="w-[72px] text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94]">AIQ</div>
+          <div class="flex-1 h-6 rounded-md bg-[#F4F4F6] relative">
+            <div class="absolute inset-y-0 left-0 w-[33%] bg-[#C6CED6] rounded-md"></div>
+            <div class="absolute inset-0 flex items-center px-2 text-[11px] font-semibold tabular-nums text-[#656971]">5 emails / credit</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-[72px] text-[11px] uppercase tracking-[0.1em] font-semibold text-[var(--sticky-orange)]">Sticky</div>
+          <div class="flex-1 h-6 rounded-md bg-[#FEF0E9] relative">
+            <div class="absolute inset-y-0 left-0 w-[100%] bg-[var(--sticky-orange)] rounded-md"></div>
+            <div class="absolute inset-0 flex items-center px-2 text-[11px] font-semibold tabular-nums text-white">15 emails / credit</div>
+          </div>
+        </div>
+        <div class="text-[10px] text-[#898D94] pt-1">Based on AIQ standard email credit conversion, Feb 2026. Your mileage may vary; most migrated accounts exceed 3×.</div>
+      </div>
+    </div>
+
+    <!-- CREDIT PACK CALCULATOR -->
+    <div class="mt-10 md:mt-14 rounded-2xl border border-[#E6E8EB] bg-white p-6 md:p-8">
+      <div class="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-10 items-center">
+        <div class="flex flex-col gap-5">
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[var(--sticky-orange)]">Credit add-on packs</div>
+            <div class="font-semibold tracking-tight text-[#161518] mt-1" style="text-wrap:balance; font-size:clamp(22px, 2.8vw, 28px); line-height:1.15">Top up whenever. Never lose what you pre-paid.</div>
+            <p class="text-[14px] text-[#5F5F61] mt-2 leading-[1.55]">Credits you don't use this month roll to the next. And the next. And the one after that. They don't expire, we don't believe in that.</p>
+          </div>
+
+          <!-- Slider -->
+          <div class="flex flex-col gap-3">
+            <div class="flex items-baseline justify-between">
+              <div class="text-[12px] text-[#898D94] uppercase tracking-[0.1em] font-semibold">Pack size</div>
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-[36px] font-semibold tabular-nums text-[#161518]" id="credit-count">10,000</span>
+                <span class="text-[13px] text-[#656971]">credits</span>
+              </div>
+            </div>
+            <input id="credit-slider" type="range" min="0" max="5" step="1" value="1" class="credit-range" />
+            <div class="flex items-center justify-between text-[11px] text-[#898D94] tabular-nums">
+              <span>5k</span><span>10k</span><span>25k</span><span>50k</span><span>100k</span><span>250k</span>
+            </div>
+          </div>
+
+          <!-- Breakdown -->
+          <div class="rounded-xl bg-[#FAFAFB] border border-[#EDEFF2] p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94]">Pack price</div>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span class="text-[11px] text-[#898D94]" data-sym>$</span>
+                <span class="text-[40px] font-semibold tabular-nums text-[#161518]" id="pack-price">180</span>
+                <span class="text-[13px] text-[#656971]">one-time</span>
+              </div>
+              <div class="text-[12px] text-[#656971] mt-1">That's <span class="font-semibold tabular-nums text-[#161518]" id="credit-unit">1.8¢</span> / credit.</div>
+            </div>
+            <div class="hidden sm:block h-14 w-px bg-[#EDEFF2]"></div>
+            <div class="sm:text-right">
+              <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94]">What you can send</div>
+              <div class="text-[13.5px] text-[#27272B] mt-1 leading-[1.6]">
+                <div class="flex items-center sm:justify-end gap-1.5"><span class="tabular-nums font-semibold" id="send-emails">150,000</span> emails</div>
+                <div class="text-[#898D94]">or</div>
+                <div class="flex items-center sm:justify-end gap-1.5"><span class="tabular-nums font-semibold" id="send-sms">10,000</span> SMS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pack visual -->
+        <div class="relative bg-[#161518] rounded-2xl p-8 aspect-[1.1/1] flex flex-col justify-between overflow-hidden">
+          <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(500px 300px at 80% 0%, rgba(236,91,37,0.25), transparent 60%), radial-gradient(400px 250px at 10% 100%, rgba(124,58,237,0.15), transparent 60%)"></div>
+          <div class="relative flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <img src="../assets/sticky-mark.png" class="h-5 w-auto brightness-0 invert" alt="" />
+              <span style="font-family:'Margot',cursive;font-style:italic" class="text-[22px] text-[var(--sticky-orange)] leading-none">sticky</span>
+            </div>
+            <div class="text-[10px] uppercase tracking-[0.2em] font-semibold text-white/40">Credit pack</div>
+          </div>
+
+          <div class="relative flex flex-col gap-2">
+            <div class="text-[11px] uppercase tracking-[0.14em] text-white/50">Balance</div>
+            <div class="flex items-baseline gap-2">
+              <span class="text-[64px] font-semibold tabular-nums text-white leading-none" id="pack-vis-count">10,000</span>
+              <span class="text-[14px] text-white/60">credits</span>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] text-white/70 pt-3 border-t border-white/10 mt-2">
+              <div class="flex items-center gap-1.5"><i data-lucide="infinity" class="w-3.5 h-3.5 text-[var(--sticky-orange)]"></i>Never expires</div>
+              <div class="flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[var(--sticky-orange)]"></i>Rolls over</div>
+              <div class="flex items-center gap-1.5"><i data-lucide="layers" class="w-3.5 h-3.5 text-[var(--sticky-orange)]"></i>Any channel</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED BAR -->
+<section class="section-y-sm bg-white">
+  <div class="container-page">
+    <div class="rounded-2xl border border-[#E6E8EB] bg-white p-6 md:p-8 flex flex-col lg:flex-row lg:items-center gap-6 md:gap-8">
+      <div class="flex items-start lg:items-center gap-4 flex-1 min-w-0">
+        <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-[rgba(236,91,37,0.12)] text-[var(--sticky-orange)] flex items-center justify-center shrink-0"><i data-lucide="gift" class="w-6 h-6 md:w-7 md:h-7"></i></div>
+        <div>
+          <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[var(--sticky-orange)]">Every plan includes</div>
+          <div class="font-semibold tracking-tight text-[#161518] mt-0.5" style="text-wrap:balance; font-size:clamp(17px, 2.2vw, 22px); line-height:1.25">50,000 emails, every month, before you buy a single credit.</div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 md:gap-x-10 gap-y-2 text-[13.5px]">
+        <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#0E8157]"></i>Free migration from any tool</div>
+        <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#0E8157]"></i>No setup fees, ever</div>
+        <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#0E8157]"></i>POS integration included</div>
+        <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#0E8157]"></i>TCR registration managed</div>
+        <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#0E8157]"></i>Wallet loyalty included</div>
+        <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#0E8157]"></i>14-day trial, no card</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE TABLE -->
+<section class="section-y-sm bg-[#FAFAFB] border-y border-[#EDEFF2]">
+  <div class="container-page">
+    <div class="flex items-end justify-between mb-6 md:mb-8 flex-wrap gap-4">
+      <div>
+        <div class="text-[11px] uppercase tracking-[0.1em] font-semibold text-[var(--sticky-orange)]">Compare</div>
+        <h2 class="t-display-sm tracking-[-0.02em] font-medium text-[#161518] mt-1">Everything side-by-side.</h2>
+      </div>
+      <div class="text-[13px] text-[#656971]">Prices shown in <span id="compare-cur-label" class="font-semibold text-[#161518]">USD</span>.</div>
+    </div>
+
+    <!-- Mobile plan picker (md:hidden) -->
+    <div class="md:hidden mb-4 flex gap-2 p-1 bg-white rounded-xl border border-[#E6E8EB]" id="compare-mobile-tabs">
+      <button data-mtab="essentials" class="hidden flex-1 h-10 rounded-lg text-[13px] font-medium text-[#27272B] data-[active=true]:bg-[#161518] data-[active=true]:text-white" data-active="false">Essentials</button>
+      <button data-mtab="growth" class="flex-1 h-10 rounded-lg text-[13px] font-medium text-[#27272B] data-[active=true]:bg-[var(--sticky-orange)] data-[active=true]:text-white" data-active="true">Growth</button>
+      <button data-mtab="scale" class="flex-1 h-10 rounded-lg text-[13px] font-medium text-[#27272B] data-[active=true]:bg-[#161518] data-[active=true]:text-white" data-active="false">Scale</button>
+    </div>
+
+    <div class="rounded-2xl border border-[#E6E8EB] bg-white overflow-hidden hidden md:block">
+      <!-- header -->
+      <div class="grid grid-cols-[1.6fr_1fr_1fr_1fr] text-[12px]">
+        <div class="px-5 py-4 bg-[#FAFAFB] border-b border-[#EDEFF2]"></div>
+        <div class="px-5 py-4 bg-[#FAFAFB] border-b border-[#EDEFF2] text-center" data-plan-col="essentials" style="display:none">
+          <div class="text-[10px] uppercase tracking-[0.1em] font-semibold text-[#3730A3]">Essentials</div>
+          <div class="text-[22px] font-semibold tabular-nums text-[#161518] mt-1"><span data-sym>C$</span><span data-price-ess>399</span><span class="text-[12px] text-[#898D94]">/mo</span></div>
+        </div>
+        <div class="px-5 py-4 bg-[#FAFAFB] border-b border-[#EDEFF2] text-center">
+          <div class="text-[10px] uppercase tracking-[0.1em] font-semibold text-[var(--sticky-orange)]">Growth</div>
+          <div class="text-[22px] font-semibold tabular-nums text-[#161518] mt-1"><span data-sym>$</span><span data-price-growth>599</span><span class="text-[12px] text-[#898D94]">/mo</span></div>
+        </div>
+        <div class="px-5 py-4 bg-[#FAFAFB] border-b border-[#EDEFF2] text-center">
+          <div class="text-[10px] uppercase tracking-[0.1em] font-semibold text-[#161518]">Scale</div>
+          <div class="text-[22px] font-semibold tabular-nums text-[#161518] mt-1"><span data-sym>$</span><span data-price-scale>999</span><span class="text-[12px] text-[#898D94]">/mo</span></div>
+        </div>
+      </div>
+
+      <!-- Section heading -->
+      <div class="grid grid-cols-[1.6fr_1fr_1fr_1fr] text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94] bg-[#FAFAFB] border-b border-[#EDEFF2]">
+        <div class="px-5 py-3">Volume</div>
+        <div class="px-5 py-3" data-plan-col="essentials" style="display:none"></div>
+        <div class="px-5 py-3"></div>
+        <div class="px-5 py-3"></div>
+      </div>
+
+      <!-- Rows -->
+      <div class="compare-row grid grid-cols-[1.6fr_1fr_1fr_1fr] border-b border-[#EDEFF2] text-[13.5px]">
+        <div class="px-5 py-3.5 text-[#27272B]">Emails included / month</div>
+        <div class="px-5 py-3.5 text-center tabular-nums" data-plan-col="essentials" style="display:none">50,000</div>
+        <div class="px-5 py-3.5 text-center tabular-nums">50,000</div>
+        <div class="px-5 py-3.5 text-center tabular-nums font-semibold">150,000</div>
+      </div>
+      <div class="compare-row grid grid-cols-[1.6fr_1fr_1fr_1fr] border-b border-[#EDEFF2] text-[13.5px]">
+        <div class="px-5 py-3.5 text-[#27272B]">SMS credits included / month</div>
+        <div class="px-5 py-3.5 text-center text-[#898D94]" data-plan-col="essentials" style="display:none">-</div>
+        <div class="px-5 py-3.5 text-center tabular-nums">1,000</div>
+        <div class="px-5 py-3.5 text-center tabular-nums font-semibold">5,000</div>
+      </div>
+      <div class="compare-row grid grid-cols-[1.6fr_1fr_1fr_1fr] border-b border-[#EDEFF2] text-[13.5px]">
+        <div class="px-5 py-3.5 text-[#27272B]">Contacts</div>
+        <div class="px-5 py-3.5 text-center tabular-nums" data-plan-col="essentials" style="display:none">10,000</div>
+        <div class="px-5 py-3.5 text-center tabular-nums">50,000</div>
+        <div class="px-5 py-3.5 text-center font-semibold">Unlimited</div>
+      </div>
+      <div class="compare-row grid grid-cols-[1.6fr_1fr_1fr_1fr] border-b border-[#EDEFF2] text-[13.5px]">
+        <div class="px-5 py-3.5 text-[#27272B]">Store locations</div>
+        <div class="px-5 py-3.5 text-center tabular-nums" data-plan-col="essentials" style="display:none">1</div>
+        <div class="px-5 py-3.5 text-center tabular-nums">Up to 3</div>
+        <div class="px-5 py-3.5 text-center font-semibold">Unlimited</div>
+      </div>
+
+      <div class="grid grid-cols-[1.6fr_1fr_1fr_1fr] text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94] bg-[#FAFAFB] border-b border-[#EDEFF2]">
+        <div class="px-5 py-3">Channels</div>
+        <div class="px-5 py-3" data-plan-col="essentials" style="display:none"></div>
+        <div class="px-5 py-3"></div>
+        <div class="px-5 py-3"></div>
+      </div>
+      <div class="compare-row grid grid-cols-[1.6fr_1fr_1fr_1fr] border-b border-[#EDEFF2] text-[13.5px]">
+        <div class="px-5 py-3.5 text-[#27272B]">Email + SMS</div>
+        <div class="px-5 py-3.5 text-center" data-plan-col="essentials" style="display:none"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+        <div class="px-5 py-3.5 text-center"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+        <div class="px-5 py-3.5 text-center"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+      </div>
+      <div class="compare-row grid grid-cols-[1.6fr_1fr_1fr_1fr] border-b border-[#EDEFF2] text-[13.5px]">
+        <div class="px-5 py-3.5 text-[#27272B]">MMS (pay per credit)</div>
+        <div class="px-5 py-3.5 text-center" data-plan-col="essentials" style="display:none"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+        <div class="px-5 py-3.5 text-center"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+        <div class="px-5 py-3.5 text-center"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+      </div>
+      <div class="compare-row grid grid-cols-[1.6fr_1fr_1fr_1fr] border-b border-[#EDEFF2] text-[13.5px]">
+        <div class="px-5 py-3.5 text-[#27272B]">Wallet loyalty (Apple + Google)</div>
+        <div class="px-5 py-3.5 text-center" data-plan-col="essentials" style="display:none"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+        <div class="px-5 py-3.5 text-center"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+        <div class="px-5 py-3.5 text-center"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+      </div>
+      <div class="compare-row grid grid-cols-[1.6fr_1fr_1fr_1fr] border-b border-[#EDEFF2] text-[13.5px]">
+        <div class="px-5 py-3.5 text-[#27272B]">Push notifications <span class="text-[10px] ml-1 bg-[#ECFDF5] text-[#0E8157] rounded-full px-1.5 py-0.5 font-semibold">Soon · Free</span></div>
+        <div class="px-5 py-3.5 text-center" data-plan-col="essentials" style="display:none"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+        <div class="px-5 py-3.5 text-center"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+        <div class="px-5 py-3.5 text-center"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+      </div>
+
+      <div class="grid grid-cols-[1.6fr_1fr_1fr_1fr] text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94] bg-[#FAFAFB] border-b border-[#EDEFF2]">
+        <div class="px-5 py-3">Automation</div>
+        <div class="px-5 py-3" data-plan-col="essentials" style="display:none"></div>
+        <div class="px-5 py-3"></div>
+        <div class="px-5 py-3"></div>
+      </div>
+      <div class="compare-row grid grid-cols-[1.6fr_1fr_1fr_1fr] border-b border-[#EDEFF2] text-[13.5px]">
+        <div class="px-5 py-3.5 text-[#27272B]">Segments &amp; audiences</div>
+        <div class="px-5 py-3.5 text-center" data-plan-col="essentials" style="display:none"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+        <div class="px-5 py-3.5 text-center"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+        <div class="px-5 py-3.5 text-center"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+      </div>
+      <div class="compare-row grid grid-cols-[1.6fr_1fr_1fr_1fr] border-b border-[#EDEFF2] text-[13.5px]">
+        <div class="px-5 py-3.5 text-[#27272B]">Journey Builder</div>
+        <div class="px-5 py-3.5 text-center text-[#C6CED6]" data-plan-col="essentials" style="display:none">-</div>
+        <div class="px-5 py-3.5 text-center"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+        <div class="px-5 py-3.5 text-center"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+      </div>
+      <div class="compare-row grid grid-cols-[1.6fr_1fr_1fr_1fr] border-b border-[#EDEFF2] text-[13.5px]">
+        <div class="px-5 py-3.5 text-[#27272B]">POS revenue attribution</div>
+        <div class="px-5 py-3.5 text-center text-[#C6CED6]" data-plan-col="essentials" style="display:none">-</div>
+        <div class="px-5 py-3.5 text-center"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+        <div class="px-5 py-3.5 text-center"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+      </div>
+
+      <div class="grid grid-cols-[1.6fr_1fr_1fr_1fr] text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94] bg-[#FAFAFB] border-b border-[#EDEFF2]">
+        <div class="px-5 py-3">Team &amp; support</div>
+        <div class="px-5 py-3" data-plan-col="essentials" style="display:none"></div>
+        <div class="px-5 py-3"></div>
+        <div class="px-5 py-3"></div>
+      </div>
+      <div class="compare-row grid grid-cols-[1.6fr_1fr_1fr_1fr] border-b border-[#EDEFF2] text-[13.5px]">
+        <div class="px-5 py-3.5 text-[#27272B]">Support</div>
+        <div class="px-5 py-3.5 text-center" data-plan-col="essentials" style="display:none">Email</div>
+        <div class="px-5 py-3.5 text-center">Live chat</div>
+        <div class="px-5 py-3.5 text-center font-semibold">Priority + CSM</div>
+      </div>
+      <div class="compare-row grid grid-cols-[1.6fr_1fr_1fr_1fr] border-b border-[#EDEFF2] text-[13.5px]">
+        <div class="px-5 py-3.5 text-[#27272B]">SSO (SAML + SCIM)</div>
+        <div class="px-5 py-3.5 text-center text-[#C6CED6]" data-plan-col="essentials" style="display:none">-</div>
+        <div class="px-5 py-3.5 text-center text-[#C6CED6]">-</div>
+        <div class="px-5 py-3.5 text-center"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+      </div>
+      <div class="compare-row grid grid-cols-[1.6fr_1fr_1fr_1fr] text-[13.5px]">
+        <div class="px-5 py-3.5 text-[#27272B]">Sandbox environment</div>
+        <div class="px-5 py-3.5 text-center text-[#C6CED6]" data-plan-col="essentials" style="display:none">-</div>
+        <div class="px-5 py-3.5 text-center text-[#C6CED6]">-</div>
+        <div class="px-5 py-3.5 text-center"><i data-lucide="check" class="w-4 h-4 text-[#0E8157] inline"></i></div>
+      </div>
+    </div>
+
+    <!-- Mobile compare card list -->
+    <div class="md:hidden rounded-2xl border border-[#E6E8EB] bg-white overflow-hidden" id="compare-mobile-list">
+      <!-- Sections injected by JS -->
+    </div>
+    <script type="application/json" id="compare-data">
+{
+  "sections": [
+    { "title": "Volume", "rows": [
+      { "label": "Emails included / month", "essentials": "50,000", "growth": "50,000", "scale": "150,000" },
+      { "label": "SMS credits included / month", "essentials": "-", "growth": "-", "scale": "5,000" },
+      { "label": "Contacts", "essentials": "10,000", "growth": "Unlimited", "scale": "Unlimited" },
+      { "label": "Store locations", "essentials": "1", "growth": "Up to 5", "scale": "Unlimited" }
+    ]},
+    { "title": "Channels", "rows": [
+      { "label": "Email + SMS", "essentials": "✓", "growth": "✓", "scale": "✓" },
+      { "label": "MMS (pay per credit)", "essentials": "✓", "growth": "✓", "scale": "✓" },
+      { "label": "Wallet loyalty (Apple + Google)", "essentials": "✓", "growth": "✓", "scale": "✓" },
+      { "label": "Push notifications (Soon · Free)", "essentials": "✓", "growth": "✓", "scale": "✓" }
+    ]},
+    { "title": "Automation", "rows": [
+      { "label": "Segments & audiences", "essentials": "✓", "growth": "✓", "scale": "✓" },
+      { "label": "Journey Builder", "essentials": "-", "growth": "✓", "scale": "✓" },
+      { "label": "POS revenue attribution", "essentials": "-", "growth": "✓", "scale": "✓" }
+    ]},
+    { "title": "Team & support", "rows": [
+      { "label": "Support", "essentials": "Email", "growth": "Live chat", "scale": "Priority + CSM" },
+      { "label": "SSO (SAML + SCIM)", "essentials": "-", "growth": "-", "scale": "✓" },
+      { "label": "Sandbox environment", "essentials": "-", "growth": "-", "scale": "✓" }
+    ]}
+  ]
+}
+    </script>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-y-sm bg-white">
+  <div class="max-w-[920px] mx-auto container-page-x">
+    <h2 class="t-display-sm tracking-[-0.02em] font-medium text-[#161518] mb-8">Pricing questions, answered directly.</h2>
+    <div class="flex flex-col gap-3">
+      <details class="group rounded-xl border border-[#E6E8EB] bg-white p-5 open:border-[var(--sticky-orange)]">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="text-[16px] font-semibold text-[#161518]">Do credits actually never expire?</span>
+          <i data-lucide="plus" class="w-4 h-4 text-[#898D94] group-open:hidden"></i>
+          <i data-lucide="minus" class="w-4 h-4 text-[var(--sticky-orange)] hidden group-open:block"></i>
+        </summary>
+        <p class="text-[14px] text-[#5F5F61] leading-[1.6] mt-3">Correct. If you buy 10,000 credits today and use 2,000, the other 8,000 carry into next month. And the month after. And the year after. The only way credits disappear is if you spend them.</p>
+      </details>
+      <details class="group rounded-xl border border-[#E6E8EB] bg-white p-5">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="text-[16px] font-semibold text-[#161518]">How does the 50,000 included emails work?</span>
+          <i data-lucide="plus" class="w-4 h-4 text-[#898D94] group-open:hidden"></i>
+          <i data-lucide="minus" class="w-4 h-4 text-[var(--sticky-orange)] hidden group-open:block"></i>
+        </summary>
+        <p class="text-[14px] text-[#5F5F61] leading-[1.6] mt-3">Every plan, Essentials, Growth, Scale, gets 50,000 email sends included every month before you touch a single credit. Scale gets 150,000. If you go over, your credit balance drains at 15 emails per credit. That's it.</p>
+      </details>
+      <details class="group rounded-xl border border-[#E6E8EB] bg-white p-5">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="text-[16px] font-semibold text-[#161518]">Why is Essentials only in Canada?</span>
+          <i data-lucide="plus" class="w-4 h-4 text-[#898D94] group-open:hidden"></i>
+          <i data-lucide="minus" class="w-4 h-4 text-[var(--sticky-orange)] hidden group-open:block"></i>
+        </summary>
+        <p class="text-[14px] text-[#5F5F61] leading-[1.6] mt-3">The provincial cannabis retail model in Canada means a lot of single-location shops run on thinner margins. We priced Essentials at C$399 specifically for that market. In the US, Growth is the on-ramp.</p>
+      </details>
+      <details class="group rounded-xl border border-[#E6E8EB] bg-white p-5">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="text-[16px] font-semibold text-[#161518]">Can I change plans later?</span>
+          <i data-lucide="plus" class="w-4 h-4 text-[#898D94] group-open:hidden"></i>
+          <i data-lucide="minus" class="w-4 h-4 text-[var(--sticky-orange)] hidden group-open:block"></i>
+        </summary>
+        <p class="text-[14px] text-[#5F5F61] leading-[1.6] mt-3">Up and down, anytime. No contracts. We pro-rate. Your credit balance comes with you.</p>
+      </details>
+      <details class="group rounded-xl border border-[#E6E8EB] bg-white p-5">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="text-[16px] font-semibold text-[#161518]">Is push notification pricing really free?</span>
+          <i data-lucide="plus" class="w-4 h-4 text-[#898D94] group-open:hidden"></i>
+          <i data-lucide="minus" class="w-4 h-4 text-[var(--sticky-orange)] hidden group-open:block"></i>
+        </summary>
+        <p class="text-[14px] text-[#5F5F61] leading-[1.6] mt-3">Yes. When push notifications ship (Q2 2026), they draw zero credits. We don't pay a carrier for them, so neither do you.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-y bg-[#161518] text-white relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(800px 400px at 20% 0%, rgba(236,91,37,0.18), transparent 60%), radial-gradient(700px 350px at 90% 100%, rgba(236,91,37,0.1), transparent 60%)"></div>
+  <div class="relative container-page text-center flex flex-col items-center gap-6">
+    <div class="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] uppercase text-white/70">
+      <span class="w-1.5 h-1.5 rounded-full bg-[var(--sticky-orange)]"></span>
+      Still deciding?
+    </div>
+    <h2 class="t-display-lg tracking-[-0.03em] font-medium" style="text-wrap:balance">
+      14 days, no card.
+      <span style="font-family:'Margot',cursive;font-style:italic" class="text-[var(--sticky-orange)] t-margot-lg">Really.</span>
+    </h2>
+    <p class="t-lead text-white/70 max-w-[640px]" style="text-wrap:pretty">
+      Spin up a full account. Import your list. Send real campaigns. If Sticky isn't worth it, walk away, nothing to cancel.
+    </p>
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mt-2 w-full sm:w-auto">
+      <a href="book-demo.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-[#EC5B25] hover:bg-[#DA5B06] text-white font-medium transition-colors gap-1.5 shadow-[0_1px_0_rgba(0,0,0,0.3)]">
+        Start free trial <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+      <a href="book-demo.html" class="inline-flex items-center justify-center h-[52px] px-6 text-[15px] rounded-lg bg-white/10 text-white hover:bg-white/15 font-medium transition-colors gap-1.5 border border-white/20">
+        Book a 20-min tour
+      </a>
+    </div>
+    <div class="text-[11px] text-white/50 pt-3">No setup fees · Free migration · Credits never expire</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-white border-t border-[#EDEFF2]">
+  <div class="container-page py-10 md:py-12 flex flex-col gap-8">
+    <div class="flex flex-col md:flex-row md:flex-wrap md:items-start md:justify-between gap-8">
+      <div class="flex flex-col gap-3 max-w-[280px]">
+        <a href="index.html" class="flex items-center gap-1.5">
+          <img src="../assets/sticky-mark.png" class="h-6 w-auto" alt="" />
+          <span style="font-family:'Margot',cursive;font-style:italic" class="text-[26px] text-[var(--sticky-orange)] leading-none pb-0.5">sticky</span>
+        </a>
+        <p class="text-[13px] text-[#656971] leading-[1.5]">The marketing platform dispensaries are switching to. Email, SMS, push, wallet loyalty, all one canvas.</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-8 md:gap-x-12 gap-y-2 text-[13px]">
+        <a href="email.html" class="text-[#27272B] hover:text-[#161518]">Email</a>
+        <a href="sms.html" class="text-[#27272B] hover:text-[#161518]">SMS</a>
+        <a href="wallet.html" class="text-[#27272B] hover:text-[#161518]">Wallet loyalty</a>
+        <a href="playbooks.html" class="text-[#27272B] hover:text-[#161518]">Playbooks · AI</a>
+        <a href="journey-builder.html" class="text-[#27272B] hover:text-[#161518]">Journey Builder</a>
+        <a href="segments.html" class="text-[#27272B] hover:text-[#161518]">Segments</a>
+        <a href="pricing.html" class="text-[#27272B] hover:text-[#161518]">Pricing</a>
+      </div>
+    </div>
+    <div class="border-t border-[#EDEFF2] pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[11.5px] text-[#898D94]">
+      <span>© 2026 Sticky, Inc. · Made for cannabis operators.</span>
+      <div class="flex items-center gap-4">
+        <a href="privacy.html" class="hover:text-[#161518]">Privacy</a>
+        <a href="terms.html" class="hover:text-[#161518]">Terms</a>
+        <a href="security.html" class="hover:text-[#161518]">Security</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  lucide.createIcons();
+
+  // Currency toggle
+  const USD = { ess: 399, growth: 599, scale: 999, sym: '$', packs: [
+    {credits: 5000,   price: 99},
+    {credits: 10000,  price: 180},
+    {credits: 25000,  price: 400},
+    {credits: 50000,  price: 725},
+    {credits: 100000, price: 1300},
+    {credits: 250000, price: 2975},
+  ]};
+  const CAD = { ess: 399, growth: 599, scale: 999, sym: 'C$', packs: [
+    {credits: 5000,   price: 129},
+    {credits: 10000,  price: 235},
+    {credits: 25000,  price: 525},
+    {credits: 50000,  price: 945},
+    {credits: 100000, price: 1700},
+    {credits: 250000, price: 3900},
+  ]};
+
+  let current = USD;
+  let currentCode = 'USD';
+
+  function applyCurrency(code) {
+    currentCode = code;
+    current = code === 'CAD' ? CAD : USD;
+
+    // Symbols
+    document.querySelectorAll('[data-sym]').forEach(el => el.textContent = current.sym);
+    // Plan prices
+    document.querySelectorAll('[data-price-ess]').forEach(el => el.textContent = current.ess.toLocaleString());
+    document.querySelectorAll('[data-price-growth]').forEach(el => el.textContent = current.growth.toLocaleString());
+    document.querySelectorAll('[data-price-scale]').forEach(el => el.textContent = current.scale.toLocaleString());
+
+    // Compare label
+    const lbl = document.getElementById('compare-cur-label');
+    if (lbl) lbl.textContent = code;
+
+    // Toggle buttons
+    document.querySelectorAll('[data-cur]').forEach(b => {
+      b.dataset.active = (b.dataset.cur === code).toString();
+    });
+
+    // Show/hide Essentials plan + compare column
+    const showEss = code === 'CAD';
+    const grid = document.getElementById('plan-grid');
+    if (grid) {
+      grid.dataset.plans = showEss ? '3' : '2';
+      grid.style.gridTemplateColumns = '';
+    }
+    document.querySelectorAll('[data-cur-only="CAD"]').forEach(el => {
+      el.style.display = showEss ? '' : 'none';
+    });
+    document.querySelectorAll('[data-plan-col="essentials"]').forEach(el => {
+      el.style.display = showEss ? '' : 'none';
+    });
+    // Adjust compare grid
+    document.querySelectorAll('.compare-row, [id="plans"] ~ section .grid.grid-cols-\\[1\\.6fr_1fr_1fr_1fr\\]').forEach(() => {});
+
+    recalcPack();
+  }
+
+  document.querySelectorAll('[data-cur]').forEach(b => {
+    b.addEventListener('click', () => applyCurrency(b.dataset.cur));
+  });
+
+  // Credit pack calculator
+  function recalcPack() {
+    const slider = document.getElementById('credit-slider');
+    if (!slider) return;
+    const pack = current.packs[parseInt(slider.value, 10)];
+    document.getElementById('credit-count').textContent = pack.credits.toLocaleString();
+    document.getElementById('pack-vis-count').textContent = pack.credits.toLocaleString();
+    document.getElementById('pack-price').textContent = pack.price.toLocaleString();
+    const unit = (pack.price / pack.credits * 100).toFixed(1);
+    document.getElementById('credit-unit').textContent = unit + '¢';
+    document.getElementById('send-emails').textContent = (pack.credits * 15).toLocaleString();
+    document.getElementById('send-sms').textContent = pack.credits.toLocaleString();
+  }
+  document.getElementById('credit-slider').addEventListener('input', recalcPack);
+
+  // Update compare table grid columns when Essentials toggles
+  function updateCompareGrid() {
+    const showEss = currentCode === 'CAD';
+    document.querySelectorAll('.grid.grid-cols-\\[1\\.6fr_1fr_1fr_1fr\\]').forEach(row => {
+      row.style.gridTemplateColumns = showEss
+        ? '1.6fr 1fr 1fr 1fr'
+        : '1.6fr 1fr 1fr';
+    });
+  }
+  const origApply = applyCurrency;
+  applyCurrency = function(c) { origApply(c); updateCompareGrid(); };
+
+  // Mobile compare-table rendering + tabs
+  (function setupMobileCompare(){
+    const dataEl = document.getElementById('compare-data');
+    const list = document.getElementById('compare-mobile-list');
+    const tabs = document.getElementById('compare-mobile-tabs');
+    if (!dataEl || !list || !tabs) return;
+    const data = JSON.parse(dataEl.textContent);
+    let activePlan = 'growth';
+
+    function planLabel(p){ return { essentials:'Essentials', growth:'Growth', scale:'Scale' }[p]; }
+    function planColor(p){ return { essentials:'#3730A3', growth:'var(--sticky-orange)', scale:'#161518' }[p]; }
+    function planPrice(p){
+      if (p==='essentials') return current.sym + current.ess;
+      if (p==='growth')     return current.sym + current.growth;
+      return current.sym + current.scale;
+    }
+
+    function render(){
+      let html = '';
+      // Header card
+      html += `<div class="px-5 py-4 border-b border-[#EDEFF2] flex items-center justify-between">
+        <div>
+          <div class="text-[10px] uppercase tracking-[0.1em] font-semibold" style="color:${planColor(activePlan)}">${planLabel(activePlan)}</div>
+          <div class="text-[22px] font-semibold tabular-nums text-[#161518] mt-0.5">${planPrice(activePlan)}<span class="text-[12px] text-[#898D94]">/mo</span></div>
+        </div>
+        <div class="text-[11px] text-[#898D94]">All features below</div>
+      </div>`;
+      data.sections.forEach(sec => {
+        html += `<div class="px-5 py-2.5 bg-[#FAFAFB] border-b border-[#EDEFF2] text-[11px] uppercase tracking-[0.1em] font-semibold text-[#898D94]">${sec.title}</div>`;
+        sec.rows.forEach(row => {
+          const v = row[activePlan];
+          let val;
+          if (v === '✓') val = '<i data-lucide="check" class="w-4 h-4 text-[#0E8157]"></i>';
+          else if (v === '-') val = '<span class="text-[#C6CED6]">-</span>';
+          else val = `<span class="tabular-nums text-[#27272B] font-medium">${v}</span>`;
+          html += `<div class="flex items-center justify-between gap-3 px-5 py-3 border-b border-[#EDEFF2] last:border-b-0 text-[14px]">
+            <span class="text-[#27272B]">${row.label}</span>
+            <span class="shrink-0 text-right">${val}</span>
+          </div>`;
+        });
+      });
+      list.innerHTML = html;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    tabs.addEventListener('click', e => {
+      const btn = e.target.closest('[data-mtab]');
+      if (!btn) return;
+      activePlan = btn.dataset.mtab;
+      tabs.querySelectorAll('[data-mtab]').forEach(b => b.dataset.active = (b.dataset.mtab === activePlan).toString());
+      render();
+    });
+
+    // Show/hide Essentials tab based on currency
+    function syncEssentialsTab(){
+      const showEss = currentCode === 'CAD';
+      const essBtn = tabs.querySelector('[data-mtab="essentials"]');
+      if (essBtn) essBtn.classList.toggle('hidden', !showEss);
+      if (!showEss && activePlan === 'essentials') {
+        activePlan = 'growth';
+        tabs.querySelectorAll('[data-mtab]').forEach(b => b.dataset.active = (b.dataset.mtab === 'growth').toString());
+      }
+      render();
+    }
+    window.__syncMobileCompare = syncEssentialsTab;
+    syncEssentialsTab();
+  })();
+
+  // Hook into currency changes
+  const _prevApply = applyCurrency;
+  applyCurrency = function(c){ _prevApply(c); if (window.__syncMobileCompare) window.__syncMobileCompare(); };
+
+  // Init
+  applyCurrency('USD');
+</script>
+</body>
+</html>

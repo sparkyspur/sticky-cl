@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Blog · Sticky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="../../assets/favicon_sticky.ico" />
+<link rel="stylesheet" href="../../colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window._navBase = '../';</script>
+<script type="text/babel" src="../NavEmbed.jsx"></script>
+<style>
+  html, body { font-family: 'Inter Tight', -apple-system, sans-serif; background: #fff; color: #161518; font-feature-settings: 'ss01','cv11'; }
+  .serif { font-family: 'Inter Tight', -apple-system, sans-serif; font-feature-settings: 'ss01','cv11'; font-weight: 400; letter-spacing: -0.025em; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  ::selection { background: rgba(236,91,37,0.2); }
+  :root { --sticky-orange: #EC5B25; --sticky-orange-deep: #B84510; --ink: #161518; }
+
+  /* Hero header */
+  .hero-bg {
+    background-image:
+      radial-gradient(900px 380px at 0% 0%, rgba(236,91,37,0.07), transparent 65%),
+      linear-gradient(to right, rgba(22,21,24,0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(22,21,24,0.04) 1px, transparent 1px);
+    background-size: auto, 56px 56px, 56px 56px;
+  }
+
+  /* Category chip */
+  .cat-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; font-size: 12.5px; font-weight: 500;
+    border-radius: 999px; border: 1px solid #E6E8EB; background: #fff;
+    color: #27272B; transition: all .15s; cursor: pointer; white-space: nowrap;
+  }
+  .cat-chip:hover { border-color: #161518; }
+  .cat-chip.active { background: #161518; color: #fff; border-color: #161518; }
+
+  /* Article card */
+  .post-card { transition: transform .2s, box-shadow .25s; }
+  .post-card:hover { transform: translateY(-2px); }
+  .post-card:hover .post-thumb img,
+  .post-card:hover .post-thumb .thumb-art { transform: scale(1.04); }
+  .post-thumb img, .post-thumb .thumb-art { transition: transform .5s ease; }
+
+  /* Generated thumbs (placeholder art when no image given) */
+  .thumb-art { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .thumb-art .glyph { font-family: 'Inter Tight', -apple-system, sans-serif; font-size: clamp(72px, 18vw, 200px); font-weight: 300; line-height: 1; opacity: 0.85; }
+  .ta-grid { background-image: linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 24px 24px; }
+
+  .pill-cat {
+    font-size: 10.5px; font-family: 'JetBrains Mono', monospace; font-weight: 500;
+    padding: 3px 9px; border-radius: 999px; letter-spacing: 0.04em; text-transform: uppercase;
+    display: inline-block;
+  }
+
+  /* Newsletter band */
+  .news-band {
+    background: #161518;
+    background-image: radial-gradient(800px 300px at 80% 100%, rgba(236,91,37,0.35), transparent 60%);
+  }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s, transform .55s; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Search */
+  .search-wrap input {
+    width: 100%; padding: 14px 18px 14px 48px; font-size: 15px;
+    border: 1px solid #E6E8EB; border-radius: 12px; background: #fff;
+    transition: all .15s;
+  }
+  .search-wrap input:focus { outline: none; border-color: #161518; box-shadow: 0 0 0 3px rgba(22,21,24,0.07); }
+
+  /* Tag glyphs */
+  .glyph-mono { letter-spacing: -0.04em; }
+</style>
+</head>
+<body data-screen-label="Blog Index">
+
+<div id="mnav-root"></div>
+
+<!-- ───────  HERO + FEATURED  ─────── -->
+<section class="hero-bg border-b border-[#EDEFF2]">
+  <div class="max-w-[1280px] mx-auto px-6 pt-14 pb-12">
+    <div class="flex items-center gap-3 mb-8">
+      <div class="text-[12px] uppercase tracking-[0.16em] font-semibold text-[var(--sticky-orange)]">The Sticky Blog</div>
+      <span class="h-px flex-1 bg-[#EDEFF2] max-w-[120px]"></span>
+      <span class="text-[12px] text-[#898D94]">Writing about cannabis retention, every week.</span>
+    </div>
+
+    <!-- Title -->
+    <div class="grid md:grid-cols-[1.4fr_1fr] gap-12 items-end mb-12">
+      <h1 class="serif text-[64px] md:text-[88px] tracking-[-0.025em] font-light leading-[0.96]" style="text-wrap:balance">
+        Playbooks, data,<br />and operator stories<br /><em class="text-[var(--sticky-orange)]">from the floor.</em>
+      </h1>
+      <div class="space-y-4">
+        <p class="text-[16.5px] text-[#27272B] leading-[1.55]" style="text-wrap:pretty">
+          We talk to dispensaries every day, the patterns we see, the campaigns that work,
+          the compliance gotchas no one warns you about. We publish the good ones.
+        </p>
+        <div class="search-wrap relative">
+          <i data-lucide="search" class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-[#898D94]"></i>
+          <input id="searchInput" type="text" placeholder="Search 80+ posts, try &lsquo;TCPA&rsquo; or &lsquo;wallet pass&rsquo;" />
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURED POST (split layout, option 2) -->
+    <a href="article.html" class="post-card group block reveal in">
+      <article class="grid md:grid-cols-[1.05fr_1fr] gap-0 rounded-2xl overflow-hidden border border-[#EDEFF2] bg-white shadow-[0_30px_70px_-30px_rgba(17,24,28,0.18)]">
+        <div class="post-thumb relative h-[320px] md:h-[440px] overflow-hidden bg-[#161518]">
+          <div class="thumb-art ta-grid" style="background-color:#161518">
+            <div class="absolute inset-0" style="background:radial-gradient(500px 280px at 80% 30%, rgba(236,91,37,0.55), transparent 60%)"></div>
+            <div class="relative text-white text-center px-8">
+              <div class="serif glyph glyph-mono text-white">2.4&times;</div>
+              <div class="mono text-[11px] tracking-[0.2em] uppercase mt-2 text-white/70">Retention lift &middot; 90 days</div>
+            </div>
+          </div>
+          <div class="absolute top-5 left-5 flex items-center gap-2">
+            <span class="pill-cat bg-[var(--sticky-orange)] text-white">Featured</span>
+            <span class="pill-cat bg-white/95 text-[#161518]">Operator interviews</span>
+          </div>
+        </div>
+        <div class="p-8 md:p-12 flex flex-col">
+          <div class="text-[12px] mono uppercase tracking-[0.14em] text-[#898D94] mb-5">Apr 24 &middot; 14 min read</div>
+          <h2 class="serif text-[32px] md:text-[44px] leading-[1.05] tracking-[-0.015em] font-light mb-5" style="text-wrap:balance">
+            How Terpwell replaced three tools and grew retention 2.4&times; in 90 days.
+          </h2>
+          <p class="text-[16px] text-[#27272B] leading-[1.6] mb-7" style="text-wrap:pretty">
+            We sat down with Ana Reyes, head of marketing at Terpwell, to walk through her exact migration
+            playbook, what she ripped out, what she kept, and the one mistake she'd never make again.
+          </p>
+          <div class="mt-auto flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[#FBE6D6] flex items-center justify-center serif text-[18px] font-medium text-[var(--sticky-orange-deep)]">A</div>
+            <div>
+              <div class="text-[13.5px] font-medium">Ana Reyes &middot; <span class="text-[#656971] font-normal">Interviewed by Casey Lim</span></div>
+              <div class="text-[12px] text-[#898D94]">Head of Marketing, Terpwell &middot; Portland, OR</div>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 ml-auto text-[#898D94] group-hover:text-[var(--sticky-orange)] transition-colors"></i>
+          </div>
+        </div>
+      </article>
+    </a>
+  </div>
+</section>
+
+<!-- ───────  CATEGORY FILTER  ─────── -->
+<section class="border-b border-[#EDEFF2] bg-white">
+  <div class="max-w-[1280px] mx-auto px-6 py-5 flex items-center gap-3 overflow-x-auto">
+    <button class="cat-chip active" data-cat="all">All posts <span class="text-[#898D94] font-normal ml-0.5">82</span></button>
+    <button class="cat-chip" data-cat="playbooks"><i data-lucide="map" class="w-3.5 h-3.5"></i>Playbooks</button>
+    <button class="cat-chip" data-cat="loyalty"><i data-lucide="wallet" class="w-3.5 h-3.5"></i>Loyalty &amp; retention</button>
+    <button class="cat-chip" data-cat="compliance"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i>Compliance</button>
+    <button class="cat-chip" data-cat="data"><i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>Data &amp; benchmarks</button>
+    <button class="cat-chip" data-cat="interviews"><i data-lucide="mic" class="w-3.5 h-3.5"></i>Operator interviews</button>
+    <button class="cat-chip" data-cat="howto"><i data-lucide="wrench" class="w-3.5 h-3.5"></i>How-tos</button>
+    <button class="cat-chip" data-cat="stories"><i data-lucide="trophy" class="w-3.5 h-3.5"></i>Customer stories</button>
+    <button class="cat-chip" data-cat="changelog"><i data-lucide="git-branch" class="w-3.5 h-3.5"></i>Product updates</button>
+    <button class="cat-chip" data-cat="video"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i>Videos</button>
+  </div>
+</section>
+
+<!-- ───────  POSTS GRID  ─────── -->
+<section class="py-16 border-b border-[#EDEFF2]">
+  <div class="max-w-[1280px] mx-auto px-6">
+    <div class="flex items-end justify-between mb-9 flex-wrap gap-4">
+      <div>
+        <div class="text-[11px] mono uppercase tracking-[0.14em] text-[#898D94] mb-2">Latest</div>
+        <h2 class="serif text-[32px] md:text-[40px] tracking-[-0.02em] font-light leading-[1.1]">Fresh this week</h2>
+      </div>
+      <div class="flex items-center gap-2 text-[13px] text-[#656971]">
+        <span>Sort:</span>
+        <button class="font-medium text-[#161518] underline-offset-4 underline">Newest</button>
+        <span class="text-[#C9CDD3]">·</span>
+        <button class="hover:text-[#161518]">Most read</button>
+      </div>
+    </div>
+
+    <div id="postsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
+
+      <!-- POST 1: Compliance -->
+      <a href="article.html" class="post-card group block" data-cat="compliance" data-search="tcpa sms compliance state">
+        <div class="post-thumb relative aspect-[16/10] rounded-xl overflow-hidden mb-5 bg-[#0E8157]">
+          <div class="thumb-art" style="background:linear-gradient(135deg,#0E8157,#0a5f3f)">
+            <div class="serif glyph text-white">§</div>
+          </div>
+          <span class="absolute top-4 left-4 pill-cat bg-white/95 text-[#161518]">Compliance</span>
+        </div>
+        <div class="text-[11.5px] mono uppercase tracking-[0.12em] text-[#898D94] mb-2">Apr 22 &middot; 9 min read</div>
+        <h3 class="serif text-[24px] leading-[1.15] tracking-[-0.01em] font-light mb-2.5 group-hover:text-[var(--sticky-orange)] transition-colors" style="text-wrap:balance">
+          The 2026 TCPA shake-up, what dispensary marketers need to know by June 1.
+        </h3>
+        <p class="text-[14px] text-[#656971] leading-[1.55] line-clamp-2">A plain-English read of the FCC's new opt-in rules and the four updates we made to Sticky's compliance layer in response.</p>
+        <div class="mt-3 flex items-center gap-2 text-[12.5px] text-[#27272B]">
+          <span class="font-medium">Casey Lim</span>
+          <span class="text-[#C9CDD3]">·</span>
+          <span class="text-[#898D94]">Compliance lead</span>
+        </div>
+      </a>
+
+      <!-- POST 2: Loyalty -->
+      <a href="article.html" class="post-card group block" data-cat="loyalty" data-search="wallet apple google pass">
+        <div class="post-thumb relative aspect-[16/10] rounded-xl overflow-hidden mb-5">
+          <div class="thumb-art" style="background:linear-gradient(135deg,#161518,#27272B)">
+            <div class="absolute inset-0" style="background:radial-gradient(400px 200px at 30% 80%, rgba(236,91,37,0.4), transparent 60%)"></div>
+            <div class="relative text-white serif glyph">◐</div>
+          </div>
+          <span class="absolute top-4 left-4 pill-cat bg-white/95 text-[#161518]">Loyalty &amp; retention</span>
+        </div>
+        <div class="text-[11.5px] mono uppercase tracking-[0.12em] text-[#898D94] mb-2">Apr 19 &middot; 11 min read</div>
+        <h3 class="serif text-[24px] leading-[1.15] tracking-[-0.01em] font-light mb-2.5 group-hover:text-[var(--sticky-orange)] transition-colors" style="text-wrap:balance">
+          Why your loyalty card belongs in Apple Wallet, not on a punch sheet.
+        </h3>
+        <p class="text-[14px] text-[#656971] leading-[1.55] line-clamp-2">Five reasons real wallet passes outperform tap-to-earn cards, with install-rate data from 1,400 stores.</p>
+        <div class="mt-3 flex items-center gap-2 text-[12.5px] text-[#27272B]">
+          <span class="font-medium">Marisol Vega</span><span class="text-[#C9CDD3]">·</span><span class="text-[#898D94]">Product</span>
+        </div>
+      </a>
+
+      <!-- POST 3: Data -->
+      <a href="article.html" class="post-card group block" data-cat="data" data-search="benchmarks data report 2026 sms email">
+        <div class="post-thumb relative aspect-[16/10] rounded-xl overflow-hidden mb-5">
+          <div class="thumb-art ta-grid" style="background:#FBE6D6">
+            <svg viewBox="0 0 200 120" class="w-3/4 h-3/4 relative">
+              <polyline points="10,100 40,80 70,90 100,55 130,65 160,30 190,40" fill="none" stroke="#EC5B25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="10,108 40,100 70,95 100,85 130,75 160,72 190,60" fill="none" stroke="#161518" stroke-width="2" stroke-dasharray="3 4"/>
+              <circle cx="160" cy="30" r="4" fill="#EC5B25"/>
+            </svg>
+          </div>
+          <span class="absolute top-4 left-4 pill-cat bg-[#161518] text-white">Data &amp; benchmarks</span>
+        </div>
+        <div class="text-[11.5px] mono uppercase tracking-[0.12em] text-[#898D94] mb-2">Apr 17 &middot; 18 min read</div>
+        <h3 class="serif text-[24px] leading-[1.15] tracking-[-0.01em] font-light mb-2.5 group-hover:text-[var(--sticky-orange)] transition-colors" style="text-wrap:balance">
+          The 2026 dispensary benchmarks report: 1,400 stores, one big surprise.
+        </h3>
+        <p class="text-[14px] text-[#656971] leading-[1.55] line-clamp-2">Median open rates, SMS CTR, repurchase windows, and the LTV gap between stores that text vs. stores that don't.</p>
+        <div class="mt-3 flex items-center gap-2 text-[12.5px] text-[#27272B]">
+          <span class="font-medium">Sticky Research</span>
+        </div>
+      </a>
+
+      <!-- POST 4: Playbook -->
+      <a href="article.html" class="post-card group block" data-cat="playbooks" data-search="winback playbook lapsed customer">
+        <div class="post-thumb relative aspect-[16/10] rounded-xl overflow-hidden mb-5">
+          <div class="thumb-art" style="background:linear-gradient(135deg,#1F3A5F,#0F2237)">
+            <div class="text-white serif glyph">↻</div>
+          </div>
+          <span class="absolute top-4 left-4 pill-cat bg-white/95 text-[#161518]">Playbooks</span>
+        </div>
+        <div class="text-[11.5px] mono uppercase tracking-[0.12em] text-[#898D94] mb-2">Apr 14 &middot; 7 min read</div>
+        <h3 class="serif text-[24px] leading-[1.15] tracking-[-0.01em] font-light mb-2.5 group-hover:text-[var(--sticky-orange)] transition-colors" style="text-wrap:balance">
+          The 21-day winback: a step-by-step journey for lapsed cannabis buyers.
+        </h3>
+        <p class="text-[14px] text-[#656971] leading-[1.55] line-clamp-2">Four messages, three branches, one really good offer. The exact Journey Builder template you can clone today.</p>
+        <div class="mt-3 flex items-center gap-2 text-[12.5px] text-[#27272B]">
+          <span class="font-medium">Devon Ko</span><span class="text-[#C9CDD3]">·</span><span class="text-[#898D94]">Solutions</span>
+        </div>
+      </a>
+
+      <!-- POST 5: Customer story -->
+      <a href="article.html" class="post-card group block" data-cat="stories" data-search="canopy crossroads case study multi-location">
+        <div class="post-thumb relative aspect-[16/10] rounded-xl overflow-hidden mb-5">
+          <div class="thumb-art" style="background:linear-gradient(135deg,#3F6F3D,#264028)">
+            <div class="text-white serif glyph">✦</div>
+          </div>
+          <span class="absolute top-4 left-4 pill-cat bg-white/95 text-[#161518]">Customer stories</span>
+        </div>
+        <div class="text-[11.5px] mono uppercase tracking-[0.12em] text-[#898D94] mb-2">Apr 10 &middot; 8 min read</div>
+        <h3 class="serif text-[24px] leading-[1.15] tracking-[-0.01em] font-light mb-2.5 group-hover:text-[var(--sticky-orange)] transition-colors" style="text-wrap:balance">
+          11 stores, two states, one playbook: inside Canopy Crossroads' 4.2&times; ROAS.
+        </h3>
+        <p class="text-[14px] text-[#656971] leading-[1.55] line-clamp-2">How Marcus and team rebuilt their loyalty program from the ground up after switching from SpringBig.</p>
+        <div class="mt-3 flex items-center gap-2 text-[12.5px] text-[#27272B]">
+          <span class="font-medium">Casey Lim</span>
+        </div>
+      </a>
+
+      <!-- POST 6: Interview -->
+      <a href="article.html" class="post-card group block" data-cat="interviews" data-search="interview operator field flower denver">
+        <div class="post-thumb relative aspect-[16/10] rounded-xl overflow-hidden mb-5">
+          <div class="thumb-art" style="background:linear-gradient(135deg,#5A1F4A,#2A0F23)">
+            <div class="text-white serif glyph">"</div>
+          </div>
+          <span class="absolute top-4 left-4 pill-cat bg-white/95 text-[#161518]">Operator interviews</span>
+        </div>
+        <div class="text-[11.5px] mono uppercase tracking-[0.12em] text-[#898D94] mb-2">Apr 8 &middot; 16 min read</div>
+        <h3 class="serif text-[24px] leading-[1.15] tracking-[-0.01em] font-light mb-2.5 group-hover:text-[var(--sticky-orange)] transition-colors" style="text-wrap:balance">
+          "Klaviyo isn't built for us." A conversation with Field &amp; Flower's CMO.
+        </h3>
+        <p class="text-[14px] text-[#656971] leading-[1.55] line-clamp-2">Jordan Pham on duct-taped tooling, why generic ESPs break under cannabis compliance, and what to demand from a vendor.</p>
+        <div class="mt-3 flex items-center gap-2 text-[12.5px] text-[#27272B]">
+          <span class="font-medium">Casey Lim</span>
+        </div>
+      </a>
+
+      <!-- POST 7: How-to -->
+      <a href="article.html" class="post-card group block" data-cat="howto" data-search="segment how to vip lapsed">
+        <div class="post-thumb relative aspect-[16/10] rounded-xl overflow-hidden mb-5">
+          <div class="thumb-art" style="background:#F4F5F7">
+            <div class="grid grid-cols-3 gap-2 p-6 w-full h-full">
+              <div class="bg-[#161518] rounded"></div>
+              <div class="bg-[#EC5B25] rounded"></div>
+              <div class="bg-[#161518]/30 rounded"></div>
+              <div class="bg-[#161518]/10 rounded"></div>
+              <div class="bg-[#161518] rounded"></div>
+              <div class="bg-[#EC5B25]/30 rounded"></div>
+            </div>
+          </div>
+          <span class="absolute top-4 left-4 pill-cat bg-white/95 text-[#161518]">How-tos</span>
+        </div>
+        <div class="text-[11.5px] mono uppercase tracking-[0.12em] text-[#898D94] mb-2">Apr 5 &middot; 5 min read</div>
+        <h3 class="serif text-[24px] leading-[1.15] tracking-[-0.01em] font-light mb-2.5 group-hover:text-[var(--sticky-orange)] transition-colors" style="text-wrap:balance">
+          Build a "VIP lapsing" segment in under 90 seconds.
+        </h3>
+        <p class="text-[14px] text-[#656971] leading-[1.55] line-clamp-2">A copy-pasteable rule set for spotting your top-decile customers before they churn.</p>
+        <div class="mt-3 flex items-center gap-2 text-[12.5px] text-[#27272B]">
+          <span class="font-medium">Devon Ko</span>
+        </div>
+      </a>
+
+      <!-- POST 8: Playbooks announce -->
+      <a href="../playbooks.html" class="post-card group block" data-cat="changelog" data-search="playbooks ai changelog journey ai release shipping">
+        <div class="post-thumb relative aspect-[16/10] rounded-xl overflow-hidden mb-5">
+          <div class="thumb-art" style="background:#0B0B0E">
+            <div class="absolute inset-0" style="background:radial-gradient(420px 220px at 30% 40%, rgba(236,91,37,0.45), transparent 60%), radial-gradient(360px 200px at 75% 70%, rgba(245,158,11,0.25), transparent 65%)"></div>
+            <div class="relative serif glyph" style="color:#FFB388;font-style:italic">soon</div>
+          </div>
+          <span class="absolute top-4 left-4 pill-cat bg-[var(--sticky-orange)] text-white">Product</span>
+        </div>
+        <div class="text-[11.5px] mono uppercase tracking-[0.12em] text-[#898D94] mb-2">Apr 3 &middot; 4 min read</div>
+        <h3 class="serif text-[24px] leading-[1.15] tracking-[-0.01em] font-light mb-2.5 group-hover:text-[var(--sticky-orange)] transition-colors" style="text-wrap:balance">
+          Playbooks: Sticky AI reads your POS and drafts the journey for you.
+        </h3>
+        <p class="text-[14px] text-[#656971] leading-[1.55] line-clamp-2">Shipping soon. The end of staring at a blank canvas, how it works, what it sees, and what it won&apos;t do.</p>
+        <div class="mt-3 flex items-center gap-2 text-[12.5px] text-[#27272B]">
+          <span class="font-medium">Sticky Engineering</span>
+        </div>
+      </a>
+
+      <!-- POST 9: Video -->
+      <a href="article.html" class="post-card group block" data-cat="video" data-search="video walkthrough segment builder">
+        <div class="post-thumb relative aspect-[16/10] rounded-xl overflow-hidden mb-5">
+          <div class="thumb-art" style="background:linear-gradient(135deg,#27272B,#0E0F12)">
+            <svg viewBox="0 0 80 80" class="w-20 h-20"><circle cx="40" cy="40" r="36" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><polygon points="33,28 33,52 54,40" fill="#fff"/></svg>
+          </div>
+          <span class="absolute top-4 left-4 pill-cat bg-white/95 text-[#161518]">Video</span>
+          <span class="absolute bottom-4 right-4 mono text-[11px] text-white bg-black/60 backdrop-blur px-2 py-0.5 rounded">04:22</span>
+        </div>
+        <div class="text-[11.5px] mono uppercase tracking-[0.12em] text-[#898D94] mb-2">Apr 2 &middot; 4 min watch</div>
+        <h3 class="serif text-[24px] leading-[1.15] tracking-[-0.01em] font-light mb-2.5 group-hover:text-[var(--sticky-orange)] transition-colors" style="text-wrap:balance">
+          Watch: building your first dynamic segment, from POS data to send.
+        </h3>
+        <p class="text-[14px] text-[#656971] leading-[1.55] line-clamp-2">A 4-minute screen recording showing the whole loop, rule builder, audience preview, send.</p>
+        <div class="mt-3 flex items-center gap-2 text-[12.5px] text-[#27272B]">
+          <span class="font-medium">Marisol Vega</span>
+        </div>
+      </a>
+
+      <!-- POST 10: Loyalty / strategy -->
+      <a href="article.html" class="post-card group block" data-cat="loyalty" data-search="tier ladder bronze silver gold">
+        <div class="post-thumb relative aspect-[16/10] rounded-xl overflow-hidden mb-5">
+          <div class="thumb-art" style="background:linear-gradient(180deg,#FBE6D6,#fff)">
+            <div class="flex items-end gap-3 h-3/4">
+              <div class="w-12 h-1/3 bg-[#B07028] rounded-t"></div>
+              <div class="w-12 h-2/3 bg-[#9DA3A8] rounded-t"></div>
+              <div class="w-12 h-full bg-[#EC5B25] rounded-t"></div>
+            </div>
+          </div>
+          <span class="absolute top-4 left-4 pill-cat bg-white/95 text-[#161518]">Loyalty &amp; retention</span>
+        </div>
+        <div class="text-[11.5px] mono uppercase tracking-[0.12em] text-[#898D94] mb-2">Mar 30 &middot; 10 min read</div>
+        <h3 class="serif text-[24px] leading-[1.15] tracking-[-0.01em] font-light mb-2.5 group-hover:text-[var(--sticky-orange)] transition-colors" style="text-wrap:balance">
+          Tiers that actually move behavior: how to design a 3-step loyalty ladder.
+        </h3>
+        <p class="text-[14px] text-[#656971] leading-[1.55] line-clamp-2">The math behind bronze/silver/gold thresholds, with real spend distributions from 200 stores.</p>
+        <div class="mt-3 flex items-center gap-2 text-[12.5px] text-[#27272B]">
+          <span class="font-medium">Sticky Research</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Empty state -->
+    <div id="emptyState" class="hidden text-center py-20">
+      <div class="serif text-[48px] text-[#C9CDD3] mb-3">∅</div>
+      <p class="text-[16px] text-[#656971]">Nothing matched. Try a different search or category.</p>
+    </div>
+
+    <div class="mt-14 flex justify-center">
+      <button class="inline-flex items-center gap-2 h-12 px-6 rounded-lg border border-[#E6E8EB] text-[14px] font-medium hover:border-[#161518] transition-colors">
+        Load 10 more <i data-lucide="arrow-down" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ───────  NEWSLETTER  ─────── -->
+<section class="news-band py-20 text-white">
+  <div class="max-w-[1080px] mx-auto px-6 grid md:grid-cols-[1.2fr_1fr] gap-10 items-center">
+    <div>
+      <div class="text-[11px] mono uppercase tracking-[0.16em] text-[var(--sticky-orange)] mb-3 font-semibold">The Sticky Note</div>
+      <h2 class="serif text-[44px] md:text-[56px] tracking-[-0.02em] font-light leading-[1.04] mb-5" style="text-wrap:balance">
+        One email, every Friday.<br /><em class="text-white/60">Zero fluff.</em>
+      </h2>
+      <p class="text-[16px] text-white/70 leading-[1.6] max-w-[480px]" style="text-wrap:pretty">
+        The week's best playbook, one piece of compliance news, and one chart from our research team.
+        2,400 cannabis operators read it. Unsubscribe anytime.
+      </p>
+    </div>
+    <form id="newsForm" class="space-y-3">
+      <div class="flex gap-2">
+        <input type="email" required placeholder="ops@yourdispensary.com" class="flex-1 px-4 py-3.5 rounded-lg bg-white/5 border border-white/15 text-white placeholder:text-white/40 text-[14px] focus:outline-none focus:border-[var(--sticky-orange)]" />
+        <button type="submit" class="px-5 rounded-lg bg-[var(--sticky-orange)] text-white text-[14px] font-medium hover:bg-[var(--sticky-orange-deep)] transition-colors whitespace-nowrap">Subscribe</button>
+      </div>
+      <p class="text-[12px] text-white/45">By subscribing, you agree to our <a href="../privacy.html" class="underline">privacy terms</a>. We don't sell your data.</p>
+      <div id="newsThanks" class="hidden flex items-center gap-2 text-[13.5px] text-[#7AD296]">
+        <i data-lucide="check-circle-2" class="w-4 h-4"></i> You're in. Confirmation email on its way.
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ───────  AUTHORS / EDITORIAL  ─────── -->
+<section class="py-20 border-t border-[#EDEFF2]">
+  <div class="max-w-[1280px] mx-auto px-6">
+    <div class="max-w-[640px] mb-10">
+      <div class="text-[11px] mono uppercase tracking-[0.14em] text-[var(--sticky-orange)] mb-3 font-semibold">Who writes this</div>
+      <h2 class="serif text-[36px] md:text-[44px] tracking-[-0.02em] font-light leading-[1.05]" style="text-wrap:balance">A small editorial team that's spent a decade in cannabis ops.</h2>
+    </div>
+    <div class="grid md:grid-cols-4 gap-5">
+      <div class="rounded-2xl border border-[#E6E8EB] p-5">
+        <div class="w-12 h-12 rounded-full bg-[#FBE6D6] flex items-center justify-center serif text-[22px] text-[var(--sticky-orange-deep)] mb-4">C</div>
+        <div class="text-[15px] font-medium mb-0.5">Casey Lim</div>
+        <div class="text-[12.5px] text-[#898D94] mb-3">Editor &middot; ex-Headset</div>
+        <p class="text-[13px] text-[#656971] leading-[1.55]">Compliance, operator interviews, the long reads.</p>
+      </div>
+      <div class="rounded-2xl border border-[#E6E8EB] p-5">
+        <div class="w-12 h-12 rounded-full bg-[#E5F1E9] flex items-center justify-center serif text-[22px] text-[#0E8157] mb-4">M</div>
+        <div class="text-[15px] font-medium mb-0.5">Marisol Vega</div>
+        <div class="text-[12.5px] text-[#898D94] mb-3">Product &middot; ex-Klaviyo</div>
+        <p class="text-[13px] text-[#656971] leading-[1.55]">Product walk-throughs, video, what's shipping.</p>
+      </div>
+      <div class="rounded-2xl border border-[#E6E8EB] p-5">
+        <div class="w-12 h-12 rounded-full bg-[#E1ECF6] flex items-center justify-center serif text-[22px] text-[#0F62FE] mb-4">D</div>
+        <div class="text-[15px] font-medium mb-0.5">Devon Ko</div>
+        <div class="text-[12.5px] text-[#898D94] mb-3">Solutions &middot; ex-AIQ</div>
+        <p class="text-[13px] text-[#656971] leading-[1.55]">Playbooks and how-tos. Believes in good defaults.</p>
+      </div>
+      <div class="rounded-2xl border border-[#E6E8EB] p-5">
+        <div class="w-12 h-12 rounded-full bg-[#F4E1F0] flex items-center justify-center serif text-[22px] text-[#8B2F7A] mb-4">R</div>
+        <div class="text-[15px] font-medium mb-0.5">Sticky Research</div>
+        <div class="text-[12.5px] text-[#898D94] mb-3">Data team</div>
+        <p class="text-[13px] text-[#656971] leading-[1.55]">Benchmarks, charts, original cannabis data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-white py-10 border-t border-[#EDEFF2]">
+  <div class="max-w-[1280px] mx-auto px-6 flex flex-wrap items-center justify-between gap-4 text-[13px] text-[#656971]">
+    <div class="flex items-center gap-2">
+      <span class="serif text-[20px] font-light text-[#161518]">Sticky</span>
+      <span class="text-[#C9CDD3]">·</span>
+      <span>The Blog</span>
+    </div>
+    <div class="flex items-center gap-5">
+      <a href="../help-center.html" class="hover:text-[#161518]">Help Center</a>
+      <a href="../developers.html" class="hover:text-[#161518]">Developers</a>
+      <a href="../contact-support.html" class="hover:text-[#161518]">Support</a>
+      <a href="../book-demo.html" class="hover:text-[#161518]">Book a demo</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const refresh = () => window.lucide?.createIcons();
+  refresh(); setInterval(refresh, 1000);
+
+  // Filter
+  const chips = document.querySelectorAll('.cat-chip');
+  const cards = document.querySelectorAll('#postsGrid > [data-cat]');
+  const empty = document.getElementById('emptyState');
+  const search = document.getElementById('searchInput');
+  let activeCat = 'all';
+  function applyFilter() {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach(c => {
+      const matchCat = activeCat === 'all' || c.dataset.cat === activeCat;
+      const matchSearch = !q || (c.dataset.search || '').toLowerCase().includes(q) || c.querySelector('h3').textContent.toLowerCase().includes(q);
+      const visible = matchCat && matchSearch;
+      c.style.display = visible ? '' : 'none';
+      if (visible) shown++;
+    });
+    empty.classList.toggle('hidden', shown !== 0);
+  }
+  chips.forEach(ch => ch.addEventListener('click', () => {
+    chips.forEach(x => x.classList.remove('active'));
+    ch.classList.add('active');
+    activeCat = ch.dataset.cat;
+    applyFilter();
+  }));
+  search.addEventListener('input', applyFilter);
+
+  // Newsletter
+  document.getElementById('newsForm').addEventListener('submit', e => {
+    e.preventDefault();
+    e.target.querySelector('button').textContent = 'Done ✓';
+    document.getElementById('newsThanks').classList.remove('hidden');
+    document.getElementById('newsThanks').classList.add('flex');
+    refresh();
+  });
+
+  // Reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

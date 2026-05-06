@@ -1,0 +1,66 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_shared.css">
+<style>
+  body { padding: 22px 26px; }
+  .stack { display: flex; flex-direction: column; gap: 18px; }
+  .wordmark {
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--sticky-orange);
+    font-size: 96px;
+    line-height: 0.82;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .wordmark-meta {
+    display: flex; gap: 10px; align-items: center;
+    font-family: var(--font-mono); font-size: 11px; color: var(--fg-3);
+  }
+  .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--fg-4); }
+  .rule { height: 1px; background: var(--border-1); margin: 2px 0; }
+
+  .row {
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: baseline; gap: 18px;
+  }
+  .spec {
+    font-family: var(--font-sans);
+    color: var(--fg-1);
+    margin: 0;
+  }
+  .h1 { font-size: 44px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 500; }
+  .h2 { font-size: 30px; line-height: 1.1;  letter-spacing: -0.015em; font-weight: 500; }
+  .h3 { font-size: 20px; line-height: 1.2;  letter-spacing: -0.005em; font-weight: 500; }
+  .meta {
+    font-family: var(--font-mono); font-size: 11px; color: var(--fg-3);
+    white-space: nowrap;
+  }
+</style>
+</head><body>
+<div class="stack">
+
+  <div>
+    <h1 class="wordmark">sticky</h1>
+    <div class="wordmark-meta">
+      <span>Margot Italic</span><span class="dot"></span>
+      <span>96/79 · -0.01em</span><span class="dot"></span>
+      <span>display / wordmark only</span>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="row">
+    <p class="spec h1">Turn every visit into the next one.</p>
+    <span class="meta">Owners Medium · 44/46 · -0.02em</span>
+  </div>
+  <div class="row">
+    <p class="spec h2">Dashboard heading</p>
+    <span class="meta">Owners Medium · 30/33 · -0.015em</span>
+  </div>
+  <div class="row">
+    <p class="spec h3">Section title</p>
+    <span class="meta">Owners Medium · 20/24 · -0.005em</span>
+  </div>
+
+</div>
+</body></html>
